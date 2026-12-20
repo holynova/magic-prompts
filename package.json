@@ -1,0 +1,15 @@
+{
+  "name": "magic-prompts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Curated workbench of 67 high-leverage AI prompts from X bookmarks, 30-day following highlights, and cross-platform communities with Chinese translations and instant copy.",
+  "homepage": "https://tools.xiaosang.cc/magic-prompts/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/holynova/magic-prompts.git"
+  },
+  "license": "MIT",
+  "scripts": {
+    "dev": "python3 -m http.server 4173"
+  }
+}

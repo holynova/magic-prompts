@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+  <title id="title">Magic Prompts — Curated Bilingual AI Prompt Workbench</title>
+  <desc id="desc">Project-native hero banner for Magic Prompts featuring the emerald terminal glyph, title, description, and a real bilingual prompt specimen card on an obsidian canvas.</desc>
+
+  <defs>
+    <radialGradient id="accentGlow" cx="78%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardStroke" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2E363D"/>
+      <stop offset="100%" stop-color="#1D2228"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="340" rx="24" fill="#0B0C0E"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="23.25" fill="none" stroke="#1E2329" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1200" height="340" rx="24" fill="url(#accentGlow)"/>
+
+  <!-- Left: Title & Product Context -->
+  <g id="title-block" transform="translate(56 48)">
+    <!-- Native brand mark + category -->
+    <rect x="0" y="0" width="38" height="38" rx="9" fill="#121619" stroke="#22C55E" stroke-opacity="0.55" stroke-width="1.5"/>
+    <path d="M11 14 L18 19 L11 24" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="21" y1="24" x2="28" y2="24" stroke="#34D399" stroke-width="2.4" stroke-linecap="round"/>
+
+    <text x="52" y="26" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600" letter-spacing="0.06em">AI PROMPT WORKBENCH · 神奇提示词</text>
+
+    <!-- Project Name -->
+    <text x="0" y="114" fill="#F4F6F8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="60" font-weight="700" letter-spacing="-0.03em">Magic Prompts</text>
+
+    <!-- Concrete Description -->
+    <text x="0" y="158" fill="#A2ACB6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="400">67 curated high-leverage prompts with Chinese</text>
+    <text x="0" y="190" fill="#A2ACB6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="400">translations, instant search, and one-click copy.</text>
+
+    <!-- Metadata pills -->
+    <g transform="translate(0 218)">
+      <rect x="0" y="0" width="160" height="34" rx="8" fill="#131918" stroke="#22C55E" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="18" cy="17" r="4" fill="#22C55E"/>
+      <text x="32" y="23" fill="#D5F5E3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="500">67 Prompts</text>
+
+      <rect x="174" y="0" width="144" height="34" rx="8" fill="#13161A" stroke="#262C33" stroke-width="1"/>
+      <text x="246" y="23" text-anchor="middle" fill="#C7D0D9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="500">38 EN + ZH</text>
+
+      <rect x="332" y="0" width="144" height="34" rx="8" fill="#13161A" stroke="#262C33" stroke-width="1"/>
+      <text x="404" y="23" text-anchor="middle" fill="#C7D0D9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="500">Zero Build</text>
+    </g>
+  </g>
+
+  <!-- Right: Project-Native Bilingual Specimen Card -->
+  <g id="project-proof" transform="translate(646 42)">
+    <!-- Outer workbench card -->
+    <rect x="0" y="0" width="498" height="256" rx="16" fill="#111417" stroke="url(#cardStroke)" stroke-width="1.5"/>
+
+    <!-- Emerald active selection rail indicator -->
+    <rect x="18" y="22" width="4" height="30" rx="2" fill="#22C55E"/>
+
+    <!-- Category + Source header -->
+    <rect x="34" y="22" width="156" height="30" rx="7" fill="#11281B" stroke="#22C55E" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="48" y="43" fill="#4ADE80" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="18" font-weight="600">代码重构与提速</text>
+    <text x="206" y="43" fill="#8B96A1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">@poteto</text>
+
+    <!-- ZH Prompt block -->
+    <rect x="24" y="68" width="450" height="58" rx="10" fill="#161A1E" stroke="#232830" stroke-width="1"/>
+    <text x="40" y="104" fill="#EEF2F5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="21" font-weight="500">让这个快 100 倍 · 删掉一半代码库</text>
+
+    <!-- EN Prompt block -->
+    <rect x="24" y="138" width="450" height="52" rx="10" fill="#14181C" stroke="#232830" stroke-width="1"/>
+    <text x="40" y="170" fill="#B3BDC7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="19">make this 100x faster; delete half</text>
+
+    <!-- Action row -->
+    <rect x="24" y="204" width="118" height="34" rx="8" fill="#22C55E"/>
+    <text x="48" y="227" fill="#062111" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="18" font-weight="700">复制中文</text>
+
+    <rect x="154" y="204" width="110" height="34" rx="8" fill="#1A1F24" stroke="#2B323A" stroke-width="1"/>
+    <text x="174" y="227" fill="#D2DAE2" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="18" font-weight="500">复制 EN</text>
+
+    <rect x="276" y="204" width="96" height="34" rx="8" fill="#1A1F24" stroke="#2B323A" stroke-width="1"/>
+    <text x="304" y="227" fill="#D2DAE2" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="18" font-weight="500">分享</text>
+
+    <text x="424" y="227" fill="#6F7A85" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">v1.0.0</text>
+  </g>
+</svg>
