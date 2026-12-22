@@ -1,8 +1,9 @@
 {
   "name": "magic-prompts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Curated workbench of 67 high-leverage AI prompts from X bookmarks, 30-day following highlights, and cross-platform communities with Chinese translations and instant copy.",
+  "type": "module",
+  "description": "Curated workbench of 92 high-leverage AI prompts and @poteto engineering field manual notes with Chinese translations, instant search, and offline QR share cards.",
   "homepage": "https://tools.xiaosang.cc/magic-prompts/",
   "repository": {
     "type": "git",
@@ -10,6 +11,8 @@
   },
   "license": "MIT",
   "scripts": {
-    "dev": "python3 -m http.server 4173"
+    "dev": "python3 -m http.server 4173",
+    "llms": "node scripts/generate-llms.mjs",
+    "check": "node scripts/check.mjs"
   }
 }
