@@ -1,19 +1,22 @@
-// Magic Prompts Workbench v1.0.0
-// Production app: 67 curated bilingual prompts, emerald dark/light themes,
-// Apple-grade state-change motion, URL deep-link (?id=), Canvas share card.
+// Magic Prompts + @poteto Field Manual Workbench (v1.1.0)
+// Unified static workbench: 92 curated prompts & @poteto notes, 3-pane desktop /
+// bottom-sheet mobile layout, dark/light themes, local favorites, deep links (?id= & #item-),
+// multi-block copy, diagram lightbox, and Canvas QR share cards.
 (function () {
-  const APP_VERSION = "1.0.0";
+  const APP_VERSION = "1.1.0";
   const REPO_URL = "https://github.com/holynova/magic-prompts";
   const DEMO_URL = "https://tools.xiaosang.cc/magic-prompts/";
+  const FAV_KEY = "magic_prompts_favs_v1";
+  const LEGACY_POTETO_FAV_KEY = "poteto_handbook_favs_v1";
 
   const PROMPTS = window.MAGIC_PROMPTS || [];
   const CATEGORIES = window.PROMPT_CATEGORIES || [];
-
-  const SOURCES = [
+  const SOURCES = window.PROMPT_SOURCES || [
     { id: "all", label: "全部" },
     { id: "bookmark", label: "收藏" },
     { id: "following", label: "关注" },
-    { id: "last30days", label: "全网" }
+    { id: "last30days", label: "全网" },
+    { id: "poteto", label: "@poteto" },
   ];
 
   const CAT_LABELS = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label]));
@@ -27,6 +30,9 @@
   const SHARE_SVG =
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>';
 
+  const STAR_SVG =
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
   const THEME_ICONS_HTML = `
     <span class="wb-theme-icon sun" aria-hidden="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -39,6 +45,33 @@
   const CHECK_SVG =
     '<svg class="wb-check-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path class="wb-check-path" d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  function findPromptByIdOrAlias(rawId) {
+    if (!rawId) return null;
+    return PROMPTS.find((p) => p.id === rawId || (p.aliases || []).includes(rawId)) || null;
+  }
+
+  function loadFavs() {
+    const out = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      if (Array.isArray(saved)) saved.forEach((id) => out.add(id));
+      const legacy = JSON.parse(localStorage.getItem(LEGACY_POTETO_FAV_KEY) || "[]");
+      if (Array.isArray(legacy)) {
+        legacy.forEach((id) => {
+          const match = findPromptByIdOrAlias(id);
+          if (match) out.add(match.id);
+        });
+      }
+    } catch (_) {}
+    return out;
+  }
+
+  function saveFavs(set) {
+    try {
+      localStorage.setItem(FAV_KEY, JSON.stringify([...set]));
+    } catch (_) {}
+  }
+
   function initTheme() {
     const param = new URLSearchParams(window.location.search).get("theme");
     if (param === "light" || param === "dark") return param;
@@ -46,14 +79,23 @@
       const saved = localStorage.getItem("magic-prompts-theme");
       if (saved === "light" || saved === "dark") return saved;
     } catch (_) {}
-    return "dark";
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
   }
 
-  function initSelectedId() {
+  function resolveInitialId() {
     const idParam = new URLSearchParams(window.location.search).get("id");
-    if (idParam && PROMPTS.some((p) => p.id === idParam)) return idParam;
-    return PROMPTS[0] ? PROMPTS[0].id : null;
+    const byQuery = findPromptByIdOrAlias(idParam);
+    if (byQuery) return { id: byQuery.id, deepLinked: true };
+
+    const hash = window.location.hash || "";
+    if (hash.startsWith("#item-")) {
+      const byHash = findPromptByIdOrAlias(hash.slice("#item-".length));
+      if (byHash) return { id: byHash.id, deepLinked: true };
+    }
+    return { id: PROMPTS[0] ? PROMPTS[0].id : null, deepLinked: false };
   }
+
+  const initialSelection = resolveInitialId();
 
   const state = {
     theme: initTheme(),
@@ -61,16 +103,18 @@
     category: "all",
     source: "all",
     onlyOneLiner: false,
-    selectedId: initSelectedId(),
-    drawerOpen: false,
-    shareOpen: false
+    onlyFavs: false,
+    favs: loadFavs(),
+    blockLang: {},
+    selectedId: initialSelection.id,
+    drawerOpen: initialSelection.deepLinked && window.matchMedia("(max-width: 900px)").matches,
+    shareOpen: false,
   };
 
   let lastSelectedId = null;
   let lastCount = null;
   let selectionDir = 0;
   let toastTimer = null;
-  let themeTimer = null;
   let shareDataUrl = "";
   let qrImageCache = null;
   const scrollTimers = new WeakMap();
@@ -83,51 +127,83 @@
       .replace(/"/g, "&quot;");
   }
 
+  function stripInlineMarkdown(str) {
+    return String(str || "")
+      .replace(/`([^`\n]+)`/g, "$1")
+      .replace(/\*\*([^*\n]+)\*\*/g, "$1");
+  }
+
+  function formatProse(str, q) {
+    let out = hl(str, q);
+    out = out.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    out = out.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    return out;
+  }
+
   function hl(text, q) {
     const safe = esc(text);
     const trimmed = (q || "").trim();
     if (!trimmed) return safe;
-    const pattern = trimmed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const tokens = trimmed
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    if (!tokens.length) return safe;
     try {
-      return safe.replace(new RegExp(`(${pattern})`, "gi"), '<mark class="hl">$1</mark>');
+      return safe.replace(new RegExp(`(${tokens.join("|")})`, "gi"), '<mark class="hl">$1</mark>');
     } catch (_) {
       return safe;
     }
   }
 
+  function matchesSource(p, source) {
+    if (!source || source === "all") return true;
+    if (source === "poteto") return p.source === "poteto" || Boolean(p.inPotetoHandbook);
+    return p.source === source;
+  }
+
   function filterPrompts(opts = state) {
     const q = (opts.query || "").trim().toLowerCase();
+    const favSet = opts.favs instanceof Set ? opts.favs : state.favs;
     return PROMPTS.filter((p) => {
       if (opts.category && opts.category !== "all" && p.category !== opts.category) return false;
-      if (opts.source && opts.source !== "all" && p.source !== opts.source) return false;
+      if (!matchesSource(p, opts.source)) return false;
       if (opts.onlyOneLiner && !p.isOneLiner) return false;
+      if (opts.onlyFavs && !favSet.has(p.id)) return false;
       if (!q) return true;
       const hay = [
         p.title,
+        p.titleEn || "",
         p.scenario,
+        p.summaryZh || "",
+        p.summaryEn || "",
         p.promptZh,
         p.promptEn,
         p.author,
-        p.why,
+        p.why || "",
+        p.originalTextEn || "",
+        p.translatedTextZh || "",
         CAT_LABELS[p.category] || "",
-        (p.tags || []).join(" ")
+        (p.tags || []).join(" "),
+        (p.blocks || []).map((b) => `${b.labelZh || ""} ${b.labelEn || ""} ${b.contentEn || ""} ${b.contentZh || ""}`).join(" "),
       ]
-        .join(" ")
+        .join("\n")
         .toLowerCase();
       return q.split(/\s+/).every((t) => hay.includes(t));
     });
   }
 
-  function applyTheme(next, animate) {
+  function applyTheme(next, instant = true) {
     state.theme = next === "light" ? "light" : "dark";
-    if (animate) {
-      document.documentElement.classList.add("theme-switching");
-      clearTimeout(themeTimer);
-      themeTimer = setTimeout(() => {
-        document.documentElement.classList.remove("theme-switching");
-      }, 220);
+    const root = document.documentElement;
+    if (instant) {
+      root.classList.add("theme-switching");
+      root.setAttribute("data-theme", state.theme);
+      void root.offsetHeight;
+      root.classList.remove("theme-switching");
+    } else {
+      root.setAttribute("data-theme", state.theme);
     }
-    document.documentElement.setAttribute("data-theme", state.theme);
     try {
       localStorage.setItem("magic-prompts-theme", state.theme);
     } catch (_) {}
@@ -206,6 +282,17 @@
     }
   }
 
+  function syncSegIndicator(id) {
+    const seg = document.getElementById(id);
+    if (!seg) return;
+    const thumb = seg.querySelector(".wb-seg-thumb");
+    const active = seg.querySelector(".wb-seg-btn.active");
+    if (!thumb || !active) return;
+    thumb.style.width = `${active.offsetWidth}px`;
+    thumb.style.transform = `translateX(${active.offsetLeft}px)`;
+    thumb.classList.add("ready");
+  }
+
   function syncNavIndicator() {
     const nav = document.getElementById("wb-cats");
     const ind = document.getElementById("wb-nav-ind");
@@ -235,8 +322,24 @@
     ind.classList.add("ready");
   }
 
+  function focusSearch() {
+    const isMobile = window.matchMedia("(max-width: 900px)").matches;
+    const el = document.getElementById(isMobile ? "search-mobile" : "search-desktop");
+    el?.focus();
+  }
+
+  function syncUrlId(id) {
+    try {
+      const url = new URL(window.location.href);
+      if (id) url.searchParams.set("id", id);
+      else url.searchParams.delete("id");
+      url.hash = "";
+      window.history.replaceState(null, "", url.toString());
+    } catch (_) {}
+  }
+
   // =========================================================================
-  // Canvas Share Card Generator (offline QR + crisp dark/light card PNG)
+  // Canvas Share Card Generator (offline QR + dark/light card PNG)
   // =========================================================================
   function loadQrImage() {
     if (qrImageCache) return Promise.resolve(qrImageCache);
@@ -284,19 +387,21 @@
     const pad = 56;
     const innerW = W - pad * 2;
 
-    // Pre-measure text to compute exact height cleanly
+    const mainZh = stripInlineMarkdown(prompt.summaryZh ? prompt.summaryZh : prompt.promptZh);
+    const mainEn = prompt.blocks?.[0]?.contentEn || prompt.promptEn || "";
+
     const measureCanvas = document.createElement("canvas");
     const mctx = measureCanvas.getContext("2d");
     mctx.font = '600 32px -apple-system, "PingFang SC", sans-serif';
     const titleLines = wrapLines(mctx, prompt.title, innerW, 2);
 
     mctx.font = '400 26px -apple-system, "PingFang SC", sans-serif';
-    const zhLines = wrapLines(mctx, prompt.promptZh, innerW - 52, 8);
+    const zhLines = wrapLines(mctx, mainZh, innerW - 52, 8);
 
     let enLines = [];
-    if (prompt.promptEn) {
+    if (mainEn) {
       mctx.font = '400 20px ui-monospace, SFMono-Regular, Menlo, monospace';
-      enLines = wrapLines(mctx, prompt.promptEn, innerW - 52, 4);
+      enLines = wrapLines(mctx, mainEn, innerW - 52, 4);
     }
 
     const titleH = titleLines.length * 44;
@@ -310,18 +415,15 @@
     canvas.height = H;
     const ctx = canvas.getContext("2d");
 
-    // Background
     ctx.fillStyle = isLight ? "#FAF9F6" : "#0B0C0E";
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle outer hairline frame
     ctx.strokeStyle = isLight ? "rgba(23,22,20,0.08)" : "rgba(255,255,255,0.08)";
     ctx.lineWidth = 2;
     ctx.strokeRect(1, 1, W - 2, H - 2);
 
     let y = pad;
 
-    // Header: emerald dot + brand + category pill
     ctx.fillStyle = isLight ? "#16804B" : "#34C77B";
     ctx.beginPath();
     ctx.arc(pad + 7, y + 12, 7, 0, Math.PI * 2);
@@ -343,7 +445,6 @@
 
     y += 56;
 
-    // Title
     ctx.font = '700 32px -apple-system, "PingFang SC", sans-serif';
     ctx.fillStyle = isLight ? "#171614" : "#F2F2F4";
     for (const line of titleLines) {
@@ -353,7 +454,6 @@
 
     y += 16;
 
-    // Chinese prompt box
     ctx.fillStyle = isLight ? "#FFFFFF" : "#121316";
     ctx.strokeStyle = isLight ? "rgba(23,22,20,0.12)" : "rgba(255,255,255,0.12)";
     ctx.lineWidth = 1.5;
@@ -371,7 +471,6 @@
     }
     y += zhBoxH;
 
-    // Optional EN box
     if (enLines.length) {
       y += 16;
       ctx.fillStyle = isLight ? "#F5F2EC" : "#0E0F12";
@@ -382,7 +481,7 @@
       ctx.stroke();
 
       ctx.font = '400 20px ui-monospace, SFMono-Regular, Menlo, monospace';
-      ctx.fillStyle = isLight ? "#57534E" : "#A1A3AD";
+      ctx.fillStyle = isLight ? "#4D4944" : "#AEB2BC";
       let ey = y + 36;
       for (const line of enLines) {
         ctx.fillText(line, pad + 26, ey);
@@ -393,7 +492,6 @@
 
     y += 32;
 
-    // Divider
     ctx.strokeStyle = isLight ? "rgba(23,22,20,0.08)" : "rgba(255,255,255,0.08)";
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -403,16 +501,14 @@
 
     y += 24;
 
-    // Footer left: author + URL
     ctx.font = '500 20px -apple-system, "PingFang SC", sans-serif';
-    ctx.fillStyle = isLight ? "#57534E" : "#A1A3AD";
+    ctx.fillStyle = isLight ? "#4D4944" : "#AEB2BC";
     ctx.fillText(`${prompt.author} · ${prompt.date}`, pad, y + 34);
 
     ctx.font = '400 18px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.fillStyle = isLight ? "#147243" : "#4CD98F";
     ctx.fillText("tools.xiaosang.cc/magic-prompts", pad, y + 68);
 
-    // Footer right: QR code
     const qrSize = 86;
     if (qrImg) {
       ctx.fillStyle = "#FFFFFF";
@@ -449,6 +545,18 @@
     }
   }
 
+  function openLightbox(src) {
+    const dlg = document.getElementById("img-dialog");
+    const slot = document.getElementById("img-dialog-slot");
+    if (!dlg || !slot) return;
+    slot.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "原帖配图";
+    slot.append(img);
+    if (!dlg.open) dlg.showModal();
+  }
+
   function mountShell() {
     const segButtonsHtml = SOURCES.map(
       (s) => `<button type="button" class="wb-seg-btn" data-action="source" data-value="${s.id}">${esc(s.label)}</button>`
@@ -468,7 +576,7 @@
               <button type="button" class="wb-icon-btn" data-action="toggle-theme">${THEME_ICONS_HTML}</button>
             </div>
           </div>
-          <div class="wb-search-wrap">
+          <div class="wb-search-wrap" id="wb-m-search-wrap">
             ${SEARCH_SVG}
             <input id="search-mobile" class="wb-search" type="search" placeholder="搜索" aria-label="搜索提示词" autocomplete="off" />
             <button type="button" class="wb-clear" data-action="clear-search" aria-label="清除">×</button>
@@ -492,9 +600,10 @@
             </div>
           </div>
 
-          <div class="wb-search-wrap">
+          <div class="wb-search-wrap" id="wb-d-search-wrap">
             ${SEARCH_SVG}
             <input id="search-desktop" class="wb-search" type="search" placeholder="搜索" aria-label="搜索提示词" autocomplete="off" />
+            <kbd class="wb-kbd" aria-hidden="true">⌘K</kbd>
             <button type="button" class="wb-clear" data-action="clear-search" aria-label="清除">×</button>
           </div>
 
@@ -512,13 +621,22 @@
 
           <div class="wb-divider"></div>
 
-          <button type="button" class="wb-nav-item" id="wb-one" data-action="toggle-one">
-            <span>一句话</span>
-            <span class="wb-count" id="wb-one-count"></span>
-          </button>
+          <div class="wb-toggle-group">
+            <button type="button" class="wb-nav-item" id="wb-one" data-action="toggle-one">
+              <span>一句话</span>
+              <span class="wb-count" id="wb-one-count"></span>
+            </button>
+            <button type="button" class="wb-nav-item" id="wb-fav" data-action="toggle-fav-filter">
+              <span>收藏</span>
+              <span class="wb-count" id="wb-fav-count"></span>
+            </button>
+          </div>
 
           <footer class="wb-rail-foot">
-            <a class="wb-gh-link" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${GITHUB_SVG}<span>GitHub</span></a>
+            <div class="wb-foot-links">
+              <a class="wb-gh-link" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${GITHUB_SVG}<span>GitHub</span></a>
+              <a class="wb-gh-link" href="./llms.txt">llms.txt</a>
+            </div>
             <span class="mono" data-app-version>v${APP_VERSION}</span>
           </footer>
         </aside>
@@ -529,7 +647,10 @@
             <div id="wb-list-items"></div>
           </div>
           <footer class="wb-mobile-foot">
-            <a class="wb-gh-link" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${GITHUB_SVG}<span>holynova/magic-prompts</span></a>
+            <div class="wb-foot-links">
+              <a class="wb-gh-link" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${GITHUB_SVG}<span>GitHub</span></a>
+              <a class="wb-gh-link" href="./llms.txt">llms.txt</a>
+            </div>
             <span class="mono">v${APP_VERSION}</span>
           </footer>
         </section>
@@ -563,8 +684,36 @@
             </div>
           </div>
         </div>
+
+        <dialog id="img-dialog" closedby="any" aria-label="原帖配图预览">
+          <div class="wb-lightbox">
+            <button type="button" class="wb-close-icon" id="img-close-btn" aria-label="关闭预览">×</button>
+            <div id="img-dialog-slot"></div>
+          </div>
+        </dialog>
       </div>
     `;
+
+    const imgDialog = document.getElementById("img-dialog");
+    const imgSlot = document.getElementById("img-dialog-slot");
+    document.getElementById("img-close-btn").addEventListener("click", () => imgDialog.close());
+    imgDialog.addEventListener("close", () => {
+      imgDialog.returnValue = "";
+      imgSlot.innerHTML = "";
+    });
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      let downOut = false;
+      const outside = (e) => {
+        const r = imgDialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      imgDialog.addEventListener("pointerdown", (e) => {
+        downOut = outside(e);
+      });
+      imgDialog.addEventListener("pointerup", (e) => {
+        if (downOut && outside(e)) imgDialog.close();
+      });
+    }
 
     document.querySelectorAll(".quiet-scroll").forEach((el) => {
       el.addEventListener(
@@ -676,35 +825,139 @@
     document.body.style.overflow = state.drawerOpen && window.matchMedia("(max-width: 900px)").matches ? "hidden" : "";
   }
 
+  function renderBlocksHtml(p) {
+    const blocks = p.blocks || [];
+    if (!blocks.length) return "";
+    return `
+      <div class="wb-blocks">
+        ${blocks
+          .map((b, idx) => {
+            const key = `${p.id}_${idx}`;
+            const curLang = state.blockLang[key] || "en";
+            const txt = curLang === "zh" && b.contentZh ? b.contentZh : b.contentEn;
+            return `
+              <div class="wb-block" data-block-key="${esc(key)}">
+                <div class="wb-block-head">
+                  <span class="wb-block-title">${esc(b.labelZh || b.labelEn)}</span>
+                  <div class="wb-block-acts">
+                    ${
+                      b.contentZh
+                        ? `<button type="button" class="wb-mini-btn" data-toggle-blang="${esc(key)}" data-prompt-id="${esc(p.id)}" data-idx="${idx}">${curLang === "en" ? "中文" : "EN"}</button>`
+                        : ""
+                    }
+                    <button type="button" class="wb-mini-btn" data-copy-block="${esc(p.id)}" data-idx="${idx}">复制</button>
+                  </div>
+                </div>
+                <button type="button" class="wb-block-pre pre" data-copy-block="${esc(p.id)}" data-idx="${idx}" aria-label="点击复制">${hl(txt, state.query)}</button>
+              </div>
+            `;
+          })
+          .join("")}
+      </div>
+    `;
+  }
+
   function renderDetail(p, animateClass) {
     if (!p) {
-      return `<div class="wb-empty"><span>无匹配结果</span><button type="button" class="wb-btn-ghost" data-action="reset">重置筛选</button></div>`;
+      return `<div class="wb-empty"><span>${state.onlyFavs && state.favs.size === 0 ? "暂无收藏" : "无匹配结果"}</span><button type="button" class="wb-btn-ghost" data-action="reset">重置筛选</button></div>`;
     }
+    const isFav = state.favs.has(p.id);
     const hasEn = Boolean(p.promptEn);
-    return `
-      <article class="wb-detail-inner ${animateClass || ""}" data-prompt-id="${p.id}" data-category="${p.category}" data-source="${p.source}">
+    const isHandbookNote = Boolean(p.summaryZh);
+    const starSvg = isFav
+      ? STAR_SVG.replace('fill="none"', 'fill="currentColor"')
+      : STAR_SVG;
+
+    const metaRow = `
+      <div class="wb-meta-bar">
         <div class="wb-meta">
-          <span class="wb-cat-chip">${esc(CAT_LABELS[p.category])}</span>
+          <span>${esc(CAT_LABELS[p.category] || p.category)}</span>
+          <span>·</span>
           <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.author)} · ${esc(p.date)} ↗</a>
         </div>
-
-        <h2 class="wb-detail-title">${hl(p.title, state.query)}</h2>
-
-        <button type="button" class="wb-prompt-btn pre" data-copy-id="${p.id}" data-lang="zh" aria-label="点击复制中文提示词">${hl(p.promptZh, state.query)}</button>
-
-        ${
-          hasEn
-            ? `<button type="button" class="wb-prompt-btn en mono pre" data-copy-id="${p.id}" data-lang="en" aria-label="点击复制英文原文">${hl(p.promptEn, state.query)}</button>`
-            : ""
-        }
-
-        <div class="wb-actions">
-          <button type="button" class="wb-btn-primary" data-copy-id="${p.id}" data-lang="zh">${hasEn ? "复制中文" : "复制"}</button>
-          ${hasEn ? `<button type="button" class="wb-btn-ghost" data-copy-id="${p.id}" data-lang="en">复制 EN</button>` : ""}
-          <button type="button" class="wb-btn-ghost" data-action="open-share" aria-label="生成分享卡片">${SHARE_SVG}<span>分享</span></button>
+        <div class="wb-meta-tools">
+          <button type="button" class="wb-icon-btn" data-action="toggle-fav" data-id="${esc(p.id)}" aria-pressed="${isFav}" aria-label="${isFav ? "取消收藏" : "收藏"}">${starSvg}</button>
+          <button type="button" class="wb-icon-btn" data-action="open-share" aria-label="生成分享卡片">${SHARE_SVG}</button>
         </div>
+      </div>
+    `;
 
-        <p class="wb-why">${hl(p.why, state.query)}</p>
+    // Classic Magic Prompts card (or merged bm-poteto-delusional)
+    const classicHtml =
+      !isHandbookNote || p.id === "bm-poteto-delusional"
+        ? `
+          <div class="wb-prompt-stack">
+            <button type="button" class="wb-prompt-btn pre" data-copy-id="${esc(p.id)}" data-lang="zh" aria-label="点击复制中文提示词">${hl(p.promptZh, state.query)}</button>
+            ${
+              hasEn
+                ? `<button type="button" class="wb-prompt-btn en mono pre" data-copy-id="${esc(p.id)}" data-lang="en" aria-label="点击复制英文原文">${hl(p.promptEn, state.query)}</button>`
+                : ""
+            }
+          </div>
+          <div class="wb-actions">
+            <button type="button" class="wb-btn-primary" data-copy-id="${esc(p.id)}" data-lang="zh">${hasEn ? "复制中文" : "复制"}</button>
+            ${hasEn ? `<button type="button" class="wb-btn-ghost" data-copy-id="${esc(p.id)}" data-lang="en">复制 EN</button>` : ""}
+            <button type="button" class="wb-btn-ghost" data-action="open-share">${SHARE_SVG}<span>分享</span></button>
+          </div>
+          ${p.why ? `<p class="wb-why">${hl(p.why, state.query)}</p>` : ""}
+        `
+        : "";
+
+    const handbookProseHtml = isHandbookNote
+      ? `
+        ${p.titleEn ? `<p class="wb-detail-subtitle">${esc(p.titleEn)}</p>` : ""}
+        ${p.id !== "bm-poteto-delusional" ? `<p class="wb-prose">${formatProse(p.summaryZh, state.query)}</p>` : ""}
+      `
+      : "";
+
+    const blocksHtml = renderBlocksHtml(p);
+
+    const mediaHtml = p.images?.length
+      ? `<div class="wb-media-grid">
+          ${p.images
+            .map(
+              (src, idx) => `
+              <button type="button" class="wb-media-thumb" data-zoom="${esc(src)}" aria-label="放大查看配图 ${idx + 1}">
+                <img src="${esc(src)}" alt="${esc(p.title)} 配图 ${idx + 1}" loading="lazy" decoding="async" />
+              </button>
+            `
+            )
+            .join("")}
+        </div>`
+      : "";
+
+    const refsHtml = p.externalLinks?.length
+      ? `<div class="wb-refs">
+          ${p.externalLinks
+            .map(
+              (l) =>
+                `<a class="wb-ref-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`
+            )
+            .join("")}
+        </div>`
+      : "";
+
+    const originalHtml =
+      p.originalTextEn || p.translatedTextZh
+        ? `<details class="wb-original">
+            <summary>原帖全文</summary>
+            <div class="wb-original-body">
+              ${p.translatedTextZh ? `<div class="wb-original-block">${esc(p.translatedTextZh)}</div>` : ""}
+              ${p.originalTextEn ? `<div class="wb-original-block">${esc(p.originalTextEn)}</div>` : ""}
+            </div>
+          </details>`
+        : "";
+
+    return `
+      <article class="wb-detail-inner ${animateClass || ""}" data-prompt-id="${esc(p.id)}" data-category="${esc(p.category)}" data-source="${esc(p.source)}">
+        ${metaRow}
+        <h2 class="wb-detail-title">${hl(p.title, state.query)}</h2>
+        ${handbookProseHtml}
+        ${classicHtml}
+        ${blocksHtml}
+        ${mediaHtml}
+        ${refsHtml}
+        ${originalHtml}
       </article>
     `;
   }
@@ -721,34 +974,38 @@
     updateCountTick(document.getElementById("wb-m-total"), items.length);
     lastCount = items.length;
 
-    const segIdx = Math.max(0, SOURCES.findIndex((s) => s.id === state.source));
     for (const id of ["wb-sources", "wb-m-sources"]) {
       const seg = document.getElementById(id);
       if (!seg) continue;
-      seg.style.setProperty("--seg-idx", String(segIdx));
       seg.querySelectorAll(".wb-seg-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-value") === state.source);
       });
     }
 
     const oneCount = PROMPTS.filter(
-      (p) => p.isOneLiner && (state.source === "all" || p.source === state.source)
+      (p) => p.isOneLiner && matchesSource(p, state.source)
     ).length;
     document.getElementById("wb-one-count").textContent = `${oneCount}`;
     document.getElementById("wb-one").classList.toggle("active", state.onlyOneLiner);
+
+    const favCount = PROMPTS.filter((p) => state.favs.has(p.id)).length;
+    document.getElementById("wb-fav-count").textContent = `${favCount}`;
+    document.getElementById("wb-fav").classList.toggle("active", state.onlyFavs);
 
     document.getElementById("wb-cats-items").innerHTML = CATEGORIES.map((c) => {
       const cnt = PROMPTS.filter(
         (p) =>
           (c.id === "all" || p.category === c.id) &&
-          (state.source === "all" || p.source === state.source) &&
-          (!state.onlyOneLiner || p.isOneLiner)
+          matchesSource(p, state.source) &&
+          (!state.onlyOneLiner || p.isOneLiner) &&
+          (!state.onlyFavs || state.favs.has(p.id))
       ).length;
       return `<button type="button" class="wb-nav-item ${state.category === c.id ? "active" : ""}" data-action="category" data-value="${c.id}"><span>${esc(c.label)}</span><span class="wb-count">${cnt}</span></button>`;
     }).join("");
 
     document.getElementById("wb-m-cats").innerHTML =
       `<button type="button" class="wb-mchip ${state.onlyOneLiner ? "active" : ""}" data-action="toggle-one">一句话</button>` +
+      `<button type="button" class="wb-mchip ${state.onlyFavs ? "active" : ""}" data-action="toggle-fav-filter">${favCount > 0 ? `★ ${favCount}` : "★"}</button>` +
       CATEGORIES.map(
         (c) =>
           `<button type="button" class="wb-mchip ${state.category === c.id ? "active" : ""}" data-action="category" data-value="${c.id}">${esc(c.short)}</button>`
@@ -756,20 +1013,24 @@
 
     document.getElementById("wb-list-items").innerHTML = items.length
       ? items
-          .map(
-            (p) => `
-            <button type="button" class="wb-item ${selected && selected.id === p.id ? "active" : ""}" data-select-id="${p.id}">
-              <span class="wb-item-title">${hl(p.title, state.query)}</span>
-              <span class="wb-item-preview">${hl(p.promptZh, state.query)}</span>
+          .map((p) => {
+            const preview = p.summaryZh ? p.scenario || p.summaryZh : p.promptZh;
+            const isFav = state.favs.has(p.id);
+            return `
+            <button type="button" class="wb-item ${selected && selected.id === p.id ? "active" : ""}" data-select-id="${esc(p.id)}">
+              <div class="wb-item-head">
+                <span class="wb-item-title">${hl(p.title, state.query)}</span>
+                <span class="wb-item-star" ${isFav ? "" : "hidden"} aria-hidden="true">★</span>
+              </div>
+              <span class="wb-item-preview">${hl(preview, state.query)}</span>
               <span class="wb-item-foot">
                 <span>${esc(p.author)}</span>
-                ${p.promptEn ? '<span class="wb-en-tag">EN</span>' : ""}
               </span>
             </button>
-          `
-          )
+          `;
+          })
           .join("")
-      : `<div class="wb-empty"><span>无匹配结果</span><button type="button" class="wb-btn-ghost" data-action="reset">重置</button></div>`;
+      : `<div class="wb-empty"><span>${state.onlyFavs && state.favs.size === 0 ? "暂无收藏" : "无匹配结果"}</span><button type="button" class="wb-btn-ghost" data-action="reset">重置</button></div>`;
 
     const selChanged = selected && selected.id !== lastSelectedId;
     const animClass =
@@ -794,13 +1055,42 @@
       const el = document.getElementById(id);
       if (el && el.value !== state.query) el.value = state.query;
     }
+    for (const wrapId of ["wb-d-search-wrap", "wb-m-search-wrap"]) {
+      document.getElementById(wrapId)?.classList.toggle("has-value", Boolean(state.query));
+    }
     document.querySelectorAll('[data-action="clear-search"]').forEach((btn) => {
       btn.classList.toggle("visible", Boolean(state.query));
     });
 
     requestAnimationFrame(() => {
+      syncSegIndicator("wb-sources");
+      syncSegIndicator("wb-m-sources");
       syncNavIndicator();
       syncListIndicator();
+    });
+  }
+
+  function updateFavoriteDomInPlace(id, added) {
+    saveFavs(state.favs);
+    toast(added ? "已收藏" : "已取消收藏");
+    if (state.onlyFavs) {
+      render();
+      return;
+    }
+    const favCount = PROMPTS.filter((p) => state.favs.has(p.id)).length;
+    const favCountEl = document.getElementById("wb-fav-count");
+    if (favCountEl) favCountEl.textContent = String(favCount);
+    const mobileFavChip = document.querySelector('.wb-mchip[data-action="toggle-fav-filter"]');
+    if (mobileFavChip) mobileFavChip.textContent = favCount > 0 ? `★ ${favCount}` : "★";
+
+    const rowStar = document.querySelector(`.wb-item[data-select-id="${CSS.escape(id)}"] .wb-item-star`);
+    if (rowStar) rowStar.hidden = !added;
+
+    document.querySelectorAll(`[data-action="toggle-fav"][data-id="${CSS.escape(id)}"]`).forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(added));
+      btn.setAttribute("aria-label", added ? "取消收藏" : "收藏");
+      const poly = btn.querySelector("polygon");
+      if (poly) poly.setAttribute("fill", added ? "currentColor" : "none");
     });
   }
 
@@ -809,11 +1099,66 @@
   render();
 
   window.addEventListener("resize", () => {
+    syncSegIndicator("wb-sources");
+    syncSegIndicator("wb-m-sources");
     syncNavIndicator();
     syncListIndicator();
   });
 
+  window.addEventListener("hashchange", () => {
+    const hash = window.location.hash || "";
+    if (!hash.startsWith("#item-")) return;
+    const match = findPromptByIdOrAlias(hash.slice("#item-".length));
+    if (!match) return;
+    state.selectedId = match.id;
+    if (window.matchMedia("(max-width: 900px)").matches) state.drawerOpen = true;
+    render();
+  });
+
   document.getElementById("app").addEventListener("click", (e) => {
+    const zoomBtn = e.target.closest("[data-zoom]");
+    if (zoomBtn) {
+      openLightbox(zoomBtn.dataset.zoom);
+      return;
+    }
+
+    const toggleBlockBtn = e.target.closest("[data-toggle-blang]");
+    if (toggleBlockBtn) {
+      const key = toggleBlockBtn.dataset.toggleBlang;
+      const p = PROMPTS.find((item) => item.id === toggleBlockBtn.dataset.promptId);
+      const idx = Number(toggleBlockBtn.dataset.idx);
+      const block = p?.blocks?.[idx];
+      if (!block) return;
+      const cur = state.blockLang[key] || "en";
+      const next = cur === "en" ? "zh" : "en";
+      state.blockLang[key] = next;
+      const blockEl = toggleBlockBtn.closest(".wb-block");
+      const preEl = blockEl?.querySelector(".wb-block-pre");
+      if (preEl) {
+        const txt = next === "zh" && block.contentZh ? block.contentZh : block.contentEn;
+        preEl.innerHTML = hl(txt, state.query);
+      }
+      toggleBlockBtn.textContent = next === "en" ? "中文" : "EN";
+      return;
+    }
+
+    const copyBlockBtn = e.target.closest("[data-copy-block]");
+    if (copyBlockBtn) {
+      const p = PROMPTS.find((item) => item.id === copyBlockBtn.dataset.copyBlock);
+      const idx = Number(copyBlockBtn.dataset.idx);
+      const block = p?.blocks?.[idx];
+      if (!block) return;
+      const key = `${p.id}_${idx}`;
+      const curLang = state.blockLang[key] || "en";
+      const payload = curLang === "zh" && block.contentZh ? block.contentZh : block.contentEn;
+      copyText(payload, curLang === "en" ? "EN" : "");
+      const blockEl = copyBlockBtn.closest(".wb-block");
+      if (blockEl) flashPromptBlock(blockEl);
+      const actBtn = blockEl?.querySelector(`.wb-mini-btn[data-copy-block]`);
+      if (actBtn) flashButton(actBtn);
+      return;
+    }
+
     const copyEl = e.target.closest("[data-copy-id]");
     if (copyEl) {
       const p = PROMPTS.find((item) => item.id === copyEl.getAttribute("data-copy-id"));
@@ -837,6 +1182,7 @@
       const nextIdx = items.findIndex((p) => p.id === nextId);
       selectionDir = nextIdx > prevIdx ? 1 : nextIdx < prevIdx ? -1 : 0;
       state.selectedId = nextId;
+      syncUrlId(nextId);
       if (window.matchMedia("(max-width: 900px)").matches) state.drawerOpen = true;
       render();
       return;
@@ -856,12 +1202,23 @@
     } else if (action === "toggle-one") {
       state.onlyOneLiner = !state.onlyOneLiner;
       selectionDir = 0;
+    } else if (action === "toggle-fav-filter") {
+      state.onlyFavs = !state.onlyFavs;
+      selectionDir = 0;
+    } else if (action === "toggle-fav") {
+      const id = act.getAttribute("data-id");
+      if (!id) return;
+      const added = !state.favs.has(id);
+      if (added) state.favs.add(id);
+      else state.favs.delete(id);
+      updateFavoriteDomInPlace(id, added);
+      return;
     } else if (action === "toggle-theme") {
       applyTheme(state.theme === "dark" ? "light" : "dark", true);
       return;
     } else if (action === "clear-search") {
       state.query = "";
-      (document.getElementById("search-desktop") || document.getElementById("search-mobile"))?.focus();
+      focusSearch();
     } else if (action === "close-drawer") {
       state.drawerOpen = false;
       syncDrawer();
@@ -889,6 +1246,7 @@
       state.category = "all";
       state.source = "all";
       state.onlyOneLiner = false;
+      state.onlyFavs = false;
     }
     render();
   });
@@ -902,12 +1260,15 @@
   });
 
   document.addEventListener("keydown", (e) => {
+    const imgDlg = document.getElementById("img-dialog");
+    if (imgDlg?.open) return;
+
     const tag = (e.target && e.target.tagName) || "";
     const editing = tag === "INPUT" || tag === "TEXTAREA" || (e.target && e.target.isContentEditable);
 
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      (document.getElementById("search-desktop") || document.getElementById("search-mobile"))?.focus();
+      focusSearch();
       return;
     }
 
@@ -928,7 +1289,7 @@
 
     if (e.key === "/") {
       e.preventDefault();
-      (document.getElementById("search-desktop") || document.getElementById("search-mobile"))?.focus();
+      focusSearch();
     } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       const items = filterPrompts(state);
       if (!items.length) return;
@@ -938,6 +1299,7 @@
       if (next === idx) return;
       selectionDir = next > idx ? 1 : -1;
       state.selectedId = items[next].id;
+      syncUrlId(state.selectedId);
       render();
       document.querySelector(".wb-item.active")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
@@ -945,22 +1307,26 @@
 
   window.MagicPromptsAPI = {
     version: APP_VERSION,
-    getState: () => ({ ...state, total: PROMPTS.length, visible: filterPrompts(state).length }),
+    getState: () => ({ ...state, favs: [...state.favs], total: PROMPTS.length, visible: filterPrompts(state).length }),
     list: (opts) => filterPrompts(opts || state),
-    getById: (id) => PROMPTS.find((p) => p.id === id) || null,
+    getById: (id) => findPromptByIdOrAlias(id),
     setTheme: (theme) => applyTheme(theme, true),
     openShare: openShareModal,
     select: (id) => {
-      state.selectedId = id;
+      const match = findPromptByIdOrAlias(id);
+      if (!match) return;
+      state.selectedId = match.id;
+      syncUrlId(match.id);
       render();
     },
-    setFilter: ({ query, category, source, onlyOneLiner } = {}) => {
+    setFilter: ({ query, category, source, onlyOneLiner, onlyFavs } = {}) => {
       if (query !== undefined) state.query = query;
       if (category !== undefined) state.category = category;
       if (source !== undefined) state.source = source;
       if (onlyOneLiner !== undefined) state.onlyOneLiner = Boolean(onlyOneLiner);
+      if (onlyFavs !== undefined) state.onlyFavs = Boolean(onlyFavs);
       render();
       return filterPrompts(state).length;
-    }
+    },
   };
 })();
