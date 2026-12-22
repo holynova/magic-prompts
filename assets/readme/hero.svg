@@ -31,20 +31,20 @@
     <text x="0" y="114" fill="#F4F6F8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="60" font-weight="700" letter-spacing="-0.03em">Magic Prompts</text>
 
     <!-- Concrete Description -->
-    <text x="0" y="158" fill="#A2ACB6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="400">92 curated prompts &amp; @poteto field notes with</text>
-    <text x="0" y="190" fill="#A2ACB6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="400">translations, instant search, and one-click copy.</text>
+    <text x="0" y="158" fill="#A2ACB6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="400">112 curated prompts, @poteto notes &amp; Next Token</text>
+    <text x="0" y="190" fill="#A2ACB6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif" font-size="22" font-weight="400">practices with instant search and one-click copy.</text>
 
     <!-- Metadata pills -->
     <g transform="translate(0 218)">
-      <rect x="0" y="0" width="160" height="34" rx="8" fill="#131918" stroke="#22C55E" stroke-opacity="0.35" stroke-width="1"/>
+      <rect x="0" y="0" width="172" height="34" rx="8" fill="#131918" stroke="#22C55E" stroke-opacity="0.35" stroke-width="1"/>
       <circle cx="18" cy="17" r="4" fill="#22C55E"/>
-      <text x="32" y="23" fill="#D5F5E3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="500">92 Entries</text>
+      <text x="32" y="23" fill="#D5F5E3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="500">112 Entries</text>
 
-      <rect x="174" y="0" width="144" height="34" rx="8" fill="#13161A" stroke="#262C33" stroke-width="1"/>
-      <text x="246" y="23" text-anchor="middle" fill="#C7D0D9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="500">@poteto × 26</text>
+      <rect x="186" y="0" width="144" height="34" rx="8" fill="#13161A" stroke="#262C33" stroke-width="1"/>
+      <text x="258" y="23" text-anchor="middle" fill="#C7D0D9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="500">@poteto × 26</text>
 
-      <rect x="332" y="0" width="144" height="34" rx="8" fill="#13161A" stroke="#262C33" stroke-width="1"/>
-      <text x="404" y="23" text-anchor="middle" fill="#C7D0D9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="500">Zero Build</text>
+      <rect x="344" y="0" width="144" height="34" rx="8" fill="#13161A" stroke="#262C33" stroke-width="1"/>
+      <text x="416" y="23" text-anchor="middle" fill="#C7D0D9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="500">Zero Build</text>
     </g>
   </g>
 

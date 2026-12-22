@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" id="theme-color-meta" content="#FAF9F6" />
   <title>神奇提示词 · Magic Prompts</title>
-  <meta name="description" content="精选 92 条高杠杆 AI 提示词与 @poteto 实战手册：中英双语对照、多段 Prompt 模板、原帖图解、一键复制与离线二维码分享。" />
+  <meta name="description" content="精选 112 条高杠杆 AI 提示词、@poteto 实战手册与 Next Token 播客最佳实践：中英双语对照、多段 Prompt 模板、原帖图解、一键复制与离线二维码分享。" />
   <link rel="canonical" href="https://tools.xiaosang.cc/magic-prompts/" />
   <link rel="alternate" type="text/plain" href="./llms.txt" title="Markdown for AI Agents" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="神奇提示词 · Magic Prompts" />
-  <meta property="og:description" content="精选 92 条高杠杆 AI 提示词与 @poteto 实战手册，中英双语对照，支持搜索、分类、一键复制与卡片分享。" />
+  <meta property="og:description" content="精选 112 条高杠杆 AI 提示词、@poteto 实战手册与 Next Token 播客最佳实践，中英双语对照，支持搜索、分类、一键复制与卡片分享。" />
   <meta property="og:url" content="https://tools.xiaosang.cc/magic-prompts/" />
   <meta property="og:image" content="https://tools.xiaosang.cc/magic-prompts/assets/screenshot.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -22,9 +21,11 @@
         var q = new URLSearchParams(window.location.search).get("theme");
         var t = (q === "light" || q === "dark") ? q : localStorage.getItem("magic-prompts-theme");
         if (t !== "light" && t !== "dark") {
-          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          t = "light";
         }
         document.documentElement.setAttribute("data-theme", t);
+        var m = document.getElementById("theme-color-meta");
+        if (m) m.setAttribute("content", t === "dark" ? "#0B0C0E" : "#FAF9F6");
       } catch (e) {}
     })();
   </script>

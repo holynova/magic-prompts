@@ -1,5 +1,5 @@
-// Unified Prompt & @poteto Field Manual Dataset
-// 92 curated entries: 67 community prompts (with bm-poteto-delusional enriched) + 25 @poteto handbook notes (26 total under @poteto).
+// Unified Prompt, @poteto Field Manual & Next Token Podcast Dataset
+// 112 curated entries: 67 community prompts + 25 @poteto handbook notes + 20 Next Token podcast prompts & best practices.
 
 window.PROMPT_CATEGORIES = [
   {
@@ -41,6 +41,11 @@ window.PROMPT_CATEGORIES = [
     "id": "creative-explain",
     "label": "理解与创意生成",
     "short": "理解/创意"
+  },
+  {
+    "id": "next-token",
+    "label": "Next Token 播客",
+    "short": "Next Token"
   }
 ];
 
@@ -64,6 +69,10 @@ window.PROMPT_SOURCES = [
   {
     "id": "poteto",
     "label": "@poteto"
+  },
+  {
+    "id": "next-token",
+    "label": "播客"
   }
 ];
 
@@ -2812,6 +2821,478 @@ window.MAGIC_PROMPTS = [
       "Scale",
       "Grok Build",
       "Benchmark"
+    ]
+  },
+  {
+    "id": "nt-010-project-owner",
+    "title": "让模型当项目 Owner：只给终点，不微操过程",
+    "scenario": "使用顶尖模型做产品设计、界面重构或复杂编程，希望突破自己审美和方案上限时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #010 · 16 / 让模型当项目 Owner，重新检查旧 Skill",
+    "author": "杨攀 · Next Token #010",
+    "date": "2026-11-16",
+    "url": "https://nexttoken.tv/weekly/010/transcript",
+    "isOneLiner": true,
+    "originalLang": "zh",
+    "promptZh": "你是这个项目与代码库的唯一 Owner，这个作品属于你，而不是在替我执行需求。\n我只提供最终目标（终点）：[描述核心目标与目标用户]。\n实现路径、架构选型、交互细节与视觉审美全部由你自主决定，请按你心目中最高品味、最完整的标准来设计和交付，不要受限于常规保守做法。",
+    "promptEn": "",
+    "why": "杨攀在 #010 分享：当顶尖模型（如 Fable 5.2 / Opus 5.5 级）审美与架构能力已高于普通用户时，以“甲方派活”方式微操过程会锁死上限；把项目所有权交还模型、只对齐终点，产出质量能大幅跃升。",
+    "tags": [
+      "Next Token",
+      "一句话",
+      "Owner",
+      "放权",
+      "杨攀"
+    ]
+  },
+  {
+    "id": "nt-015-generalize-fix",
+    "title": "修 Bug 防“头痛医头”必加尾句：包括但不限于全局泛化",
+    "scenario": "在页面、3D 场景或代码中只举了 3–5 个典型缺陷，不想 AI 只打单点补丁时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #015 · 06 / 从一块地毯到土狼时间，怎么说清哪里不对",
+    "author": "歸藏 · Next Token #015",
+    "date": "2026-12-20",
+    "url": "https://nexttoken.tv/weekly/015/transcript",
+    "isOneLiner": true,
+    "originalLang": "zh",
+    "promptZh": "以上列出的几个问题仅为举例，「包括但不限于」这些问题。我不是只让你单点修这几处——请你先抽象出根因，在全局代码与复用的同类组件/场景中全面排查并一次性彻底修干净。",
+    "promptEn": "",
+    "why": "歸藏在 #015 总结：用户不可能把所有问题穷尽，而 AI 默认只会老老实实修你点名的那一处；在反馈末尾补上“包括但不限于、排查同类根因全局修复”，能直接把修复行为拉齐到资深工程师水准。",
+    "tags": [
+      "Next Token",
+      "一句话",
+      "修Bug",
+      "全局排查",
+      "歸藏"
+    ]
+  },
+  {
+    "id": "nt-010-search-best-practice",
+    "title": "「先搜索行业最佳实践，再动手」：用外部共识拉高审美与手感",
+    "scenario": "启动新 UI 设计、复杂功能开发，或遇到 AI 凭直觉拿捏不准的领域（如动作打击感）时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #010 · 17 / Carbon 体验与最佳实践检索",
+    "author": "向阳乔木 & 橘子 · Next Token #010",
+    "date": "2026-11-16",
+    "url": "https://nexttoken.tv/weekly/010/transcript",
+    "isOneLiner": true,
+    "originalLang": "zh",
+    "promptZh": "在开始写代码或出设计稿之前，先联网搜索当前领域口碑最好的头部产品（如海外标杆产品）与主创公开分享的「行业最佳实践」，提炼 3–5 条可落地标准对齐后再动手实现。",
+    "promptEn": "",
+    "why": "向阳乔木在 #010 点破：“搜索”负责扩充静态权重之外的一手参考，“最佳实践”则锚定行业共识的美好；橘子靠让 AI 打开浏览器扒 Craft、Linear 等海外标杆，直接做出超越原设计师的界面。",
+    "tags": [
+      "Next Token",
+      "一句话",
+      "最佳实践",
+      "搜索",
+      "向阳乔木",
+      "橘子"
+    ]
+  },
+  {
+    "id": "nt-007-10x-wish-coding",
+    "title": "「十倍约束 + 许愿式编程」：倒逼 AI 跳出平庸微调",
+    "scenario": "做性能优化、包体压缩或解决工程瓶颈，AI 只在旧方案里小修小补时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #007 · 17 / 不用守着电脑：边做边改，只说自己要什么",
+    "author": "橘子 & 歸藏 · Next Token #007",
+    "date": "2026-10-26",
+    "url": "https://nexttoken.tv/weekly/007/transcript",
+    "isOneLiner": true,
+    "originalLang": "zh",
+    "promptZh": "我只要最终结果，不干预你的实现路径。当前状态：[如耗时 10 秒 / 包体 100MB]；请按「十倍极限约束」重构，直接优化到 [如 0.2 秒以内 / 8MB 以内]，且不牺牲核心体验。请跳出常规微调，从底层架构或管线重新找最优解。",
+    "promptEn": "",
+    "why": "橘子在 #007 分享：把 AI 当作智商高你 20 点的专家，别说“10 秒优到 5 秒”，直接要“优到 0.2 秒”；歸藏在 #010 同样靠 10MB 平台硬约束，让模型把 100 多兆 3D 游戏极限压缩到 8MB。",
+    "tags": [
+      "Next Token",
+      "一句话",
+      "十倍约束",
+      "许愿编程",
+      "橘子",
+      "歸藏"
+    ]
+  },
+  {
+    "id": "nt-011-full-repo-blindspot",
+    "title": "百万上下文「全库盲区诊断」空会话提示词",
+    "scenario": "维护复杂多模块项目，感觉陷入视野盲区、不知道下一步最高杠杆改动在哪时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #011 · 20 / 全库通读寻找开发者忽视的盲区",
+    "author": "杨攀 · Next Token #011",
+    "date": "2026-11-21",
+    "url": "https://nexttoken.tv/weekly/011/transcript",
+    "isOneLiner": true,
+    "originalLang": "zh",
+    "promptZh": "请先完整通读本仓库的全部代码与架构（不要只看局部文件）。在理解现有工程边界后，不要列举琐碎流水账建议，直接指出：当前项目「最该优先解决或推进」的 1–3 个核心问题，以及开发者最容易忽视的架构/产品盲区，并给出判断依据与落地方案。",
+    "promptEn": "",
+    "why": "杨攀在 #011 实测：用具备真 100 万上下文且中段检索不衰减的模型开一个全新空会话通读全库，往往能跳出作者惯性视角，一眼揪出真正致命的忽视盲区。",
+    "tags": [
+      "Next Token",
+      "一句话",
+      "长上下文",
+      "代码审查",
+      "杨攀"
+    ]
+  },
+  {
+    "id": "nt-015-mckinsey-100",
+    "title": "「麦肯锡 100 行业黑话 + 标杆对标」跨行咒语升级法",
+    "scenario": "跨行做网页、游戏或视频剪辑，觉得效果不对劲却说不出专业词来精准调动模型时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #015 · 06 / 从一块地毯到土狼时间，怎么说清哪里不对",
+    "author": "向阳乔木 & 杨攀 · Next Token #015",
+    "date": "2026-12-20",
+    "url": "https://nexttoken.tv/weekly/015/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "【第一步：100 个行业黑话速通（武装咒语词库）】\n我要进入 [目标领域，如：网页交互 / 平台跳跃游戏手感 / 综艺风剪辑]，请整理该领域最核心、最能精准调动专业效果的 100 个专业术语/行业黑话（如游戏里的 Coyote Time 土狼时间、剪辑里的花字与节奏反转），按维度分类，每个词配一句大白话解释和适用场景，做成可检索的网页卡片供我速查。\n\n【第二步：标杆产品精准锚定（替代空泛的“做最好”）】\n接下来我要做 [具体产品]，请重点对标行业体验最顶尖的 2–3 个标杆：[标杆 A] 和 [标杆 B]（如做阅读器对标 iBooks、Readwise）。先拆解它们的核心交互与细节标准，再结合以上专业术语将作品对齐到这一水准。",
+    "promptEn": "",
+    "why": "大模型早已内化各行业最优解，但大白话（“做最好”“手感有点僵”）难以命中对应潜空间；先用“100 黑话”补齐精准专业词汇，再用 2–3 个具体标杆锚定审美基线，能瞬间解锁专家级产出。",
+    "tags": [
+      "Next Token",
+      "行业黑话",
+      "标杆对标",
+      "跨行创作",
+      "向阳乔木",
+      "杨攀"
+    ]
+  },
+  {
+    "id": "nt-012-zero-constraint-polish",
+    "title": "「零技术限制」放权打磨提示词，激发模型主动补齐杀手级功能",
+    "scenario": "产品基础功能已跑通，自己想不出还能怎么拔高体验与产品价值时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #012 · 04 / Opus 5.6、黎曼猜想与文明升维",
+    "author": "向阳乔木 · Next Token #012",
+    "date": "2026-11-30",
+    "url": "https://nexttoken.tv/weekly/012/transcript",
+    "isOneLiner": true,
+    "originalLang": "zh",
+    "promptZh": "当前产品的基础功能已经完成，请站在顶级产品经理与设计师的视角自主审视现有体验并继续打磨迭代：让它更好看、更易用、更有实用价值。不预设具体功能清单或技术限制，直接构思并实现你认为最能提升产品上限的高价值细节。",
+    "promptEn": "",
+    "why": "向阳乔木在 #012 实战：做完网页后只给了这句放权指令，模型自主构思出“勾选 Logo 一键生成 Homebrew 安装脚本”的超预期杀手级功能；不微操过程反而能释放模型的产品级想象力。",
+    "tags": [
+      "Next Token",
+      "一句话",
+      "自主迭代",
+      "产品打磨",
+      "向阳乔木"
+    ]
+  },
+  {
+    "id": "nt-007-what-to-learn",
+    "title": "「什么值得学」高 ROI 技能发掘元提示词",
+    "scenario": "想在某个工作或生活领域快速筛选“学得快、规则可复用、每周都能用上”的高杠杆技能时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #007 · 14 / 什么值得学：向 AI 提问与真实的人际交流",
+    "author": "向阳乔木 · Next Token #007",
+    "date": "2026-10-26",
+    "url": "https://nexttoken.tv/weekly/007/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "请聚焦在 [目标领域，如：编程提效 / 日常办公 / 内容创作 / 个人财务]，为我筛选 10 个最高 ROI 的实用技能。入选必须同时满足 4 条硬标准：\n1. 规则可复用：底层是一套可重复利用的规则体系，而非死记硬背的零散技巧；\n2. 高衍生性：掌握核心规则后，能衍生迁移出多种不同用法和场景；\n3. 极低学习成本：花极少时间（几十分钟到半天）即可入门上手；\n4. 高频复利：在真实工作/生活中每周至少能用上一次（类似正则表达式、快捷键）。\n请按「技能名 / 一句话核心规则 / 预计耗时 / 每周高频场景 / 入门第一步」输出。",
+    "promptEn": "",
+    "why": "向阳乔木在 #007 分享：这是他连续追问 AI 五轮后由模型反向提炼出的筛选元标准，精准剔除了“听起来高级但用不上”或学习曲线过陡的知识，他直接据此做出了「什么值得学」专题站。",
+    "tags": [
+      "Next Token",
+      "学习方法",
+      "高ROI",
+      "元提示词",
+      "向阳乔木"
+    ]
+  },
+  {
+    "id": "nt-012-slim-harness",
+    "title": "模型跨代升级必做 Routine：删掉 90% 旧文档与过时 Skill，AGENTS.md 压到一页纸",
+    "scenario": "模型大版本升级后，发现套用老项目里写满规矩的 AGENTS.md 或旧 Skill 反而效果变差时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #004 / #010 / #012 / #015 四位主理人长期共识",
+    "author": "歸藏 & 杨攀 & 橘子 · Next Token #012",
+    "date": "2026-11-30",
+    "url": "https://nexttoken.tv/weekly/012/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "请以当前最新模型的能力边界，审计我项目中的 AGENTS.md、历史交接文档与本地 Skills：\n1. 识别并列出所有「为弥补上一代模型短板」而写的保姆式步骤、冗余规则与过度防御性约束（目标砍掉 80%–90% 历史废话）；\n2. 严格保留三类真正不可推导的资产：个人审美偏好（Encoded Preference）、已调研沉淀的专属事实资料、以及外部工具/CLI 的准确说明书；\n3. 将最终的 AGENTS.md 压缩到「一页屏幕即可完整看完」的长度，并说明每一处删改理由。",
+    "promptEn": "",
+    "why": "歸藏把老项目 26 万行交接文档和旧 Harness 删掉 90%、只留一页纸 AGENTS.md 后效率飙升；杨攀与橘子也在 #010/#015 印证：旧 Skill 对新一代强模型常构成负向约束，定期用新模型给旧 Skill 做减法是必做 Routine。",
+    "tags": [
+      "Next Token",
+      "AGENTS.md",
+      "Skill瘦身",
+      "最佳实践",
+      "歸藏",
+      "杨攀"
+    ]
+  },
+  {
+    "id": "nt-013-three-stage-models",
+    "title": "三阶段多模型「规划—执行—核验」黄金分工工作流",
+    "scenario": "开发中大型功能，既想吃满顶级模型的架构品味，又想控制 Token 成本和执行速度时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #013 · 06 / 编程工具洗牌、多模型分工与 ChatGPT 四周年",
+    "author": "歸藏 & 向阳乔木 & 杨攀 · Next Token #013",
+    "date": "2026-12-07",
+    "url": "https://nexttoken.tv/weekly/013/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "【三阶段多模型协作分工】\n1. 规划阶段（最强推理/审美模型，纯对话极省 Token）：\n「我们要实现 [目标功能]，先不要写大段代码。请和我对齐产品思路、边界与潜在隐患，最终输出一份结构清晰、可直接交给执行模型落地的 Plan 文档。」\n\n2. 执行阶段（高性价比 / 高速度 / 强服从“工兵”模型）：\n「严格按这份 Plan 文档逐步实现代码，不擅自删减需求、不偷懒，完成后自测跑通。」\n\n3. 核验阶段（强工程力审查模型）：\n「对照最初的 Plan 逐项审查本次改动，重点排查逻辑 Bug、架构退化与边界遗漏，直接给出精确修复。」",
+    "promptEn": "",
+    "why": "四位主理人在 #013 总结的帕累托最优实践：顶级模型纯聊天定 Plan 消耗极少却决定了天花板；把重体力编码交给便宜、快速、不偷懒的执行模型，最后由强工程模型核验兜底，质量与成本兼得。",
+    "tags": [
+      "Next Token",
+      "多模型分工",
+      "Plan",
+      "最佳实践",
+      "歸藏",
+      "向阳乔木"
+    ]
+  },
+  {
+    "id": "nt-015-persistent-start",
+    "title": "「节点标准 + 质量门禁 + 固定会话复用」一键启动持续模式",
+    "scenario": "每周/每日重复的多步骤复杂生产流（剪播客、精校字幕、多平台发布），想一句话跑完时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #015 · 02 / 一句「启动」，能剪完一期播客吗？",
+    "author": "杨攀 · Next Token #015",
+    "date": "2026-12-20",
+    "url": "https://nexttoken.tv/weekly/015/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "请你以「持续模式」执行本工作流。我只需将原始素材放到约定目录并输入「启动」：\n1. 按既定流程节点推进，每个节点必须通过对应的质量门禁（如自动列出疑似听错/口癖清单，拿不准的调用多模态回听原音核对），未过门禁不得进入下一环；\n2. 遇到必须人工拍板的节点（如专有名词/最终审核）主动暂停叫我；在我审核期间，并行推进无依赖的其他子任务，不要空等；\n3. 涉及长期重复的子任务（如各平台分发、数据冷备）不要新建匿名会话，直接复用配置中绑定的历史专属会话 ID，持续继承上下文经验。",
+    "promptEn": "",
+    "why": "杨攀在 #015 实操剪播客的终极形态：用明确节点标准 + 自动门禁守住下限，人工只在关键断点拍板并让 Agent 趁机并行，再靠固定会话 ID 避免每次失忆，把几十轮催促压缩成一句「启动」。",
+    "tags": [
+      "Next Token",
+      "持续模式",
+      "质量门禁",
+      "会话复用",
+      "杨攀"
+    ]
+  },
+  {
+    "id": "nt-009-unified-context",
+    "title": "跨 Agent 个人上下文收口：唯一仓库 + 双 Markdown 索引 + 临时看板",
+    "scenario": "同时用多个 AI 工具，经常忘记在哪聊过、项目散落各地且担心换工具丢失记忆资产时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #009 · 02 / Agent 与个人上下文（含 #006 项目索引）",
+    "author": "歸藏 & 向阳乔木 · Next Token #009",
+    "date": "2026-11-09",
+    "url": "https://nexttoken.tv/weekly/009/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "【跨 Agent 上下文统一收口规范】\n1. 唯一资产库（SSOT）：把所有 Agent 的对话结论、复盘与产出统一回流到我掌控的开放仓库（如 GitHub Markdown 仓库 + 异地备份），不把核心上下文锁死在单一封闭产品内。\n2. 极简双 Markdown 索引：\n   - `memory.md`：沉淀跨工具决策偏好、可复用组件与踩坑记录；\n   - `projects-map.md`：记录全部本地/云端项目的路径与职责映射，让主入口 Agent 自己按图索骥，免去人肉切窗口。\n3. 用“一次性临时看板”替代常驻管理后台：需要全局看进度时，直接指令「基于当前仓库状态临时生成一个可视化看板，看完即弃」。",
+    "promptEn": "",
+    "why": "AI 产品更迭极快，唯一有长期复利的是你自己的 Context；歸藏与向阳乔木把不同工具按“获取生态上下文的能力”分工，全部回流到双 Markdown 开放库，需要盘点时临时生成看板、用完即删。",
+    "tags": [
+      "Next Token",
+      "个人上下文",
+      "SSOT",
+      "临时看板",
+      "歸藏",
+      "向阳乔木"
+    ]
+  },
+  {
+    "id": "nt-009-blind-ab-custom",
+    "title": "「真实样本 + 匿名盲选三版」私人定制调优闭环",
+    "scenario": "做音频降噪消回声、画面调色或文风调优等强主观体感任务，想超越通用商业软件时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #009 · 04 / 软件和游戏网文化与实践",
+    "author": "杨攀 & 歸藏 · Next Token #009",
+    "date": "2026-11-09",
+    "url": "https://nexttoken.tv/weekly/009/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "请针对我提供的真实原始样本（[附上音频片段 / 实拍照片 / 原始样稿]）做专属定制优化，不要套用通用默认参数：\n1. 先分析该样本的真实环境特征与具体缺陷（如房间回声频段、光线肤色）；\n2. 专为我这一个场景独立实现 3 套差异化处理方案，并先自跑客观 Benchmark；\n3. 将 3 份产出匿名编号为 A / B / C 交给我（或目标听众/用户）进行「盲测」，不要提前透露各自算法；\n4. 待我盲选出体感最优的版本后，再固化脚本并做精细微调。",
+    "promptEn": "",
+    "why": "商业软件必须迁就从 3 岁到 70 岁的所有设备环境，只能取折中解；杨攀在 #009 让 AI 针对自己录播环境现场写 3 版降噪让听友盲听选优，既消除先入为主偏见，又做出远超通用软件的定制效果。",
+    "tags": [
+      "Next Token",
+      "盲测",
+      "私人定制",
+      "闭环调优",
+      "杨攀",
+      "歸藏"
+    ]
+  },
+  {
+    "id": "nt-006-persona-brainstorm",
+    "title": "经典人设只做「多视角脑爆」，执行坚决回归单 Agent",
+    "scenario": "做产品脑爆需要多元尖锐视角，或在设计 Multi-Agent 时纠结要不要让多个 Bot 群聊干活时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #006 · 12–13 / 影视角色脑爆与多 Agent 内耗陷阱",
+    "author": "杨攀 & 橘子 & 歸藏 · Next Token #006",
+    "date": "2026-10-19",
+    "url": "https://nexttoken.tv/weekly/006/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "【脑爆阶段：直接点名公认经典人设，免写冗长人设描述】\n请分别以以下几位经典人物的视角，对我的方案 [简述想法] 做一轮尖锐圆桌挑刺（每人给 3 条最核心的盲区或增量建议，不客套）：\n- 产品极简与审美视角：Steve Jobs\n- 技术架构与工程上限视角：Jeff Dean\n- 品牌定位与传播视角：《广告狂人》Don Draper / 《穿普拉达的女王》Miranda\n\n【执行铁律】\n脑爆收束后立刻解散多角色，把最终方案交给「单个主 Agent」端到端交付；绝不让多 Agent 开会互改内耗 Token，拆分子 Bot 的唯一理由是后台异步并发。",
+    "promptEn": "",
+    "why": "公认真实/影视人物的特质已沉淀在模型权重里，点名即可零成本激活犀利视角；但正如橘子吐槽的“人类在 AI Native，Agent 却在 Human Native”，多角色干活只会复刻组织内耗，执行必须单人闭环。",
+    "tags": [
+      "Next Token",
+      "Multi-Agent",
+      "头脑风暴",
+      "并发",
+      "杨攀",
+      "橘子"
+    ]
+  },
+  {
+    "id": "nt-006-anti-slop-video",
+    "title": "去 AI Slop 视频流：先审 Markdown 分镜 + 禁纯 SVG + 强搜真实素材",
+    "scenario": "用 Agent 自动剪口播视频或做热点科普短片，但成片充满廉价 SVG 动画“AI 味”时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #006 · 11 / 不开电脑做自媒体：分镜、真实素材、剪辑一条龙",
+    "author": "歸藏 · Next Token #006",
+    "date": "2026-10-19",
+    "url": "https://nexttoken.tv/weekly/006/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "基于我提供的原始口播视频（A-Roll）或热点素材，请按以下流水线制作成片：\n1. 先输出一份 Markdown 分镜脚本（含文案节奏、每段画面说明与拟配素材清单），等我回复 OK 后再渲染，不要盲做；\n2. 严禁全程用廉价感 SVG 图形敷衍画面！必须主动检索该事件/话题的真实公开新闻图、截图、人物背景资料与质感纹理作为 B-Roll 穿插；\n3. 叙事节奏参考高质量 TED 讲解风格；\n4. 分镜确认后，后台并发剪辑成片并自动触发封面生成，完成后一并交付验收。",
+    "promptEn": "",
+    "why": "一眼假的矢量 SVG 是 AI 视频被贴上 AI Slop 标签的头号元凶；歸藏在 #006 实测：先用轻量 Markdown 分镜把关方向，再强制引入真实公开图片作 B-Roll，质感立刻跃升到专业人工剪辑水准。",
+    "tags": [
+      "Next Token",
+      "去AI味",
+      "视频剪辑",
+      "B-Roll",
+      "歸藏"
+    ]
+  },
+  {
+    "id": "nt-013-audio-video-decouple",
+    "title": "音画解耦与视频控场：火柴人录屏垫底 + 影视工程术语 + 图码动效省 98% 成本",
+    "scenario": "做多语种翻配、漫剧解说或打斗/运镜视频，不想花冤枉钱盲抽视频模型且动作总飘时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #013 & #014 · 音画解耦降本与视频控场实测",
+    "author": "歸藏 & 橘子 · Next Token #013/#014",
+    "date": "2026-12-14",
+    "url": "https://nexttoken.tv/weekly/014/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "【视频控场三件套】\n1. 动作垫底防画面飘：先让编程模型写一段极简前端火柴人打斗/运镜演示并录屏（或找真实动作参考），连同角色/场景/结局参考图一并喂给视频模型。\n2. 写提示词删空泛形容词：全部改为「据实描述肉眼可见的物体与物理动作」+ 精准影视工程术语（景别/推拉摇移跟甩），并按每秒 1–3 个具体动作填满整段时长防模型拖慢；成品偏慢可直接拉 1.2 倍速。\n3. 极致降本（音画解耦）：翻配先让多模态模型把原视频转成带精确时间戳与情绪标记的台词脚本再纯音频生成（省 5–7 倍）；漫剧/解说直接用「静态 PNG + 前端代码动效 + 原生声音模型」替代视频抽卡（5 分钟仅 400 积分 vs 19,000 积分）。",
+    "promptEn": "",
+    "why": "歸藏与橘子在 #013/#014 实测踩坑总结：视频模型会过滤空泛形容词且抽卡极贵，而“前端火柴人垫动作 + 硬核影视术语 + 音画解耦”既能精准控场，又能把制作成本压低几十倍。",
+    "tags": [
+      "Next Token",
+      "AI视频",
+      "音画解耦",
+      "降本",
+      "歸藏",
+      "橘子"
+    ]
+  },
+  {
+    "id": "nt-005-refactor-cleanroom",
+    "title": "AI 大重构两板斧：单测锁逻辑安全换内核 + 架构蒸馏洁净室重写",
+    "scenario": "要把项目迁移到新语言/新底层内核，或参考开源项目理念但脱离原代码与强传染协议时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #005 · 08–10 / 单测换栈、换编辑器内核与洁净室重写",
+    "author": "杨攀 & 橘子 · Next Token #005",
+    "date": "2026-10-08",
+    "url": "https://nexttoken.tv/weekly/005/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "【板斧 A：单测锁逻辑，跨语言/换底层内核】\n准备将底层从 [旧内核/语言，如 Milkdown/Canvas] 替换为 [新内核/语言，如 CodeMirror 6/PixiJS]。\n1. 先为现有核心逻辑补齐高覆盖率单元测试，用测试把行为规范完全锁死；\n2. 不要按人类工程师的“一周工期”评估工作量并退缩，你是 AI，请直接规划并分模块一次性完成替换，跑通全部单测。\n\n【板斧 B：参考开源项目但脱离协议/依赖（洁净室重写）】\n先通读参考项目，将其核心架构、交互理念与关键技术点蒸馏导出为独立设计文档 `ARCHITECTURE.md`（不照搬源码）；再完全脱离原项目代码与依赖，仅基于这份设计文档从零重写一套干净实现。",
+    "promptEn": "",
+    "why": "杨攀与橘子在 #005 实战验证：单测锁死行为规范+纠偏 AI 套用人类工期的保守习惯，能安全完成大规模换栈；“先蒸馏架构文档、再洁净室重写”则能干净吸收开源精华且规避源码照抄与协议传染。",
+    "tags": [
+      "Next Token",
+      "重构",
+      "单测锁逻辑",
+      "洁净室重写",
+      "杨攀",
+      "橘子"
+    ]
+  },
+  {
+    "id": "nt-003-coldstart-selfcheck",
+    "title": "新模型冷启动与跨 Session 全局自检收口",
+    "scenario": "第一时间吃透刚发布的新 API/框架，或并行开了太多分支/定时任务想一键盘点收口时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #001 & #003 · 跨 Session 自检与新模型冷启动",
+    "author": "杨攀 · Next Token #001/#003",
+    "date": "2026-09-21",
+    "url": "https://nexttoken.tv/weekly/003/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "【场景 A：新模型/SDK 冷启动（防知识过时幻觉）】\n[产品/模型名] 刚刚发布（参考链接：[URL]），超出你原有知识截止期。请先联网通读官方文档、API 签名、定价与能力边界，把调研结果整理落盘为 `docs/<名称>-guide.md`；落盘后再基于该文档和我讨论 3 个落地场景并写可运行原型。\n\n【场景 B：跨 Session / 分支 / 定时任务全局收口】\n请检索你在本项目下的历史 Session、Git Branch、Worktree 和运行日志，整理一份收口清单：哪些分支可合并或清理、哪些 Worktree 已废弃、是否有静默失效的定时任务，定位报错根因并给出修复方案。",
+    "promptEn": "",
+    "why": "杨攀在 #001/#003 的两大高频起手式：面对全新 API 先强制调研写文档再干活，彻底消灭幻觉；面对凌乱的多线程分支与定时任务，直接让原生 Agent 横向巡检自查，比人肉收口快一个数量级。",
+    "tags": [
+      "Next Token",
+      "冷启动",
+      "跨Session自检",
+      "Worktree",
+      "杨攀"
+    ]
+  },
+  {
+    "id": "nt-002-code-first-screenshot",
+    "title": "「代码优先 + 截图抽检」替代盲目 GUI 点击，Token 效率飙升",
+    "scenario": "让 Agent 做 3D 建模、视频剪辑、精准海报排版等原本依赖 GUI 软件的任务时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #002 · 04–05 / Blender 代码驱动、FFmpeg 剪片与 HTML 排版",
+    "author": "歸藏 & 杨攀 · Next Token #002",
+    "date": "2026-09-13",
+    "url": "https://nexttoken.tv/weekly/002/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "请不要通过模拟点击 GUI 界面（Computer Use）来完成本任务，改用「代码优先 + 视觉抽检」工作流：\n1. 直接调用底层可编程接口完成主体构建：3D 建模用 Blender bpy / Godot 脚本，视频剪辑用 FFmpeg，海报/文字网格排版先写精准 HTML/CSS；\n2. 仅在关键成片节点渲染或截图一次，由你对照目标视觉效果做验收微调，避免高频截图点界面浪费 Token 与精度。",
+    "promptEn": "",
+    "why": "歸藏与杨攀在 #002 对比发现：全靠 GUI 点击每步都要反复截屏推理，慢且极费 Token；让模型写底层脚本（bpy / FFmpeg / HTML）批量执行、只在终点截图抽检验收，效率与可控性成倍提升。",
+    "tags": [
+      "Next Token",
+      "代码优先",
+      "FFmpeg",
+      "Blender",
+      "歸藏",
+      "杨攀"
+    ]
+  },
+  {
+    "id": "nt-008-geo-ssot",
+    "title": "防 AI 幻觉的 GEO 建站法：原子字段化 SSOT + llms.txt + 友链信任网",
+    "scenario": "个人或独立开发者希望在 AI 搜索时代确保外部 Agent 准确引用自己，不被封闭平台孤立或曲解时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "Next Token Weekly #008 · 08–09 / GEO 与个人网站建立官方信息源",
+    "author": "向阳乔木 & 杨攀 & 歸藏 · Next Token #008",
+    "date": "2026-11-02",
+    "url": "https://nexttoken.tv/weekly/008/transcript",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "请帮我搭建一个零服务器成本（GitHub Pages / Cloudflare Pages）的个人/官方静态站，作为我在公网上的 Single Source of Truth（SSOT）：\n1. 事实原子化：将核心公开信息（身份简介、代表作品、官方链接、关键时间线）拆解为像 Excel 字段一样清晰的最小结构化数据块与语义化 HTML，避免模糊修辞，让 AI 爬虫零歧义提取；\n2. Agent 友好入口：在根目录自动生成标准 `llms.txt`（及结构化 Markdown 摘要），方便各类 Personal Agent 直接读取；\n3. 友链信任网：设置与同行/合作伙伴互相认证的友情链接区，提升在 AI 检索中的信源权重。",
+    "promptEn": "",
+    "why": "三位主理人在 #008 提醒：在封闭 App 反爬、AI 搜索直接给总结的时代，不在开放公网维护一份原子化 SSOT 官网就极易被模型幻觉曲解；零成本静态站 + `llms.txt` + 同行互链是最稳的“To A”信任基建。",
+    "tags": [
+      "Next Token",
+      "GEO",
+      "SSOT",
+      "llms.txt",
+      "向阳乔木",
+      "杨攀"
     ]
   }
 ];

@@ -31,9 +31,13 @@ const categories = ctx.window.PROMPT_CATEGORIES;
 const sources = ctx.window.PROMPT_SOURCES;
 const prompts = ctx.window.MAGIC_PROMPTS;
 
-assert.ok(Array.isArray(categories) && categories.length >= 7);
-assert.ok(Array.isArray(sources) && sources.some((s) => s.id === "poteto"));
-assert.equal(prompts.length, 92, "Expected 92 merged prompts (67 + 25 new @poteto items)");
+assert.ok(Array.isArray(categories) && categories.length >= 8);
+assert.ok(categories.some((c) => c.id === "next-token"), "Missing next-token category");
+assert.ok(Array.isArray(sources) && sources.some((s) => s.id === "poteto") && sources.some((s) => s.id === "next-token"));
+assert.equal(prompts.length, 112, "Expected 112 merged prompts (67 + 25 @poteto + 20 Next Token podcast items)");
+
+const nextTokenItems = prompts.filter((p) => p.category === "next-token");
+assert.equal(nextTokenItems.length, 20, "Expected all 20 Next Token podcast items under next-token category");
 
 const potetoItems = prompts.filter((p) => p.source === "poteto" || p.inPotetoHandbook);
 assert.equal(potetoItems.length, 26, "Expected all 26 @poteto handbook notes accessible under @poteto filter");
@@ -60,4 +64,4 @@ const expectedLlms = buildLlmsTxt({ categories, prompts });
 const actualLlms = fs.readFileSync(path.join(root, "llms.txt"), "utf8");
 assert.equal(actualLlms, expectedLlms, "llms.txt is out of sync with prompts-data.js (run: pnpm run llms)");
 
-console.log(`CHECK PASSED: ${prompts.length} prompts (${potetoItems.length} @poteto, ${potetoBlocks} blocks), assets & llms.txt verified.`);
+console.log(`CHECK PASSED: ${prompts.length} prompts (${potetoItems.length} @poteto, ${potetoBlocks} blocks, ${nextTokenItems.length} Next Token), assets & llms.txt verified.`);

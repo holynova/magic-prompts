@@ -79,7 +79,7 @@
       const saved = localStorage.getItem("magic-prompts-theme");
       if (saved === "light" || saved === "dark") return saved;
     } catch (_) {}
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    return "light";
   }
 
   function resolveInitialId() {
@@ -194,19 +194,22 @@
   }
 
   function applyTheme(next, instant = true) {
-    state.theme = next === "light" ? "light" : "dark";
+    state.theme = next === "dark" ? "dark" : "light";
     const root = document.documentElement;
     if (instant) {
       root.classList.add("theme-switching");
       root.setAttribute("data-theme", state.theme);
       void root.offsetHeight;
       root.classList.remove("theme-switching");
+      try {
+        localStorage.setItem("magic-prompts-theme", state.theme);
+      } catch (_) {}
     } else {
       root.setAttribute("data-theme", state.theme);
     }
-    try {
-      localStorage.setItem("magic-prompts-theme", state.theme);
-    } catch (_) {}
+    document
+      .getElementById("theme-color-meta")
+      ?.setAttribute("content", state.theme === "dark" ? "#0B0C0E" : "#FAF9F6");
     const label = state.theme === "light" ? "切换暗色模式" : "切换亮色模式";
     document.querySelectorAll('[data-action="toggle-theme"]').forEach((btn) => {
       btn.setAttribute("aria-label", label);
@@ -316,7 +319,7 @@
       ind.classList.remove("ready");
       return;
     }
-    const pad = 12;
+    const pad = 10;
     ind.style.height = `${Math.max(16, active.offsetHeight - pad * 2)}px`;
     ind.style.transform = `translateY(${active.offsetTop + pad}px)`;
     ind.classList.add("ready");
@@ -1014,7 +1017,6 @@
     document.getElementById("wb-list-items").innerHTML = items.length
       ? items
           .map((p) => {
-            const preview = p.summaryZh ? p.scenario || p.summaryZh : p.promptZh;
             const isFav = state.favs.has(p.id);
             return `
             <button type="button" class="wb-item ${selected && selected.id === p.id ? "active" : ""}" data-select-id="${esc(p.id)}">
@@ -1022,9 +1024,9 @@
                 <span class="wb-item-title">${hl(p.title, state.query)}</span>
                 <span class="wb-item-star" ${isFav ? "" : "hidden"} aria-hidden="true">★</span>
               </div>
-              <span class="wb-item-preview">${hl(preview, state.query)}</span>
               <span class="wb-item-foot">
-                <span>${esc(p.author)}</span>
+                <span class="wb-item-author">${hl(p.author, state.query)}</span>
+                <span class="wb-item-date">${esc(p.date)}</span>
               </span>
             </button>
           `;
