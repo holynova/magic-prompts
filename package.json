@@ -3,7 +3,7 @@
   "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Curated workbench of 92 high-leverage AI prompts and @poteto engineering field manual notes with Chinese translations, instant search, and offline QR share cards.",
+  "description": "Curated workbench of 140 high-leverage AI prompts, @poteto engineering notes, Next Token podcast practices, and X builder workflows with Chinese translations, instant search, and offline QR share cards.",
   "homepage": "https://tools.xiaosang.cc/magic-prompts/",
   "repository": {
     "type": "git",
