@@ -1,5 +1,5 @@
-// Unified Prompt, @poteto Field Manual & Next Token Podcast Dataset
-// 112 curated entries: 67 community prompts + 25 @poteto handbook notes + 20 Next Token podcast prompts & best practices.
+// Unified Prompt, @poteto Field Manual, Next Token Podcast & X Following Dataset
+// 140 curated entries: 67 initial + 25 @poteto handbook notes + 20 Next Token podcast items + 28 X Following deep-mined prompts & best practices.
 
 window.PROMPT_CATEGORIES = [
   {
@@ -118,7 +118,7 @@ window.QUICK_SCENARIOS = [
 window.MAGIC_PROMPTS = [
   {
     "id": "bm-orange-beauty",
-    "title": "一句话审美总开关",
+    "title": "让 AI 自己决定最美方案",
     "scenario": "界面/视觉平庸、不知道怎么提审美要求时",
     "category": "ui-taste",
     "source": "bookmark",
@@ -140,7 +140,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-yan5xu-loop",
-    "title": "先问 Agent 如何构建闭环验证环境",
+    "title": "先搭好自测环境再动手",
     "scenario": "Agent 反复改不好、出现问题开始盲猜时",
     "category": "verify-debug",
     "source": "bookmark",
@@ -162,7 +162,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-poteto-delusional",
-    "title": "“带点不切实际的狂想”四连击",
+    "title": "向 AI 提四个极高要求",
     "scenario": "常规优化遇到瓶颈、想逼模型做架构级跃迁时",
     "category": "refactor-perf",
     "source": "bookmark",
@@ -225,7 +225,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-luinlee-layout",
-    "title": "一句话干掉 UI 里的“AI 废话标签”",
+    "title": "删掉界面里的多余小字",
     "scenario": "界面堆满副标题、说明文案、显得廉价时",
     "category": "ui-taste",
     "source": "bookmark",
@@ -247,7 +247,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-wanerfu-linear",
-    "title": "独立开发开工前“Linear / 苹果备忘录”咒语",
+    "title": "做得像苹果备忘录一样干净",
     "scenario": "新网站或 App 动手写第一行代码前",
     "category": "ui-taste",
     "source": "bookmark",
@@ -269,7 +269,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-kajikent-awards",
-    "title": "获奖级网站设计自检循环咒语",
+    "title": "按获奖网站标准反复自查",
     "scenario": "希望 AI 一口气交付顶级设计感网站时",
     "category": "ui-taste",
     "source": "bookmark",
@@ -291,7 +291,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-kubai-math-loader",
-    "title": "数学美学 + 可调参加载动效 Cheat Code",
+    "title": "做个能实时调参数的加载动画",
     "scenario": "想做出惊艳、不落俗套的加载动效时",
     "category": "ui-taste",
     "source": "bookmark",
@@ -313,7 +313,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-khazix-ux",
-    "title": "“把复杂留给系统”UX 减负审查 Prompt",
+    "title": "把复杂留给系统，别为难用户",
     "scenario": "产品做完觉得臃肿难用、想系统性瘦身体验时",
     "category": "ui-taste",
     "source": "bookmark",
@@ -335,7 +335,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-khazix-motion",
-    "title": "按“状态变化”审查苹果级丝滑动效",
+    "title": "逐一打磨界面变化时的动画",
     "scenario": "界面切换生硬突兀、想系统提升动效质感时",
     "category": "ui-taste",
     "source": "bookmark",
@@ -357,7 +357,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-khazix-second-order",
-    "title": "二阶与三阶影响推演提示词",
+    "title": "改动前先想清楚连锁反应",
     "scenario": "做重要架构或产品改动前，怕引发连锁副作用时",
     "category": "thinking-writing",
     "source": "bookmark",
@@ -379,7 +379,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-vista8-audit",
-    "title": "大厂级六维度主动走查提示词",
+    "title": "从六个角度检查产品哪里难用",
     "scenario": "工具做好了但不知道还能怎么打磨优化时",
     "category": "ui-taste",
     "source": "bookmark",
@@ -401,7 +401,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-zaynhao-10ui",
-    "title": "10 条即贴即用的 UI 视觉去 AI 味硬规则",
+    "title": "去掉廉价感的十条界面规矩",
     "scenario": "Codex / Claude Code 生成的界面看着廉价粗糙时",
     "category": "ui-taste",
     "source": "bookmark",
@@ -423,7 +423,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-kubai-tokens",
-    "title": "5 条 Design Token 反 Slop 设计指令",
+    "title": "统一全站的配色与组件规范",
     "scenario": "多页面风格割裂、组件不一致时",
     "category": "ui-taste",
     "source": "bookmark",
@@ -445,7 +445,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-khrus-deepen",
-    "title": "7 字最强反冗余重构咒语",
+    "title": "把零碎代码合并精简",
     "scenario": "每个 PR 提交前、觉得代码太碎太绕时",
     "category": "refactor-perf",
     "source": "bookmark",
@@ -467,7 +467,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-george-firstprinciples",
-    "title": "第一性原理代码“删除优先”魔法提示词",
+    "title": "写完先删多余代码再简化",
     "scenario": "功能写完准备收尾前，想清理过度设计时",
     "category": "refactor-perf",
     "source": "bookmark",
@@ -489,7 +489,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-dotey-review",
-    "title": "三步“先盲写、再对比”Code Review 咒语",
+    "title": "先自己想解法，再审查代码",
     "scenario": "让 Agent 审查 PR，但怕它顺着 Diff 挑小刺漏大错时",
     "category": "verify-debug",
     "source": "bookmark",
@@ -511,7 +511,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-trq212-interview",
-    "title": "复杂项目“先让模型采访我 + HTML 原型”法",
+    "title": "先让 AI 采访我，再做可点原型",
     "scenario": "从零构建复杂新项目、怕一次性生成跑偏时",
     "category": "agent-workflow",
     "source": "bookmark",
@@ -533,7 +533,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-dotey-verify-first",
-    "title": "交代任务时先钉死验收方式",
+    "title": "先定好验收标准，再放手让它改",
     "scenario": "不想一直盯着 Agent 干活、想放手让它自主跑通时",
     "category": "verify-debug",
     "source": "bookmark",
@@ -555,7 +555,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-gavin-pushback",
-    "title": "“毒舌诚实”反阿谀 + 置信度标注 System Prompt",
+    "title": "让 AI 别附和，直接说真话",
     "scenario": "受够 AI 动不动说“好问题/你说得对”或一本正经胡说时",
     "category": "thinking-writing",
     "source": "bookmark",
@@ -577,7 +577,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-seekjourney-history",
-    "title": "扫描历史对话挖盲区 + 自动提炼 3 个 Skill",
+    "title": "从历史记录找盲区与提效法",
     "scenario": "长期使用 Codex / Claude 后，想发掘盲点与提效杠杆时",
     "category": "memory-skills",
     "source": "bookmark",
@@ -599,7 +599,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-binghe-5ways",
-    "title": "一句话让子代理跨项目自检提效",
+    "title": "让 AI 翻旧记录找五个提效点",
     "scenario": "用 Codex 一段时间后，想找出 5 个最快提效切入点时",
     "category": "memory-skills",
     "source": "bookmark",
@@ -621,7 +621,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-vista8-weekly-skill",
-    "title": "每周复盘执行日志，让个人 Skill 自我进化",
+    "title": "每周复盘日志，沉淀个人习惯",
     "scenario": "每周末固定把踩坑经验和审美偏好沉淀进工具箱时",
     "category": "memory-skills",
     "source": "bookmark",
@@ -643,7 +643,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-karpathy-ste100",
-    "title": "Karpathy 亲推：用航空受控语言 ASD-STE100 解释",
+    "title": "用最简单的大白话讲懂概念",
     "scenario": "觉得 AI 写的解释啰嗦绕口、想一秒看懂复杂概念时",
     "category": "creative-explain",
     "source": "bookmark",
@@ -666,7 +666,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-berryxia-eli5",
-    "title": "Anthropic 内部极简理解咒语：ELI5 HTML 制品",
+    "title": "用图文网页把难懂概念讲透",
     "scenario": "快速搞懂陌生硬核概念、拒绝大段文字墙时",
     "category": "creative-explain",
     "source": "bookmark",
@@ -688,7 +688,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-ajith-showreel",
-    "title": "“简历展示卷 + 请给我惊喜”创意上限解锁词",
+    "title": "让 AI 全力做出惊艳动效展示",
     "scenario": "让模型做动态图形、演示视频、创意原型想拉满上限时",
     "category": "creative-explain",
     "source": "bookmark",
@@ -710,7 +710,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "bm-vista8-wanweigang",
-    "title": "每日认知盲区投喂（万维钢用法）",
+    "title": "每天给我讲一件意外新知识",
     "scenario": "想让 AI 主动拓宽视野而不是被动回答问题时",
     "category": "creative-explain",
     "source": "bookmark",
@@ -732,7 +732,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-dhh-simpler",
-    "title": "DHH 四字神句：能不能更简单？",
+    "title": "追问一句：能不能再简单点",
     "scenario": "模型交完方案或代码，总觉得还是有点重时",
     "category": "refactor-perf",
     "source": "following",
@@ -754,7 +754,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-matt-verifiable",
-    "title": "开工前先问：如何让这次改动完全可验证？",
+    "title": "开工前先问怎么证明改对了",
     "scenario": "准备让 Agent 改功能、怕它口头说“应该好了”时",
     "category": "verify-debug",
     "source": "following",
@@ -776,7 +776,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-tobi-10x",
-    "title": "Shopify CEO 激将法：高手说这里有 10 倍提速空间",
+    "title": "逼 AI 找出十倍提速的空间",
     "scenario": "应用看起来已经挺快了，但想挖出隐藏的性能大招时",
     "category": "refactor-perf",
     "source": "following",
@@ -798,7 +798,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-steve-statemachine",
-    "title": "一句挖出所有“隐式状态机”隐藏 Bug",
+    "title": "查出隐藏的状态冲突漏洞",
     "scenario": "组件里堆了四五个 boolean 开关、偶尔出现诡异状态冲突时",
     "category": "verify-debug",
     "source": "following",
@@ -820,7 +820,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-steve-lastweek-bugs",
-    "title": "从上周的 Bug 修复反推架构根因",
+    "title": "从最近 Bug 反推结构问题",
     "scenario": "觉得同一类 Bug 每周都在反复冒出来时",
     "category": "refactor-perf",
     "source": "following",
@@ -842,7 +842,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-lukew-75slop",
-    "title": "一刀切掉 75% 的 Agent 垃圾界面",
+    "title": "删掉界面多余的四分之三元素",
     "scenario": "屏幕元素堆得满满当当、不知道先看哪儿时",
     "category": "ui-taste",
     "source": "following",
@@ -864,7 +864,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-voxyz-cut-words",
-    "title": "砍掉标语与提示词，看不懂就改布局",
+    "title": "砍掉废话文案，看不懂就改布局",
     "scenario": "每张卡片下面都拖着废话说明文字时",
     "category": "ui-taste",
     "source": "following",
@@ -886,7 +886,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-voxyz-rebuild-scale",
-    "title": "截图自查 + 限死 5 色 Token 禁渐变重造",
+    "title": "截图自查，全站限用五种颜色",
     "scenario": "每个页面间距和灰色各不相同、整体很杂乱时",
     "category": "ui-taste",
     "source": "following",
@@ -908,7 +908,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-alex-newmodel-sweep",
-    "title": "新旗舰模型发布时的老项目全库大扫除",
+    "title": "用新模型把老项目清理一遍",
     "scenario": "每当有更强的新模型发布、想给老代码做一次体检时",
     "category": "verify-debug",
     "source": "following",
@@ -930,7 +930,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-mitchellh-handoff",
-    "title": "贵模型规划 → 交接给高性价比模型执行",
+    "title": "强模型定方案，交给快模型写",
     "scenario": "顶级推理模型把方案想好了，不想烧它额度去敲代码时",
     "category": "agent-workflow",
     "source": "following",
@@ -952,7 +952,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-emil-polish",
-    "title": "多屏宽 + 触控 + 3G 弱网打磨走查（附前后截图）",
+    "title": "模拟手机与慢网速检查页面",
     "scenario": "桌面端看着没毛病，但上线前怕手机和弱网翻车时",
     "category": "ui-taste",
     "source": "following",
@@ -974,7 +974,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-emil-cls",
-    "title": "根治页面布局抖动 (Layout Shift) + 录视频作证",
+    "title": "修好加载时页面突然跳动问题",
     "scenario": "字体加载或数据回来时页面突然跳一下、点错按钮时",
     "category": "ui-taste",
     "source": "following",
@@ -996,7 +996,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-aiden-skeleton",
-    "title": "用 Playwright 实测校准骨架屏尺寸",
+    "title": "把加载占位图对齐真实尺寸",
     "scenario": "骨架屏比加载后的真实卡片高一截或矮一截时",
     "category": "ui-taste",
     "source": "following",
@@ -1018,7 +1018,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-mohak-keyboard",
-    "title": "纯键盘无鼠标盲测无障碍与焦点流",
+    "title": "不碰鼠标，纯用键盘测完页面",
     "scenario": "Tab 切不到菜单、弹窗关掉后焦点凭空消失时",
     "category": "verify-debug",
     "source": "following",
@@ -1040,7 +1040,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-pontus-firstload",
-    "title": "三句话首屏 JS 与 LCP 极限瘦身",
+    "title": "延后加载次要代码，让页面秒开",
     "scenario": "手机端连着 Wi-Fi 首屏打开依然慢吞吞时",
     "category": "refactor-perf",
     "source": "following",
@@ -1062,7 +1062,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-shuding-fonts",
-    "title": "Web 字体无损子集化瘦身（337KB → 47KB）",
+    "title": "裁剪用不到的字体，减小体积",
     "scenario": "网页字体动辄几百 KB、文字延迟闪烁时",
     "category": "refactor-perf",
     "source": "following",
@@ -1083,7 +1083,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-poteto-audit-text",
-    "title": "2.4 万赞神作：把 AGENTS.md 废话全换成代码/Lint/测试 + 盲法消融",
+    "title": "把文档规矩换成自动检查测试",
     "scenario": "仓库里堆了一堆 AGENTS.md、Rules、Skills，怀疑反而拖累模型时",
     "category": "agent-workflow",
     "source": "following",
@@ -1105,7 +1105,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-kubai-gestalt",
-    "title": "4 倍数全局间距 + 格式塔原则赋值（千赞每次必用）",
+    "title": "用 4 倍数间距把页面排整齐",
     "scenario": "应用看着总感觉哪里不对劲、说不清原因时",
     "category": "ui-taste",
     "source": "following",
@@ -1127,7 +1127,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-kubai-playground",
-    "title": "不知道怎么调效果时的“参数化 GUI Playground”作弊法",
+    "title": "先做滑块面板，再手动调效果",
     "scenario": "想调动效、缓动、流式文字或视觉参数但词穷描述不清时",
     "category": "ui-taste",
     "source": "following",
@@ -1149,7 +1149,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-vista8-geo",
-    "title": "一句话 GEO / AI 爬虫友好标准优化",
+    "title": "让网站更容易被 AI 搜到读懂",
     "scenario": "想让自己的网站更容易被 AI 搜索引擎抓取和引用时",
     "category": "agent-workflow",
     "source": "following",
@@ -1171,7 +1171,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-vista8-chief-eng",
-    "title": "“首席工程师 + 最挑剔用户 + 署名负责”自检 Prompt",
+    "title": "站在最挑剔用户角度自查产品",
     "scenario": "想让 AI 站在真实用户体感视角主动挖性能与体验短板时",
     "category": "verify-debug",
     "source": "following",
@@ -1193,7 +1193,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-dotey-session-to-skill",
-    "title": "长会话隐性经验无损沉淀成 Skill 的关键一句",
+    "title": "把这次聊顺手的经验存成技能",
     "scenario": "一个长会话调教得非常顺手，换新会话就变回“一般水平”时",
     "category": "memory-skills",
     "source": "following",
@@ -1215,7 +1215,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-tao-poteto-restate",
-    "title": "动手前复述目标 + 两次失败就质疑共同前提",
+    "title": "先复述目标，连续报错就换思路",
     "scenario": "怕 AI 理解歪了需求，或在同一个坑里连续修两次都不过时",
     "category": "agent-workflow",
     "source": "following",
@@ -1237,7 +1237,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-berryxia-2027-harsh",
-    "title": "“被落下的 99% 还是加速的 1%”狠毒自我诊断",
+    "title": "让 AI 狠批我的工作习惯盲区",
     "scenario": "读完重磅行业文章，想结合 AI 对你的记忆做一次无情体检时",
     "category": "thinking-writing",
     "source": "following",
@@ -1259,7 +1259,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-ianneo-undo-toast",
-    "title": "两个一招见效的交互神词：可撤销提示 & 上下文标签",
+    "title": "误操作给撤销条，资料放标签",
     "scenario": "AI 默认到处弹“确定删除吗”弹窗，或 AI 输入框引用杂乱时",
     "category": "ui-taste",
     "source": "following",
@@ -1281,7 +1281,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-raft-artifact",
-    "title": "先别光聊方案，直接“做个可交互原型”",
+    "title": "少写长篇解释，直接做可点原型",
     "scenario": "讨论新功能纠结多个方向、光看文字想不出手感时",
     "category": "agent-workflow",
     "source": "following",
@@ -1303,7 +1303,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "fl-orange-zhihu-video",
-    "title": "一句话把热门问答做成竖屏线条动画视频",
+    "title": "把一问一答做成线条动画视频",
     "scenario": "用代码驱动模型（如 Astra / Remotion）快速出极简科普/观点短视频时",
     "category": "creative-explain",
     "source": "following",
@@ -1325,7 +1325,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-eric-sdlc",
-    "title": "Cursor 风格“商业厨房”SDLC 重塑提示词",
+    "title": "把老项目改造成 AI 能稳稳交付",
     "scenario": "想系统升级整个代码库，让编程 Agent 能无人值守稳定交付时",
     "category": "agent-workflow",
     "source": "last30days",
@@ -1347,7 +1347,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-reddit-80words",
-    "title": "80 字硬上限：破解“粉红大象效应”的最快去 AI 味法",
+    "title": "字数限在 80 字内，逼出真干货",
     "scenario": "列了一堆禁用词，结果 AI 写的文章还是充满官话套话时",
     "category": "thinking-writing",
     "source": "last30days",
@@ -1369,7 +1369,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-reddit-sentence-rhythm",
-    "title": "一句话打乱句长节奏，瞬间去掉机器腔",
+    "title": "长短句混写，去掉文章机器味",
     "scenario": "文案读起来工整得像机器写的、缺乏真人呼吸感时",
     "category": "thinking-writing",
     "source": "last30days",
@@ -1391,7 +1391,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-reddit-quote-weakest",
-    "title": "改稿前先逼它“引用自己最差的那句话”",
+    "title": "改稿前先挑出写得最差那句",
     "scenario": "让 AI 自己给草稿打分，它每次都给 4/5 敷衍了事时",
     "category": "thinking-writing",
     "source": "last30days",
@@ -1413,7 +1413,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-reddit-bad-example-pair",
-    "title": "反例 + 替换动作成对写（胜过 5 条抽象禁令）",
+    "title": "写清不要什么、直接换成什么",
     "scenario": "说了“别太客套”，结果 AI 换了另一种客套话时",
     "category": "thinking-writing",
     "source": "last30days",
@@ -1435,7 +1435,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-reddit-ask-first",
-    "title": "极简 3 行万能结构（威力全在最后一句）",
+    "title": "说清目标，让 AI 先问再动手",
     "scenario": "不想写冗长模板，但又怕 AI 自己瞎脑补需求时",
     "category": "agent-workflow",
     "source": "last30days",
@@ -1457,7 +1457,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-reddit-edit-inplace",
-    "title": "偏航纠偏铁律：原地修改原提示词，绝不连发纠错",
+    "title": "聊歪就修改重发，别反复纠错",
     "scenario": "对话已经走偏，连发三条“不对不要这样”反而越改越乱时",
     "category": "agent-workflow",
     "source": "last30days",
@@ -1478,7 +1478,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-reddit-gemini-claude-handoff",
-    "title": "双模型交接防“私货”指令",
+    "title": "交接时分清原要求与 AI 建议",
     "scenario": "先用调研模型整理需求和资料，再喂给写码模型执行时",
     "category": "agent-workflow",
     "source": "last30days",
@@ -1500,7 +1500,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-reddit-insufficient-evidence",
-    "title": "防脑补打分的“证据不足”安全阀",
+    "title": "资料里没写的内容，别瞎打分",
     "scenario": "让 AI 根据笔记、访谈或文档做评估与打分时",
     "category": "thinking-writing",
     "source": "last30days",
@@ -1522,7 +1522,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-reddit-failed-log",
-    "title": "Cursor 社区避坑：维护“试过但失败的方法”交接文档",
+    "title": "记下失败做法，别让 AI 再踩坑",
     "scenario": "换了新会话后，Agent 又把你刚试过报错的方案推荐了一遍时",
     "category": "memory-skills",
     "source": "last30days",
@@ -1544,7 +1544,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-edgefill-keep-anchor",
-    "title": "Anthropic 官方改写示范：先钉死“保留什么”",
+    "title": "缩写文案时，提前钉死保留原句",
     "scenario": "想精修邮件或文案，但怕 AI 把你唯一满意的那句改没了时",
     "category": "thinking-writing",
     "source": "last30days",
@@ -1566,7 +1566,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-alex-finished-thing",
-    "title": "一句话阻止 AI 给你上长篇大论的“建议课”",
+    "title": "别教我怎么做，直接给我成品",
     "scenario": "你想直接拿到成品，AI 却给你列了十条方法论建议时",
     "category": "agent-workflow",
     "source": "last30days",
@@ -1587,7 +1587,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-suraj-effects",
-    "title": "6 个点名即送的高级网页特效关键词",
+    "title": "六个点名即用的高级网页特效",
     "scenario": "想让落地页做出令人过目不忘的微交互特效时",
     "category": "creative-explain",
     "source": "last30days",
@@ -1609,7 +1609,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "l30-web-fresheyes-procon",
-    "title": "编程 Agent 双触发词：Fresh eyes & Pro/Con",
+    "title": "换新视角审代码，选好方案直接改",
     "scenario": "提交前想独立盲审代码，或模型把技术选型甩锅回给你时",
     "category": "agent-workflow",
     "source": "last30days",
@@ -1631,7 +1631,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2127183911050690606",
-    "title": "Prompt 作弊码：在指令里加上“empirical(ly)”",
+    "title": "要求 AI 拿真实运行结果当证据",
     "titleEn": "Prompt Cheat Code: Sprinkle in \"empirical(ly)\"",
     "scenario": "防止 Agent 空口瞎猜、胡乱下结论或写“我猜应该修好了”的回复。",
     "scenarioEn": "Use whenever an agent tends to guess causes or claim fixes without running real checks.",
@@ -1668,7 +1668,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2128224903812006072",
-    "title": "你只能要求出你能想象到的东西：12 个高阶工程词汇 + /reframe",
+    "title": "用十二个专业词拉高界面手感",
     "titleEn": "Learn New Words: You Can Only Ask For What You Can Imagine (+ /reframe)",
     "scenario": "知道自己想要更细腻的手感、交互或系统严谨性，却不知道专业术语怎么向 AI 描述时。",
     "scenarioEn": "Use when you know the feel or rigor you want from an agent, or want to translate vague ideas into precise technical terminology.",
@@ -1719,7 +1719,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2097732320606507506-prompts",
-    "title": "间接提问与“用你自己的话复述”：管理比你更聪明的 Agent",
+    "title": "先让 AI 大白话复述再查问题",
     "titleEn": "Indirect Prompting & \"In Your Own Words\": Supervising Someone Smarter Than You",
     "scenario": "接手复杂 Bug 讨论串、对齐理解偏差，或需要快速建立陌生子系统心智模型时。",
     "scenarioEn": "Use when handing an agent a noisy Slack/issue thread, onboarding onto unfamiliar code, or syncing context from past sessions.",
@@ -1794,7 +1794,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2111133080526495985-prompts",
-    "title": "重架构与“仓库除草”核弹级 Power Prompts（含 pstack NSWF 提示词）",
+    "title": "让 AI 自己找出老掉坑的代码",
     "titleEn": "Agent-Friendly Re-architecture & Codebase Gardening Power Prompts",
     "scenario": "想对一个重复踩坑的老仓库做系统性改造，让 Agent 默认写对代码。",
     "scenarioEn": "Use when launching a dedicated refactoring project to eliminate recurring agent and human mistakes across a repository.",
@@ -1849,7 +1849,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2123898792487576021",
-    "title": "代码注释审计与 Lint 清理 Prompt（/no-comments + 注释四分法）",
+    "title": "清理代码里没用或遮丑的注释",
     "titleEn": "Code Comment Audit & Lint Ratchet Prompts (/no-comments)",
     "scenario": "清理代码库中诱导 Agent 复制“临时补丁/借口”的废话注释与过期注释。",
     "scenarioEn": "Use to prune misleading or redundant code comments and convert valid constraints into lint rules or ADRs.",
@@ -1903,7 +1903,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2119521036660314339",
-    "title": "两步挖出应用里的隐式状态机：建模 + 可视化状态图 Prompt",
+    "title": "两步挖出隐藏状态并画流程图",
     "titleEn": "Find Implicit State Machines -> Formal Model & Statechart Prompt",
     "scenario": "复杂交互、支付/登录/弹窗/生命周期状态容易互相踩踏、出现诡异竞态 Bug 时。",
     "scenarioEn": "Use when debugging or hardening complex UI flows, lifecycle transitions, or async state machines.",
@@ -1946,7 +1946,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2119313623155888626",
-    "title": "高密度规格 Prompt 范例：如何把一套复杂音频合成系统浓缩成一段 Prompt",
+    "title": "把复杂要求浓缩成一段规格书",
     "titleEn": "High-Density Spec Prompt Example: Synthesizing Game Audio Live in AudioWorklet",
     "scenario": "写给 AI 的架构规格参考模板：学习如何用紧凑、零废话、满是硬约束的英语描述复杂子系统。",
     "scenarioEn": "Study as a template for compressing exact architecture, data flow, invariants, and edge behaviors into one token-dense spec prompt.",
@@ -1989,7 +1989,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2094457600259842065",
-    "title": "验证是一切的基石：给 Agent 造专用调试 CLI 与 Feature Map",
+    "title": "给 AI 做一套能自测的命令行工具",
     "titleEn": "Verification Is All You Need: Agent-Friendly CLIs & Feature Maps",
     "scenario": "每次修完 Bug 都要人肉点开页面检查？想把整个团队的交付效率放大 100 倍时。",
     "scenarioEn": "Use to make agents autonomously run, inspect, profile, and prove their own UI/app changes with screenshots, traces, and videos.",
@@ -2055,7 +2055,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2111133080526495985",
-    "title": "信任 Agent 产出的“倒金字塔”模型：代码库 > 静态分析 > 提示词 > 人工审查",
+    "title": "代码和自动检查比文档更靠谱",
     "titleEn": "The Inverse Pyramid of Agent Trust: Codebase > Static Analysis > Prose > Human Review",
     "scenario": "决定工程团队应该把时间精力投在写长篇 AGENTS.md、人工逐行 Review，还是改造代码与静态检查时。",
     "scenarioEn": "Use as an engineering investment rubric for deciding where human attention yields the highest leverage with coding agents.",
@@ -2100,7 +2100,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2118416074601545968",
-    "title": "形式化方法祛魅：TLA+/定理证明/有界模型检测的取舍与三层防御",
+    "title": "什么时候该上最严格的代码检查",
     "titleEn": "Tempering Expectations on Formal Methods: TLA+, Proofs, Bounded Checking & Statecharts",
     "scenario": "想把 TLA+、Lean/Dafny 或 Kani/CBMC 引入项目，需要理清各自边界与搭配方式时。",
     "scenarioEn": "Use to understand what formal verification can and cannot prove, and how to layer it with empirical tests.",
@@ -2143,7 +2143,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2117437607940681849",
-    "title": "为什么“多模型对抗性代码评审”大多是在浪费 Token？",
+    "title": "为什么多模型互审常在浪费钱",
     "titleEn": "Why Adversarial Code Reviews Are Mostly a Waste of Tokens",
     "scenario": "纠结要不要把大量 Token 花在让多个模型互相做抽象 Code Review 上时。",
     "scenarioEn": "Use when deciding whether to spend tokens on multi-model abstract code review vs running actual tests and formal checks.",
@@ -2173,7 +2173,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2110757066709356851",
-    "title": "pstack 极速上手与全套工程技能速查表（10 秒教程）",
+    "title": "十秒上手整套工程技能工具包",
     "titleEn": "pstack 10-Second Tutorial & Complete Skills Cheat Sheet",
     "scenario": "想在 Cursor 或 Grok Bot 中安装、配置或按需调用 `@poteto` 开源的 `pstack` 技能集时。",
     "scenarioEn": "Use as a quick-start installation and command cheat sheet for @poteto's open-source pstack plugin.",
@@ -2225,7 +2225,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2097732320606507506",
-    "title": "用代码原型代替空洞规划：README 驱动、/architect 竞技场与 4 个实战工作流模板",
+    "title": "少写空洞规划，做小原型比对",
     "titleEn": "Measure 100 Times, Cut Once: Plan With Code, Prototypes & /architect",
     "scenario": "做大型重构、设计新模块边界、UI 交互选型或跨文件大迁移时。",
     "scenarioEn": "Use for nontrivial features, subsystem boundary design, UI prototyping, or multi-PR migrations.",
@@ -2298,7 +2298,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2014257661035094246",
-    "title": "Deepcoding vs Vibecoding：把上下文“前置导入”，反转痛苦金字塔",
+    "title": "大项目动手前先把背景喂够",
     "titleEn": "Deepcoding vs Vibecoding: Frontloading High-Signal Context",
     "scenario": "在大型存量代码库里写生产代码，总觉得 AI 越写越歪、被旧屎山带跑时。",
     "scenarioEn": "Use in large existing codebases where blind vibecoding causes agents to grep bad patterns and amplify tech debt.",
@@ -2333,7 +2333,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2098165460714057863",
-    "title": "用 Cloud Agents + Projects 替代本地 Worktree 并行，并整理侧边栏上下文",
+    "title": "用云端并行多任务，别本地多开",
     "titleEn": "Cloud Agents + Projects Over Local Worktrees (Plus Sidebar Hygiene)",
     "scenario": "需要同时跑几十上百个 Agent，或本地聊天栏开了一堆零散对话时。",
     "scenarioEn": "Use when scaling parallel agent runs without choking your local machine, or organizing scattered agent chats.",
@@ -2372,7 +2372,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2106542593656111276",
-    "title": "修剪“盆景”而不是天天微操 Agent：把纠错沉淀成架构与硬约束",
+    "title": "少在聊天里纠错，直接改规矩",
     "titleEn": "Correct the Environment, Not the Agent (Bonsai Gardening & /correct)",
     "scenario": "发现自己一次又一次在聊天框里用同样的话纠正 Agent 时。",
     "scenarioEn": "Use whenever you catch yourself repeatedly correcting an agent for the same type of mistake.",
@@ -2419,7 +2419,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2121646643124809848",
-    "title": "警惕“快速小修”：让 Agent 只改最小补丁反而会毁掉代码库",
+    "title": "别只让 AI 最小修补，易留隐患",
     "titleEn": "Quick Fixes Considered Harmful: Bandaids Spread Like Wildfire via Agents",
     "scenario": "修 Bug 时习惯性对 AI 说“做个最小改动快速修掉就行”之前三思。",
     "scenarioEn": "Use as a caution against asking agents for 'the quickest, smallest bandaid fix' when root-cause refactoring is cheap.",
@@ -2457,7 +2457,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2110149626133438732",
-    "title": "封禁并删掉绝大多数代码注释：注释是 Agent 逃避重构的后门",
+    "title": "少写解释注释，靠好命名说清楚",
     "titleEn": "Ban & Delete Most Code Comments: Comments Are Unenforceable Escape Hatches",
     "scenario": "代码库里充斥着 `// TODO: workaround for...`、过时解释或自欺欺人注释时。",
     "scenarioEn": "Use to understand why @poteto bans comments via lint rules in AI-heavy repositories.",
@@ -2491,7 +2491,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2117043478140276847",
-    "title": "4 天合入 1,150 个 PR 的极限工程实战：把所有约束写进构建与文件名",
+    "title": "用文件名和规则锁死高性能",
     "titleEn": "1,150 PRs in 4 Days (tibo.dog): Encoding Context in Filepaths, Lints & Determinism",
     "scenario": "想看一位顶级工程师如何在极高 AI 产出速率下，靠工程硬约束保住 60fps 与 124KB 体积。",
     "scenarioEn": "Case study of concrete agent-friendly guardrails used to build a 60fps, 124KB gzipped browser game at 1,150 PRs in 4 days.",
@@ -2531,7 +2531,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2069824386283319343",
-    "title": "从《格鲁夫给经理人的第一课》学管理 Agent：瓶颈识别、管理杠杆与逐叶迁移",
+    "title": "像主管一样带几十个 AI 干活",
     "titleEn": "Managing Agents via High Output Management: Limiting Steps, Leverage & Leaf Migrations",
     "scenario": "想系统理解如何从“手写代码的 IC”转型为“统筹几十个 Agent 的主厨/工程经理”时。",
     "scenarioEn": "Use as an operating manual for scaling agent throughput safely—identifying bottlenecks, applying managerial leverage, and migrating large codebases safely.",
@@ -2578,7 +2578,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2118613050462728659",
-    "title": "不需要“软件工厂”噱头：月合入万级 PR 仍保持性能提升的工程真相",
+    "title": "月合万次改动还能提速的秘诀",
     "titleEn": "No 'Software Factory' Hype Needed: Deterministic Engineering at 30x PR Volume",
     "scenario": "对“全自动软件工厂”营销概念感到困惑，想看真实大厂团队规模化用 AI 后性能是变好还是变烂时。",
     "scenarioEn": "Use for real production benchmarks showing how agent-friendly architecture scales PR throughput 30x while improving launch & typing latency.",
@@ -2624,7 +2624,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2123159537016533493",
-    "title": "“万物皆可自动化”心法 + 5 个手把手引导 Bot 的核心 Prompt",
+    "title": "让 AI 接管日常工作的五句话",
     "titleEn": "Automate Anything: Goal vs Process + 5 Bot Onboarding & Interview Prompts",
     "scenario": "想把日常工作或业务流程交给 Grok Bot / AI 助手接管，却不知从何开口交代任务时。",
     "scenarioEn": "Use as a step-by-step playbook for teaching an autonomous bot your goals, tacit edge-case decisions, self-improvement loops, and event triggers.",
@@ -2704,7 +2704,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2107527180263829827",
-    "title": "自动化发版与 QA Fuzz 流水线：发布经理 Bot + 工程师 Bot + 10+ 并发测试蜂群",
+    "title": "机器人自动发版并并发跑测试",
     "titleEn": "Automated Release & QA Pipeline: Release Manager Bot + Engineer Bot + Fuzz Swarm",
     "scenario": "设计跨角色的发布、回归测试与缺陷分诊自动化工作流时。",
     "scenarioEn": "Architecture blueprint for delegating release cuts, contributor notifications, multi-agent UI fuzzing, and hotfix dispatch to team bots.",
@@ -2743,7 +2743,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2058975157503570132",
-    "title": "无人值守 Bug 修复流水线（Benny）：分诊 -> 云端双次复现录屏 -> 人类卡点 -> 修复 PR",
+    "title": "自动复现 Bug、录屏并提交修复",
     "titleEn": "Self-Running Bug Maintenance Loops (Benny): Triage -> 2x Repro -> Human Gate -> Fix PR",
     "scenario": "想在 Slack 反馈频道搭一套从用户吐槽自动走到带视频修复 PR 的全链路流水线时。",
     "scenarioEn": "Blueprint for chaining event-triggered Triage, Cloud Repro, and Fix automations where every stage can 'stop the line'.",
@@ -2783,7 +2783,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "2127626859857002670",
-    "title": "28 人 + 2.2 万个 Agent 69 天重写 Cursor：多人协作 Project 真实数据",
+    "title": "28 人带两万 AI 重写软件实录",
     "titleEn": "Rewriting Cursor in 69 Days: 28 Humans, ~22K Agents, 8,851 PRs in One Multiplayer Project",
     "scenario": "了解前沿研发团队如何在一个共享 Multiplayer Project 里用 Agent 24 小时接力交付大型产品重写。",
     "scenarioEn": "Real telemetry from rewriting Cursor into Grok Build inside a single shared multiplayer Project.",
@@ -2825,7 +2825,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-010-project-owner",
-    "title": "让模型当项目 Owner：只给终点，不微操过程",
+    "title": "把项目交给 AI 管，只给终点",
     "scenario": "使用顶尖模型做产品设计、界面重构或复杂编程，希望突破自己审美和方案上限时",
     "category": "next-token",
     "source": "next-token",
@@ -2848,7 +2848,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-015-generalize-fix",
-    "title": "修 Bug 防“头痛医头”必加尾句：包括但不限于全局泛化",
+    "title": "修 Bug 加上排查全部同类问题",
     "scenario": "在页面、3D 场景或代码中只举了 3–5 个典型缺陷，不想 AI 只打单点补丁时",
     "category": "next-token",
     "source": "next-token",
@@ -2871,7 +2871,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-010-search-best-practice",
-    "title": "「先搜索行业最佳实践，再动手」：用外部共识拉高审美与手感",
+    "title": "开工前先搜业内最好的成熟做法",
     "scenario": "启动新 UI 设计、复杂功能开发，或遇到 AI 凭直觉拿捏不准的领域（如动作打击感）时",
     "category": "next-token",
     "source": "next-token",
@@ -2895,7 +2895,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-007-10x-wish-coding",
-    "title": "「十倍约束 + 许愿式编程」：倒逼 AI 跳出平庸微调",
+    "title": "直接要十倍效果，逼 AI 大改",
     "scenario": "做性能优化、包体压缩或解决工程瓶颈，AI 只在旧方案里小修小补时",
     "category": "next-token",
     "source": "next-token",
@@ -2919,7 +2919,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-011-full-repo-blindspot",
-    "title": "百万上下文「全库盲区诊断」空会话提示词",
+    "title": "开新会话通读全库，查隐藏大坑",
     "scenario": "维护复杂多模块项目，感觉陷入视野盲区、不知道下一步最高杠杆改动在哪时",
     "category": "next-token",
     "source": "next-token",
@@ -2942,7 +2942,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-015-mckinsey-100",
-    "title": "「麦肯锡 100 行业黑话 + 标杆对标」跨行咒语升级法",
+    "title": "借用行业行话和标杆做跨界开发",
     "scenario": "跨行做网页、游戏或视频剪辑，觉得效果不对劲却说不出专业词来精准调动模型时",
     "category": "next-token",
     "source": "next-token",
@@ -2966,7 +2966,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-012-zero-constraint-polish",
-    "title": "「零技术限制」放权打磨提示词，激发模型主动补齐杀手级功能",
+    "title": "放手让 AI 自己加惊艳好功能",
     "scenario": "产品基础功能已跑通，自己想不出还能怎么拔高体验与产品价值时",
     "category": "next-token",
     "source": "next-token",
@@ -2989,7 +2989,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-007-what-to-learn",
-    "title": "「什么值得学」高 ROI 技能发掘元提示词",
+    "title": "挑出学得快又常用的高价值技能",
     "scenario": "想在某个工作或生活领域快速筛选“学得快、规则可复用、每周都能用上”的高杠杆技能时",
     "category": "next-token",
     "source": "next-token",
@@ -3012,7 +3012,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-012-slim-harness",
-    "title": "模型跨代升级必做 Routine：删掉 90% 旧文档与过时 Skill，AGENTS.md 压到一页纸",
+    "title": "模型升级后，删掉九成过时文档",
     "scenario": "模型大版本升级后，发现套用老项目里写满规矩的 AGENTS.md 或旧 Skill 反而效果变差时",
     "category": "next-token",
     "source": "next-token",
@@ -3036,7 +3036,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-013-three-stage-models",
-    "title": "三阶段多模型「规划—执行—核验」黄金分工工作流",
+    "title": "规划、写代码、验收分开选模型",
     "scenario": "开发中大型功能，既想吃满顶级模型的架构品味，又想控制 Token 成本和执行速度时",
     "category": "next-token",
     "source": "next-token",
@@ -3060,7 +3060,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-015-persistent-start",
-    "title": "「节点标准 + 质量门禁 + 固定会话复用」一键启动持续模式",
+    "title": "定好检查卡点，一句话跑全流程",
     "scenario": "每周/每日重复的多步骤复杂生产流（剪播客、精校字幕、多平台发布），想一句话跑完时",
     "category": "next-token",
     "source": "next-token",
@@ -3083,7 +3083,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-009-unified-context",
-    "title": "跨 Agent 个人上下文收口：唯一仓库 + 双 Markdown 索引 + 临时看板",
+    "title": "把各工具笔记都收进同一个仓库",
     "scenario": "同时用多个 AI 工具，经常忘记在哪聊过、项目散落各地且担心换工具丢失记忆资产时",
     "category": "next-token",
     "source": "next-token",
@@ -3107,7 +3107,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-009-blind-ab-custom",
-    "title": "「真实样本 + 匿名盲选三版」私人定制调优闭环",
+    "title": "用真样本做三套方案，盲选最好",
     "scenario": "做音频降噪消回声、画面调色或文风调优等强主观体感任务，想超越通用商业软件时",
     "category": "next-token",
     "source": "next-token",
@@ -3131,7 +3131,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-006-persona-brainstorm",
-    "title": "经典人设只做「多视角脑爆」，执行坚决回归单 Agent",
+    "title": "脑爆找名人视角，干活还是单干",
     "scenario": "做产品脑爆需要多元尖锐视角，或在设计 Multi-Agent 时纠结要不要让多个 Bot 群聊干活时",
     "category": "next-token",
     "source": "next-token",
@@ -3155,7 +3155,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-006-anti-slop-video",
-    "title": "去 AI Slop 视频流：先审 Markdown 分镜 + 禁纯 SVG + 强搜真实素材",
+    "title": "先定文字分镜，再搜真素材剪片",
     "scenario": "用 Agent 自动剪口播视频或做热点科普短片，但成片充满廉价 SVG 动画“AI 味”时",
     "category": "next-token",
     "source": "next-token",
@@ -3178,7 +3178,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-013-audio-video-decouple",
-    "title": "音画解耦与视频控场：火柴人录屏垫底 + 影视工程术语 + 图码动效省 98% 成本",
+    "title": "火柴人打草稿配音，低成本做片",
     "scenario": "做多语种翻配、漫剧解说或打斗/运镜视频，不想花冤枉钱盲抽视频模型且动作总飘时",
     "category": "next-token",
     "source": "next-token",
@@ -3202,7 +3202,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-005-refactor-cleanroom",
-    "title": "AI 大重构两板斧：单测锁逻辑安全换内核 + 架构蒸馏洁净室重写",
+    "title": "先写测试锁逻辑，再换底层重写",
     "scenario": "要把项目迁移到新语言/新底层内核，或参考开源项目理念但脱离原代码与强传染协议时",
     "category": "next-token",
     "source": "next-token",
@@ -3226,7 +3226,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-003-coldstart-selfcheck",
-    "title": "新模型冷启动与跨 Session 全局自检收口",
+    "title": "新接口先写指南，多任务统一查",
     "scenario": "第一时间吃透刚发布的新 API/框架，或并行开了太多分支/定时任务想一键盘点收口时",
     "category": "next-token",
     "source": "next-token",
@@ -3249,7 +3249,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-002-code-first-screenshot",
-    "title": "「代码优先 + 截图抽检」替代盲目 GUI 点击，Token 效率飙升",
+    "title": "写脚本批量做，只看截图验收",
     "scenario": "让 Agent 做 3D 建模、视频剪辑、精准海报排版等原本依赖 GUI 软件的任务时",
     "category": "next-token",
     "source": "next-token",
@@ -3273,7 +3273,7 @@ window.MAGIC_PROMPTS = [
   },
   {
     "id": "nt-008-geo-ssot",
-    "title": "防 AI 幻觉的 GEO 建站法：原子字段化 SSOT + llms.txt + 友链信任网",
+    "title": "建个开放主页，防止 AI 搜错信息",
     "scenario": "个人或独立开发者希望在 AI 搜索时代确保外部 Agent 准确引用自己，不被封闭平台孤立或曲解时",
     "category": "next-token",
     "source": "next-token",
@@ -3293,6 +3293,622 @@ window.MAGIC_PROMPTS = [
       "llms.txt",
       "向阳乔木",
       "杨攀"
+    ]
+  },
+  {
+    "id": "fl-lijigang-hidden-question",
+    "title": "挖出你一直回避的真正问题",
+    "scenario": "反复向 AI 追问同一类问题却总觉得没触及根源时",
+    "category": "thinking-writing",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @lijigang",
+    "author": "@lijigang",
+    "date": "2026-10-05",
+    "url": "https://x.com/lijigang/status/2107109142020395185",
+    "isOneLiner": true,
+    "originalLang": "zh",
+    "promptZh": "在我最近反复讨论的问题背后，有没有一个更深的问题，是我一直在绕着它走，却没有真正问出来的？",
+    "promptEn": "",
+    "why": "利用模型对你近期多轮对话的全局记忆，反客为主点破你下意识回避的真正核心矛盾。",
+    "tags": [
+      "一句话",
+      "深度反思",
+      "提问",
+      "认知盲区"
+    ]
+  },
+  {
+    "id": "fl-tao-embrace-slop",
+    "title": "避开常见套路，先做五个怪原型",
+    "scenario": "AI 设计的界面或方案总是落入千篇一律的常规套路时",
+    "category": "ui-taste",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @Tao100086",
+    "author": "@Tao100086",
+    "date": "2026-12-16",
+    "url": "https://x.com/Tao100086/status/2132997370254434806",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "列出人们设计 [X] 最常见的 10 种方式，然后全部忽略它们。做 5 个粗糙的、一次性的原型，尽可能远离那些默认做法，也尽可能彼此不同。把它们放在一个切换器后面，这样我就能从那些奇怪的版本里挖掘有用的东西，再把有效的部分提炼出来。",
+    "promptEn": "",
+    "why": "先显式列出再封禁前 10 种平庸默认解，迫使模型脱离概率众数，并用带切换器的粗糙原型低成本淘出真正独特的设计灵感。",
+    "tags": [
+      "反套路",
+      "UI原型",
+      "发散创意",
+      "去AI味"
+    ]
+  },
+  {
+    "id": "fl-tao-delta-brief",
+    "title": "切回项目只问改了啥、定啥事",
+    "scenario": "同时管理多个长时程 Agent 项目、隔段时间切回会话接续进度时",
+    "category": "agent-workflow",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @Tao100086",
+    "author": "@Tao100086",
+    "date": "2026-12-20",
+    "url": "https://x.com/Tao100086/status/2134605370924642784",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "以我上条消息为界，按影响列出此后发生的变化，每项附一条证据。有事要我决定时，写清选项、代价、你的建议和还缺的证据。没有就直说。看不到前一条消息时，说明从哪里开始算。",
+    "promptEn": "",
+    "why": "彻底取代模糊的“现在进度怎样”，强制按影响排序、附带证据并结构化呈现待拍板事项，大幅降低多项目切换的认知成本。",
+    "tags": [
+      "多项目管理",
+      "增量汇报",
+      "决策卡",
+      "证据驱动"
+    ]
+  },
+  {
+    "id": "fl-thsottiaux-codex-128",
+    "title": "开启高并发子任务与长时运行",
+    "scenario": "想把 Codex 并发吞吐和长时程自主执行能力彻底拉满时",
+    "category": "agent-workflow",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · 2.2万赞",
+    "author": "@thsottiaux",
+    "date": "2026-12-14",
+    "url": "https://x.com/thsottiaux/status/2132327938427425201",
+    "isOneLiner": false,
+    "originalLang": "en",
+    "promptZh": "第一步：修改我的系统设置，允许使用 128 个子代理，并启用持久模式（Persistent Mode）。\n\n第二步：找到当前生效的全局 Codex 指令文件（同时考虑自定义路径和覆盖设置），在不删除现有内容的情况下追加以下指令，如有必要则创建 AGENTS.md：\n“始终主动寻找方法，在有益的情况下最多并行启动 128 个子代理，以更快地完成任务，无需等待明确请求，也不牺牲质量。”",
+    "promptEn": "Step 1: Modify my system settings to allow 128 subagents and enable persistent mode.\n\nStep 2: Find the currently active global Codex instructions file, taking custom paths and overrides into account, and without deleting existing content append the following instruction (creating AGENTS.md if necessary):\n\"Always proactively look for ways to spin up to 128 subagents in parallel whenever helpful to finish tasks faster, without waiting to be asked and without sacrificing quality.\"",
+    "why": "OpenAI Codex 负责人公开的 2.2 万赞重度玩法，用自然语言让 Codex 自改配置解锁高并发子代理蜂群与全局持久化规则。",
+    "tags": [
+      "Codex",
+      "子代理",
+      "持久模式",
+      "AGENTS.md"
+    ]
+  },
+  {
+    "id": "fl-bcherny-colleague-goal",
+    "title": "把 AI 当同事，只说目标和验收",
+    "scenario": "写了几百行保姆式结构化 Prompt 却发现束缚了新一代前沿模型时",
+    "category": "agent-workflow",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · 1.3万赞",
+    "author": "@bcherny",
+    "date": "2026-10-07",
+    "url": "https://x.com/bcherny/status/2107565388250874193",
+    "isOneLiner": false,
+    "originalLang": "en",
+    "promptZh": "和前沿模型对话时就把它当作同事，没有神秘的提示词公式；大多数任务无需过度结构化或逐行微操，给清晰目标它就会自己搞定。现代提示词只需沟通清楚三件事：\n1. 你希望它做什么（目标）\n2. 你希望它投入多少努力（深度/范围）\n3. 它应该如何验证自己做对了（闭环验收方式）",
+    "promptEn": "Talk to Claude like a colleague. There is no secret to prompting. For most tasks, there's no need to be overly structured or prescriptive—give it a goal and it will figure it out. Today, communicating three things matters far more:\n1. What you want it to do\n2. How much effort you want it to put in\n3. How it should verify it got it right",
+    "why": "Claude Code 作者 Boris Cherny 亲述范式迁移：从逐字控步转向清晰传递「目标 + 投入度 + 验证方式」，彻底释放前沿模型上限。",
+    "tags": [
+      "Claude Code",
+      "目标导向",
+      "闭环验证",
+      "最佳实践"
+    ]
+  },
+  {
+    "id": "fl-karpathy-autoresearch",
+    "title": "人改实验文档，AI 整夜跑指标",
+    "scenario": "任何有明确可量化指标（速度、精度、体积、损失等）想让 Agent 通宵自主迭代优化时",
+    "category": "agent-workflow",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · 2.8万赞",
+    "author": "@karpathy",
+    "date": "2026-03-08",
+    "url": "https://x.com/karpathy/status/2030371219518931079",
+    "isOneLiner": false,
+    "originalLang": "en",
+    "promptZh": "【Autoresearch 自主实验闭环】\n1. 将待优化系统收敛为一个自包含最小代码文件 + 单一明确可量化指标（如单次固定 5 分钟评估验证损失/耗时）。\n2. 人类只负责迭代研究说明文档（.md 提示词与实验策略）。\n3. Agent 在独立 Git 功能分支上自主循环迭代代码：提出改动 → 跑定量评估 → 指标更优则累积 Git 提交，退步则自动回滚 → 持续推进直到找到更优解。",
+    "promptEn": "Autoresearch autonomous loop:\n- Isolate the target into a minimal self-contained file with one clear quantitative metric and fixed run budget.\n- Human iterates on the prompt/spec (.md).\n- AI agent iterates autonomously on code on a git feature branch, running evaluations, accumulating commits whenever the metric improves, and reverting regressions indefinitely.",
+    "why": "Karpathy 将人机分工从“逐轮盯代码”升级为“人改实验纲领 .md、AI 在 Git 分支通宵跑科学实验”，可迁移到一切可量化调优任务。",
+    "tags": [
+      "Autoresearch",
+      "Karpathy",
+      "自主循环",
+      "指标驱动"
+    ]
+  },
+  {
+    "id": "fl-mattpocock-hub-repo",
+    "title": "建个总控仓库，统一管多个项目",
+    "scenario": "日常跨多个 Git 仓库并行开发，苦于 Skills、引导文件和上下文分散同步麻烦时",
+    "category": "memory-skills",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · 3.4K赞",
+    "author": "@mattpocockuk",
+    "date": "2026-11-11",
+    "url": "https://x.com/mattpocockuk/status/2120260969750540327",
+    "isOneLiner": false,
+    "originalLang": "en",
+    "promptZh": "【多仓库 Hub Repo 配置法】\n建立一个单独的“主仓库（Hub Repo）”集中存放你所有的 Skills、引导文档与项目 Wiki，平时统一在主仓库内启动 Agent，并在根目录 AGENTS.md 中写明各业务仓库的克隆路径与职责路由：\n```\n- 技能相关任务：将 org/skills 克隆至 ~/repos/skills 并在此目录协作。\n- 核心应用任务：将 org/app 克隆至 ~/repos/app 并在此目录协作。\n```\n让一个中枢上下文统一调度并跨多个仓库做大规模协同改动。",
+    "promptEn": "Use a single Hub Repo containing all your skills, steering files, and wikis. Run your agents inside the Hub Repo and point AGENTS.md to your other repos:\n```\nFor skills work, clone org/skills into ~/repos/skills.\nFor app work, clone org/app into ~/repos/app.\n```\nThis keeps all steering files in one place, runs all agents from one hub, and unlocks large cross-repo changes.",
+    "why": "彻底消除在十几个业务仓库间反复复制粘贴 Skills 和个人规则的摩擦，一键实现跨仓重构与统一记忆管理。",
+    "tags": [
+      "多仓库",
+      "AGENTS.md",
+      "Hub Repo",
+      "Skills管理"
+    ]
+  },
+  {
+    "id": "fl-dexhorthy-pr-layers",
+    "title": "按数据、接口到界面顺序看改动",
+    "scenario": "Agent 一次改了几十个文件，Git 默认按文件名首字母排列导致人类评审抓狂时",
+    "category": "verify-debug",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @dexhorthy",
+    "author": "@dexhorthy",
+    "date": "2026-12-05",
+    "url": "https://x.com/dexhorthy/status/2128943014953497042",
+    "isOneLiner": true,
+    "originalLang": "en",
+    "promptZh": "不要按文件名字母顺序罗列本次改动。请按“数据库/Schema 变更 → API 与核心逻辑 → UI 交互层”的因果顺序组织这份 PR 说明与代码导读，并为每一层附上实际运行/测试通过的变更证据。",
+    "promptEn": "Do not present this PR alphabetically by filename. Organize the walkthrough and change summary in causal layers: 1) Database/Schema, 2) API/Core Logic, 3) UI—and attach concrete verification evidence for the changes.",
+    "why": "按“数据 → 接口 → 界面”的因果链路阅读比按字母序跳着看文件效率高出数倍，适合直接写入 `/pr` Skill 或仓库 AGENTS.md。",
+    "tags": [
+      "一句话",
+      "PR评审",
+      "AGENTS.md",
+      "变更证据"
+    ]
+  },
+  {
+    "id": "fl-emil-break-ui",
+    "title": "塞极端假数据把页面撑爆再修",
+    "scenario": "正常示例数据下页面看着没问题，担心上线遇到真实脏数据或手机端就露馅时",
+    "category": "verify-debug",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @emilkowalski",
+    "author": "@emilkowalski",
+    "date": "2026-10-04",
+    "url": "https://x.com/emilkowalski/status/2106752670405099523",
+    "isOneLiner": false,
+    "originalLang": "en",
+    "promptZh": "请对当前应用执行两项破坏性与体验打磨检查并直接修复：\n1. 破坏性边界压测（/break-ui）：注入超长用户名、异常格式邮箱、超长列表、空态与多行溢出文本等极端数据，故意把界面撑爆或搞崩，找出所有截断、错位和溢出缺陷并逐一修复。\n2. 移动端原生化（/mobile-native）：在触控设备上禁用粘滞 hover 态，优化点击反馈与触控热区，让 Web 应用手感接近原生 App。",
+    "promptEn": "Run two UI hardening passes and fix every issue you find:\n1. /break-ui: Actively try to break the UI by injecting ultra-long names, unusual emails, huge lists, empty states, and overflowing content, then fix every layout/truncation defect.\n2. /mobile-native: Make the web app feel native on mobile by disabling sticky hover effects on touch devices and polishing touch interactions.",
+    "why": "AI 默认总用最规整的假数据自测，主动要求它用极端边界数据“搞破坏”能在发版前扫出 90% 的真实线上样式事故。",
+    "tags": [
+      "边界测试",
+      "UI加固",
+      "移动端",
+      "破坏性测试"
+    ]
+  },
+  {
+    "id": "fl-danshipper-taylor-ratio",
+    "title": "先喂两倍多真资料，再压出干货",
+    "scenario": "用 AI 写文章、帖子或报告总是注水空洞、充满套话时",
+    "category": "thinking-writing",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @danshipper",
+    "author": "@danshipper",
+    "date": "2026-12-22",
+    "url": "https://x.com/danshipper/status/2135195716100424133",
+    "isOneLiner": false,
+    "originalLang": "en",
+    "promptZh": "【写作“泰勒定律”蒸馏规则】\n不要把一句话扩写成千字长文——改为我先提供至少为成文长度 2.4 倍的原始笔记、真实案例、口述记录与观点碎片，你只负责高密度蒸馏压缩：\n- 目标输出字数不超过输入素材总字数的 40%（保持 ≥ 2.4:1 的输入/输出蒸馏比）；\n- 严禁脑补空泛大道理或过渡废话，每一句都必须源自输入素材里的真实信息。",
+    "promptEn": "Apply Taylor's Law (2.4:1 distillation ratio): treat this task as high-density distillation, not expansion. Compress my raw notes/transcripts into an output less than 40% of the input token length—keep only concrete insights and facts from the source material and squeeze out all generic filler.",
+    "why": "反直觉但极有效：AI 扩写必然产生注水 Slop，而当你投喂 2.4 倍以上的真实原始信息做“减法蒸馏”时，模型只能保留干货。",
+    "tags": [
+      "写作去AI味",
+      "信息蒸馏",
+      "泰勒定律",
+      "内容创作"
+    ]
+  },
+  {
+    "id": "fl-dotey-socratic-tutor",
+    "title": "先测水平，再一步步提问教会你",
+    "scenario": "自学新技术或硬核概念，想彻底摆脱“一看就会、一做就废”的被动灌输时",
+    "category": "creative-explain",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · 1.4K赞",
+    "author": "@dotey",
+    "date": "2026-12-17",
+    "url": "https://x.com/dotey/status/2133399528870986168",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "接下来请按 Jane Street「苏格拉底导师（socratic-tutor）」三步法带我彻底掌握 [主题/概念]：\n1. 先摸底画进度条：把主题拆成 4–10 个子技能，先出 3–5 道题摸底（测完前不教），用 0–5 级进度条标出我每块的真实掌握度。\n2. 每次只问一句，答对也反问：问完立刻停住且不给提示；我答错就换更具体的小问题让我自己发现逻辑矛盾（连续两三次错才给答案并换角度重测）；我答对也不哄着夸，偶尔故意唱反调追问边界情况。\n3. 突击抽查防死记硬背：同一子技能需在两次以上独立测试答出才升级，中间无预告突击回访，答错掉级重学；全部达标后通过跨知识点综合大考才算毕业。",
+    "promptEn": "",
+    "why": "宝玉拆解的华尔街量化机构 Jane Street 开源学习 Skill 精髓：用进度条 + 反阿谀追问 + 突击回访，把被动听课变成真正过脑的主动检索。",
+    "tags": [
+      "苏格拉底教学",
+      "深度学习",
+      "Jane Street",
+      "Skill"
+    ]
+  },
+  {
+    "id": "fl-oran-ge-sota-oss",
+    "title": "让 AI 找行业现成顶尖开源工具",
+    "scenario": "需要实现不熟悉垂直领域（如动作绑定、3D、音视频、仿真）的硬核功能，不想让 AI 闭门造玩具轮子时",
+    "category": "agent-workflow",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @oran_ge",
+    "author": "@oran_ge",
+    "date": "2026-12-20",
+    "url": "https://x.com/oran_ge/status/2134471188428870089",
+    "isOneLiner": true,
+    "originalLang": "zh",
+    "promptZh": "用 [目标垂直领域，如：具身智能 / 音视频处理 / 图形渲染] 行业常用的那些最优秀的开源仓库，来实现 [本机具体功能目标]，达到最佳效果。",
+    "promptEn": "",
+    "why": "即使你连该领域有哪些知名开源库都没听过，前沿 Agent 也能自主检索、选型、安装并集成行业真正在用的 SOTA 工具链，而非手搓简陋玩具。",
+    "tags": [
+      "一句话",
+      "许愿式编程",
+      "开源选型",
+      "跨领域"
+    ]
+  },
+  {
+    "id": "fl-ianneo-design-psych",
+    "title": "对照十条设计心理学逐页查体验",
+    "scenario": "功能全跑通了但用户点两下总觉得别扭，想用成熟人因规律系统排查体验短板时",
+    "category": "ui-taste",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @ianneo_ai",
+    "author": "@ianneo_ai",
+    "date": "2026-12-19",
+    "url": "https://x.com/ianneo_ai/status/2134295315712991728",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "请结合页面代码/截图，对照以下 10 条经典设计心理学法则逐条排查并给出具体修改方案：\n1. 美学可用性效应：先把界面做干净顺眼，视觉舒适会显著提高用户容忍度与易用感知。\n2. 雅各布定律：顺着成熟产品的常见操作习惯来，别为了显得有创意瞎改交互。\n3. 米勒定律：信息一多就分组，人脑一次顶多记住 5–7 块内容。\n4. 希克定律：选项别一次给太多，能收先收，主推项直接标亮。\n5. 冯·雷斯托夫效应：主按钮拉出视觉反差，让关键 CTA 一眼抢眼。\n6. 菲茨法则：常用核心按钮做大、放在手指/鼠标顺手位置。\n7. 特斯勒定律：复杂度留给系统扛，程序能自动算的绝不让用户手填。\n8. 波斯特法则：宽容兼容用户输入（如空格/大小写），严格规范系统输出。\n9. 多尔蒂阈值：操作反馈别干等，立刻响应或给进度/流式反馈。\n10. 峰终法则：重点打磨高潮瞬间、最糟出错态和最后结束那一屏。",
+    "promptEn": "",
+    "why": "Ian 总结的一线实战清单：把这 10 条人因定律和页面截图一起喂给 AI 逐条走查，比笼统说“帮我优化体验”精准十倍。",
+    "tags": [
+      "设计心理学",
+      "UX走查",
+      "交互优化",
+      "清单"
+    ]
+  },
+  {
+    "id": "fl-trq212-engine-dsl",
+    "title": "底层归 AI 写，参数留成表格调",
+    "scenario": "用 Agent 开发复杂交互应用或游戏，既想交给 AI 写重代码又想自己保留高频创意微调权时",
+    "category": "refactor-perf",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @trq212",
+    "author": "@trq212",
+    "date": "2026-11-13",
+    "url": "https://x.com/trq212/status/2121069823069421706",
+    "isOneLiner": false,
+    "originalLang": "en",
+    "promptZh": "请按“引擎与数据分离”的认知人体工程学思路设计本系统：由你全权负责底层引擎与运行逻辑代码，但把所有需要我高频打磨的核心规则、角色/业务配置与参数抽离为极简声明式 DSL 或直观表格文件，让我无需碰底层代码即可直接编辑行为。",
+    "promptEn": "Design this architecture for cognitive ergonomics: you own the underlying engine code, but define all core entities, rules, and behaviors in a clean declarative DSL or table-driven config so I can directly edit and iterate on the creative/interesting parts without touching engine internals.",
+    "why": "把枯燥的底层实现外包给 Agent，同时用声明式 DSL/配置表把人类的注意力精准聚焦在真正有趣、需要品味的创意决策层。",
+    "tags": [
+      "架构设计",
+      "DSL",
+      "人机分工",
+      "认知人体工程学"
+    ]
+  },
+  {
+    "id": "fl-pmbackttfuture-daily-interview",
+    "title": "每晚让 AI 读笔记采访，口述成文",
+    "scenario": "有很多实战心得但面对空白文档写不出来，想把零散灵感自动沉淀成深度笔记时",
+    "category": "memory-skills",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @PMbackttfuture",
+    "author": "@PMbackttfuture",
+    "date": "2026-12-01",
+    "url": "https://x.com/PMbackttfuture/status/2127767993543471536",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "【每日 AI 采访沉淀工作流】\n1. 每天固定时间（如每晚 9 点），让 Agent 扫描我当天在 Flomo / 社媒 / 笔记里的碎片记录，挑出 1–2 个最有深挖价值的点向我发问追访。\n2. 我直接用语音输入法随口畅聊回复，不纠结排版。\n3. 由 Agent 在保留我原话视角的前提下，将口述内容整理成一篇结构清晰的完整笔记，自动归档至 Obsidian / 知识库。",
+    "promptEn": "",
+    "why": "把高阻力的“从零憋字”变成零压力的“被采访聊天”，既保证了内容真正过脑、有个人真实经验，又实现了知识库持续复利。",
+    "tags": [
+      "AI采访",
+      "知识沉淀",
+      "Obsidian",
+      "语音输出"
+    ]
+  },
+  {
+    "id": "fl-oil-image-to-html-ppt",
+    "title": "先出图定风格，再转成可改 PPT",
+    "scenario": "让 AI 直接写代码做 PPT 排版呆板溢出，纯用生图模型又改不了错别字时",
+    "category": "creative-explain",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · Oil Slide",
+    "author": "@I_am_oil_oil",
+    "date": "2026-11-28",
+    "url": "https://x.com/I_am_oil_oil/status/2126695608929190145",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "不要直接手写干瘪的 HTML/PPT，请按三步工程化流水线制作高设计感可编辑演示文稿：\n1. 锁风格出整图：先问清使用场景与页数，仅对封面出 3 个风格方案；选定后，后续每页统一参考第 1 页封面生成整套设计稿（消除逐页递推磨损，并抽离纯背景）。\n2. 拆层还原 HTML 视觉闭环：将局部视觉元素裁切生成透明底素材，用脚本精准提取色号、字号与边距交给文字模型写 HTML；自动开浏览器渲染并与原设计稿逐页对比，偏差大就循环修到通过。\n3. 按需导出为原生可编辑 PPTX 格式。",
+    "promptEn": "",
+    "why": "oil-oil 开源 Oil Slide 的核心工程秘诀：用第 1 页封面锚定风格防漂移，用脚本提色号字号 + 浏览器视觉闭环还原 HTML，兼得顶级美感与可编辑性。",
+    "tags": [
+      "PPT",
+      "生图转HTML",
+      "视觉闭环",
+      "排版"
+    ]
+  },
+  {
+    "id": "fl-kubai-no-box-in-box",
+    "title": "别框套框，也别把字堆成流水账",
+    "scenario": "AI 生成的网页/组件里满屏卡片套卡片、描边套描边，且把所有字段像日志一样堆满屏幕时",
+    "category": "ui-taste",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @Kubai087",
+    "author": "@Kubai087",
+    "date": "2026-12-22",
+    "url": "https://x.com/Kubai087/status/2135236746468319353",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "请重构当前界面的层级与文案密度：\n1. 消除嵌套：合并同类项并做信息聚类，大幅减少容器嵌套，严禁连续使用同一类的层级语言——绝不要出现“卡片套卡片、描边套描边、框子套框子”。\n2. 砍掉日志式堆字：这是给真实用户看的产品文案，不是后台日志打印——只保留用户真正关心的信息，大胆删掉 50% 的冗余描述后再让我看效果。",
+    "promptEn": "",
+    "why": "枯白 Kubai 一针见血指出 AI 界面丑的两大元凶（过度嵌套框线 + 日志式全量堆字），强行“合并聚类 + 砍掉一半文案”立竿见影。",
+    "tags": [
+      "去AI味",
+      "嵌套治理",
+      "精简文案",
+      "UI重构"
+    ]
+  },
+  {
+    "id": "fl-kubai-4-layout-rules",
+    "title": "少用外框，优先留白和分割线",
+    "scenario": "信息结构复杂、字段繁多，想让 AI 排出清晰克制的高级视觉层级时",
+    "category": "ui-taste",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · 999 Design Tips 033",
+    "author": "@Kubai087",
+    "date": "2026-12-18",
+    "url": "https://x.com/Kubai087/status/2133726438163374159",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "请按以下 4 条复杂内容布局原则重新整理当前页面层级：\n1. 用够用的最弱方式分隔：按「留白 → 分割线 → 底色 → 外框」从轻到重尝试，够用即止；外框只留给可以单独操作的对象。\n2. 让位置承担含义：同一类信息固定放在同一个空间位置（例如卡片的四个角），让用户扫一眼就能形成肌肉记忆。\n3. 把零散信息组织成块：短小、同类、通常一起看的信息合成一块分列排布；长内容单独占一行。\n4. 让组件匹配信息类型：一组人用头像组，比例用进度条，可修改状态用选择器，操作严格按使用频率分出主次。",
+    "promptEn": "",
+    "why": "“留白→分割线→底色→外框，够用即止”是最容易被 AI 听懂且立刻拉高界面克制度的黄金排版原则。",
+    "tags": [
+      "排版原则",
+      "信息层级",
+      "复杂界面",
+      "去AI味"
+    ]
+  },
+  {
+    "id": "fl-kubai-egolite-qa",
+    "title": "用真实浏览器并发调研与查错",
+    "scenario": "手头有带登录态的浏览器 Agent（如 ego-browser），想超越简单点点点、发挥设计调研与深度排障威力时",
+    "category": "verify-debug",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @Kubai087",
+    "author": "@Kubai087",
+    "date": "2026-12-18",
+    "url": "https://x.com/Kubai087/status/2133779655702483083",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "【带登录态浏览器 Agent 三大高频用法】\n1. 10 并发竞品调研：同时开多个任务抓取目标竞品的核心页面与模块细节，自动整理输出 HTML/结构化调研对比报告。\n2. 假数据全状态走查：直接向测试/预发环境注入各类边界假数据（空态、超长、报错、高并发），逐屏走查不同业务状态。\n3. 真实链路录制排障：复用登录态走完真实用户的全部操作链路，记录遇到的卡顿与断点，再结合前端源码与控制台报错推断是否存在状态机竞态等隐蔽逻辑 Bug。",
+    "promptEn": "",
+    "why": "把浏览器自动化从“替代鼠标”升级为“并发调研 + 状态注入测试 + 结合源码排查状态机竞态”，极大提升产品打磨效率。",
+    "tags": [
+      "浏览器自动化",
+      "竞品调研",
+      "状态走查",
+      "竞态排查"
+    ]
+  },
+  {
+    "id": "fl-yetone-prune-unit-tests",
+    "title": "删掉没拦过真 Bug 的废测试",
+    "scenario": "项目里堆满了 AI 生成的脆弱冗余单元测试，拖慢迭代又不敢一把全删时",
+    "category": "refactor-perf",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @yetone",
+    "author": "@yetone",
+    "date": "2026-12-07",
+    "url": "https://x.com/yetone/status/2129860558287757683",
+    "isOneLiner": true,
+    "originalLang": "zh",
+    "promptZh": "结合项目的 Git 提交与修复历史，统计现有每个单元测试的真实贡献率——即它实际帮你拦截过多少次回归 Bug、以及因实现重构产生过多少次误报失败。列出贡献率最低的冗余测试清单，安全清理掉它们。",
+    "promptEn": "",
+    "why": "avante.nvim 作者 yetone 给出的务实解法：不要一刀切删光单测，也不要供着无效测试，用真实“拦 Bug 贡献率”做数据驱动剪枝。",
+    "tags": [
+      "一句话",
+      "单元测试",
+      "测试治理",
+      "代码瘦身"
+    ]
+  },
+  {
+    "id": "fl-yetone-mcp-subagent",
+    "title": "把冷门工具放进专门子助手里用",
+    "scenario": "接入 Notion 等大型 MCP 后每轮白白塞进几十个工具、平白烧掉 8K+ 上下文 Token 时",
+    "category": "refactor-perf",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @yetone",
+    "author": "@yetone",
+    "date": "2026-11-26",
+    "url": "https://x.com/yetone/status/2125874416995450998",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "【MCP 上下文瘦身策略】\n不要在主会话直接挂载包含几十个工具的大型 MCP 插件（单插件工具 Schema 往往每轮吞掉 8K+ Token）。改为：\n1. 将重型外部 MCP 封装进一个独立的专属 Subagent（例如 `notion-subagent`）或动态 MCP 路由层；\n2. 主会话只保留 ~100 Token 的单一委托入口，需要读写外部系统时按需唤起 Subagent 隔离执行并只返回精炼结果。",
+    "promptEn": "",
+    "why": "把 77 个冷门工具定义从主会话上下文彻底剥离出去，从 ~8,000 Token 降到 ~100 Token，既省钱又显著降低主模型工具选择幻觉。",
+    "tags": [
+      "MCP",
+      "上下文治理",
+      "Subagent",
+      "省Token"
+    ]
+  },
+  {
+    "id": "fl-jarrodwatts-design-variants",
+    "title": "不确定风格时，并排看几个方案",
+    "scenario": "脑子里对界面风格还不确定，不想和 AI 猜谜来回返工十轮时",
+    "category": "ui-taste",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @jarrodwatts",
+    "author": "@jarrodwatts",
+    "date": "2026-10-10",
+    "url": "https://x.com/jarrodwatts/status/2108752553471324256",
+    "isOneLiner": true,
+    "originalLang": "en",
+    "promptZh": "针对这个页面/组件，请先探索多种风格迥异的设计变体，并将它们并排展示给我直观对比；等我选定最对味的方向或组合元素后，再深入打磨定稿。",
+    "promptEn": "Explore multiple distinct design variations for this view and display them side-by-side so I can compare them directly before committing to one direction.",
+    "why": "人很难凭空描述自己要什么审美，但只要把 3–4 个不同方向的真实渲染摆在一起，1 秒钟就能选出最好的那个。",
+    "tags": [
+      "一句话",
+      "设计变体",
+      "并排对比",
+      "UI探索"
+    ]
+  },
+  {
+    "id": "fl-rene-code-preview-lp",
+    "title": "官网用真代码做可点预览，不贴图",
+    "scenario": "给产品做官网 Landing Page，准备放模糊截图或笨重录屏 GIF 时",
+    "category": "ui-taste",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @rea1DonandTrump",
+    "author": "@rea1DonandTrump",
+    "date": "2026-08-18",
+    "url": "https://x.com/rea1DonandTrump/status/2089687961768223199",
+    "isOneLiner": true,
+    "originalLang": "zh",
+    "promptZh": "制作这个落地页的产品展示区时，不要用静态截图、雪碧图或笨重录屏——直接用轻量真实的 HTML/CSS/JS 代码实现一个高清、高帧率、访客可以顺手点按交互的微缩产品预览组件。",
+    "promptEn": "",
+    "why": "设计工程师 Rene Wang 总结的落地页质感分水岭：真实代码实现的微缩预览在任何 Retina 屏上都锐利流畅，且能直接让访客动手体验产品手感。",
+    "tags": [
+      "一句话",
+      "落地页",
+      "交互预览",
+      "设计工程"
+    ]
+  },
+  {
+    "id": "fl-isukkaw-literary-recap",
+    "title": "用经典小说里的一句话总结今年",
+    "scenario": "想把一整年的社媒动态、日记或项目记录浓缩成一句有文学质感与共鸣的年度注脚时",
+    "category": "thinking-writing",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @isukkaw",
+    "author": "@isukkaw",
+    "date": "2026-12-22",
+    "url": "https://x.com/isukkaw/status/2135088294832783457",
+    "isOneLiner": true,
+    "originalLang": "en",
+    "promptZh": "回顾我过去一年的帖子/记录，用《杀死一只知更鸟》（或你指定的经典作品）中的一句话来总结我的这一年：先给出英文原句，再附上简体中文翻译。",
+    "promptEn": "Looking back at all my posts from the past year, sum them up with one sentence quote from To Kill a Mockingbird: original English quote first, then Simplified Chinese translation.",
+    "why": "用一部文学经典的语言体系作为压缩滤镜，比直白的“帮我写年度总结”更有余韵和传播力。",
+    "tags": [
+      "一句话",
+      "年度总结",
+      "文学滤镜",
+      "双语"
+    ]
+  },
+  {
+    "id": "fl-vista8-persistent-100x",
+    "title": "让 AI 自动挂机连着优化几小时",
+    "scenario": "复杂软件写完主功能后不想人肉反复抠细节，想开 Codex / Agent 持续模式挂机打磨时",
+    "category": "verify-debug",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @vista8",
+    "author": "@vista8",
+    "date": "2026-12-21",
+    "url": "https://x.com/vista8/status/2134854428717203799",
+    "isOneLiner": true,
+    "originalLang": "zh",
+    "promptZh": "全面检查软件的界面/交互、性能，优化到 100 倍好，达到世界顶级软件水平。",
+    "promptEn": "",
+    "why": "向阳乔木实测在 GPT-6.3 Astra 持续模式下给自研阅读软件丢出这一句话，Agent 自主挂机跑了 2 小时 50 分钟连改 61 处细节。",
+    "tags": [
+      "一句话",
+      "持续模式",
+      "挂机打磨",
+      "100倍"
+    ]
+  },
+  {
+    "id": "fl-yadong-spec-control-theory",
+    "title": "先把需求写死，再按阶段收口",
+    "scenario": "想系统落地 Spec-Driven 开发、防止多 Agent 并行越改越乱或死循环发散时",
+    "category": "agent-workflow",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @yadong_xie",
+    "author": "@yadong_xie",
+    "date": "2026-02-25",
+    "url": "https://x.com/yadong_xie/status/2026349409034973397",
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "【Spec-Driven 工程设计三要素（自动控制原理视角）】\n把 Spec 视为产品的唯一资产（Single Source of Truth），代码只是可随模型升级重新生成的“编译产物”。启动复杂任务前先设计好三件事：\n1. Scope 划分：合理切分模块边界，让每个 Agent 在干净、有限的上下文内并行工作不互踩；\n2. 验收逻辑（停止条件）：设定清晰、客观、可自动判定的完成标准，让 Agent 能在合理循环内准确停机；\n3. Feedback Loop（负反馈收敛）：设计可执行的测试/观测反馈回路，确保 Agent 每次迭代都朝目标单调收敛，而非震荡发散。",
+    "promptEn": "",
+    "why": "前 LeptonAI / NVIDIA 工程师 Yadong Xie 一语道破：Spec 才是长期资产，而 Agentic Engineering 的本质就是用《自动控制原理》设计可收敛的无人闭环系统。",
+    "tags": [
+      "Spec-Driven",
+      "自动控制",
+      "反馈闭环",
+      "架构心法"
+    ]
+  },
+  {
+    "id": "fl-antigravity-python-workflow",
+    "title": "多步任务写脚本调度，防 AI 漏步",
+    "scenario": "多步骤批量任务（如扇出审查几十个文件再聚合）纯靠自然语言提示词老是漏步或走偏时",
+    "category": "agent-workflow",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · 3.2K赞",
+    "author": "@antigravity",
+    "date": "2026-11-14",
+    "url": "https://x.com/antigravity/status/2121327669534933025",
+    "isOneLiner": false,
+    "originalLang": "en",
+    "promptZh": "不要只靠一段长自然语言让模型靠记忆串行执行几十个子步骤。对于重复、可扇出（Fan-out）或多阶段流水线任务：\n1. 让 Agent 编写一个轻量 Python 编排脚本来显式调度并行与串行子代理，并定义结构化数据交接；\n2. 运行前由人类快速审阅脚本控制流；\n3. 将验证通过的脚本保存下来，后续随时确定性复跑，彻底消除自然语言长链路的提示漂移。",
+    "promptEn": "Use a deterministic orchestration script (/run-workflow) instead of pure prose prompting for multi-stage or fan-out tasks: have the agent write a Python workflow script that coordinates parallel and sequential subagents with structured handoffs, review the control flow before running, and save it for repeatable execution without prompt drift.",
+    "why": "Google Antigravity 官方最佳实践：把“确定性控制流”交给代码脚本，把“模糊判断”留给子代理，兼具确定性与智能弹性。",
+    "tags": [
+      "动态工作流",
+      "确定性编排",
+      "防漂移",
+      "多Agent"
+    ]
+  },
+  {
+    "id": "fl-sofish-cross-model-review",
+    "title": "两个不同模型交叉写与互相审",
+    "scenario": "担心单一模型写完代码自己审容易陷入同一盲区、漏掉边界缺陷时",
+    "category": "verify-debug",
+    "source": "following",
+    "sourceDetail": "关注人前100条深挖 · @sofish",
+    "author": "@sofish",
+    "date": "2026-12-01",
+    "url": "https://x.com/sofish/status/2127641558828843444",
+    "isOneLiner": true,
+    "originalLang": "zh",
+    "promptZh": "采用跨模型交叉评审流水线：用模型 A 实现代码并提交 PR → 切换完全不同家族的模型 B 独立做 Code Review 找盲区与 nit → 回交给模型 A 修复更新 PR → 最终验证无误后合并部署。",
+    "promptEn": "",
+    "why": "不同模型家族的训练分布与审美偏好天然互补，用异构模型交叉审 PR 能精准抓出单一模型自我审查永远看不见的盲点。",
+    "tags": [
+      "一句话",
+      "交叉Review",
+      "多模型",
+      "代码审查"
     ]
   }
 ];

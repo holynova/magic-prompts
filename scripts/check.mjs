@@ -34,7 +34,7 @@ const prompts = ctx.window.MAGIC_PROMPTS;
 assert.ok(Array.isArray(categories) && categories.length >= 8);
 assert.ok(categories.some((c) => c.id === "next-token"), "Missing next-token category");
 assert.ok(Array.isArray(sources) && sources.some((s) => s.id === "poteto") && sources.some((s) => s.id === "next-token"));
-assert.equal(prompts.length, 112, "Expected 112 merged prompts (67 + 25 @poteto + 20 Next Token podcast items)");
+assert.equal(prompts.length, 140, "Expected 140 merged prompts (67 + 25 @poteto + 20 Next Token + 28 X Following deep-mine)");
 
 const nextTokenItems = prompts.filter((p) => p.category === "next-token");
 assert.equal(nextTokenItems.length, 20, "Expected all 20 Next Token podcast items under next-token category");

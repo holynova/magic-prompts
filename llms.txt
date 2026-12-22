@@ -1,6 +1,6 @@
 # 神奇提示词 · Magic Prompts + @poteto Field Manual
 
-> Curated bilingual workbench of 112 high-leverage AI prompts and @poteto engineering field notes.
+> Curated bilingual workbench of 140 high-leverage AI prompts and @poteto engineering field notes.
 > Includes verbatim English prompts, natural Chinese translations, multi-block pstack/verification workflows, and original diagrams.
 
 ## Categories
@@ -16,7 +16,7 @@
 
 ## Entries
 
-### 一句话审美总开关
+### 让 AI 自己决定最美方案
 - ID: `bm-orange-beauty` | Category: `ui-taste` | Source: `bookmark` | Author: @oran_ge | Date: 2026-12-08
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-orange-beauty
 - Reference: https://x.com/oran_ge/status/2130212617935622522
@@ -28,7 +28,7 @@
 
 - Note: 一线模型（Fable、Neon 等）的审美上限已超越 99% 的人，把审美决定权交还模型反而远胜于堆砌外行形容词。
 
-### 先问 Agent 如何构建闭环验证环境
+### 先搭好自测环境再动手
 - ID: `bm-yan5xu-loop` | Category: `verify-debug` | Source: `bookmark` | Author: @yan5xu | Date: 2026-12-06
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-yan5xu-loop
 - Reference: https://x.com/yan5xu/status/2129408416015954222
@@ -40,7 +40,7 @@
 
 - Note: 把“改代码”前置为“先建自动验收闭环”，可以消除绝大多数使用 Agent 过程中的不痛快和死循环。
 
-### “带点不切实际的狂想”四连击 (Your Prompts Should Feel a Little Delusional)
+### 向 AI 提四个极高要求 (Your Prompts Should Feel a Little Delusional)
 - ID: `bm-poteto-delusional` | Category: `refactor-perf` | Source: `bookmark` | Author: @poteto | Date: 2026-11-28
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-poteto-delusional
 - Reference: https://x.com/poteto/status/2126754224843473374
@@ -78,7 +78,7 @@ find all implicit invariants, formally prove them or find counterexamples.
 
 - Note: 极端的目标约束会强迫模型放弃局部修修补补，直接从数据结构、抽象层级和形式化边界下手。
 
-### 一句话干掉 UI 里的“AI 废话标签”
+### 删掉界面里的多余小字
 - ID: `bm-luinlee-layout` | Category: `ui-taste` | Source: `bookmark` | Author: @luinlee | Date: 2026-10-22
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-luinlee-layout
 - Reference: https://x.com/luinlee/status/2113085361836744764
@@ -94,7 +94,7 @@ Avoid unnecessary secondary labels and descriptions. Let the layout do the expla
 
 - Note: 非常适合直接写进 AGENTS.md / CLAUDE.md，瞬间去掉 AI 爱写冗余解释文本的毛病。
 
-### 独立开发开工前“Linear / 苹果备忘录”咒语
+### 做得像苹果备忘录一样干净
 - ID: `bm-wanerfu-linear` | Category: `ui-taste` | Source: `bookmark` | Author: @wanerfu | Date: 2026-11-06
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-wanerfu-linear
 - Reference: https://x.com/wanerfu/status/2118610590042304686
@@ -106,7 +106,7 @@ Avoid unnecessary secondary labels and descriptions. Let the layout do the expla
 
 - Note: 一开始就钉死视觉标杆与三方体验（UX/DX/AX），防止模型滑向“紫蓝渐变 + 大圆角 + emoji 标题”的默认模板。
 
-### 获奖级网站设计自检循环咒语
+### 按获奖网站标准反复自查
 - ID: `bm-kajikent-awards` | Category: `ui-taste` | Source: `bookmark` | Author: @kajikent | Date: 2026-09-30
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-kajikent-awards
 - Reference: https://x.com/kajikent/status/2105095422448746573
@@ -118,7 +118,7 @@ Avoid unnecessary secondary labels and descriptions. Let the layout do the expla
 
 - Note: 追加在任何建站提示词末尾，利用行业顶级奖项作为隐式审美锚点并触发多轮自检。
 
-### 数学美学 + 可调参加载动效 Cheat Code
+### 做个能实时调参数的加载动画
 - ID: `bm-kubai-math-loader` | Category: `ui-taste` | Source: `bookmark` | Author: @Kubai087 | Date: 2026-11-26
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-kubai-math-loader
 - Reference: https://x.com/Kubai087/status/2125833065239019885
@@ -130,7 +130,7 @@ Avoid unnecessary secondary labels and descriptions. Let the layout do the expla
 
 - Note: 跳出常规转圈圈，借用数学函数 + 噪声 + 复古显示媒介，并直接附带参数滑块供人工微调。
 
-### “把复杂留给系统”UX 减负审查 Prompt
+### 把复杂留给系统，别为难用户
 - ID: `bm-khazix-ux` | Category: `ui-taste` | Source: `bookmark` | Author: @Khazix0918 | Date: 2026-11-24
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-khazix-ux
 - Reference: https://x.com/Khazix0918/status/2125110224143171669
@@ -151,7 +151,7 @@ Avoid unnecessary secondary labels and descriptions. Let the layout do the expla
 
 - Note: 8 条具象原则直接命中绝大多数产品的交互痛点，且要求修完自测 + 交叉审查。
 
-### 按“状态变化”审查苹果级丝滑动效
+### 逐一打磨界面变化时的动画
 - ID: `bm-khazix-motion` | Category: `ui-taste` | Source: `bookmark` | Author: @Khazix0918 | Date: 2026-11-24
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-khazix-motion
 - Reference: https://x.com/Khazix0918/status/2125110224143171669
@@ -171,7 +171,7 @@ Avoid unnecessary secondary labels and descriptions. Let the layout do the expla
 
 - Note: “不要按部件列，按状态变化找”这一句直接让 Agent 的动效排查从装饰变成信息叙事。
 
-### 二阶与三阶影响推演提示词
+### 改动前先想清楚连锁反应
 - ID: `bm-khazix-second-order` | Category: `thinking-writing` | Source: `bookmark` | Author: @Khazix0918 | Date: 2026-11-24
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-khazix-second-order
 - Reference: https://x.com/Khazix0918/status/2125110224143171669
@@ -183,7 +183,7 @@ Avoid unnecessary secondary labels and descriptions. Let the layout do the expla
 
 - Note: 迫使模型走出局部最优，提前暴露隐藏的耦合与维护债。
 
-### 大厂级六维度主动走查提示词
+### 从六个角度检查产品哪里难用
 - ID: `bm-vista8-audit` | Category: `ui-taste` | Source: `bookmark` | Author: @vista8 | Date: 2026-11-08
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-vista8-audit
 - Reference: https://x.com/vista8/status/2119574943021371755
@@ -197,7 +197,7 @@ Avoid unnecessary secondary labels and descriptions. Let the layout do the expla
 
 - Note: 模拟大厂发版前走查验收，直接把“发现问题”和“子 Agent 分级修复”串起来。
 
-### 10 条即贴即用的 UI 视觉去 AI 味硬规则
+### 去掉廉价感的十条界面规矩
 - ID: `bm-zaynhao-10ui` | Category: `ui-taste` | Source: `bookmark` | Author: @ZaynHao | Date: 2026-10-23
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-zaynhao-10ui
 - Reference: https://x.com/ZaynHao/status/2113456751915982917
@@ -219,7 +219,7 @@ Avoid unnecessary secondary labels and descriptions. Let the layout do the expla
 
 - Note: 每一条都是极具体的像素级规则（0.5px 边框、同心圆圆角、禁左彩条），模型极易严格执行。
 
-### 5 条 Design Token 反 Slop 设计指令
+### 统一全站的配色与组件规范
 - ID: `bm-kubai-tokens` | Category: `ui-taste` | Source: `bookmark` | Author: @Kubai087 | Date: 2026-11-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-kubai-tokens
 - Reference: https://x.com/Kubai087/status/2121615225816494303
@@ -235,7 +235,7 @@ Avoid unnecessary secondary labels and descriptions. Let the layout do the expla
 
 - Note: 从根源建设计系统而不是零散改 CSS，防止项目越做越散。
 
-### 7 字最强反冗余重构咒语
+### 把零碎代码合并精简
 - ID: `bm-khrus-deepen` | Category: `refactor-perf` | Source: `bookmark` | Author: @_khrus | Date: 2026-11-07
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-khrus-deepen
 - Reference: https://x.com/_khrus/status/2118971805885239777
@@ -251,7 +251,7 @@ Deepen the module and simplify the interface.
 
 - Note: 源自《软件设计的哲学》与 Matt Pocock，在去重、核心逻辑收拢和削减代码行数上奇效显著。
 
-### 第一性原理代码“删除优先”魔法提示词
+### 写完先删多余代码再简化
 - ID: `bm-george-firstprinciples` | Category: `refactor-perf` | Source: `bookmark` | Author: @georgepickett | Date: 2026-09-04
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-george-firstprinciples
 - Reference: https://x.com/georgepickett/status/2095979879137460640
@@ -277,7 +277,7 @@ It might already be done — you don't have to change anything. If it's good, le
 
 - Note: 最后一句“如果已经很好就别乱改”非常关键，避免模型为了完成指令而画蛇添足。
 
-### 三步“先盲写、再对比”Code Review 咒语
+### 先自己想解法，再审查代码
 - ID: `bm-dotey-review` | Category: `verify-debug` | Source: `bookmark` | Author: @dotey | Date: 2026-09-10
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-dotey-review
 - Reference: https://x.com/dotey/status/2097878840655626568
@@ -291,7 +291,7 @@ It might already be done — you don't have to change anything. If it's good, le
 
 - Note: 打破大模型看到代码后产生的锚定效应，直接把架构级缺陷和多余改动照出来。
 
-### 复杂项目“先让模型采访我 + HTML 原型”法
+### 先让 AI 采访我，再做可点原型
 - ID: `bm-trq212-interview` | Category: `agent-workflow` | Source: `bookmark` | Author: @trq212 | Date: 2026-12-13
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-trq212-interview
 - Reference: https://x.com/trq212/status/2132202069406994826
@@ -303,7 +303,7 @@ It might already be done — you don't have to change anything. If it's good, le
 
 - Note: 先采访对齐意图，再用廉价的 HTML 原型验证体验，最后分块写代码，偏离太多就直接带着新认知重来。
 
-### 交代任务时先钉死验收方式
+### 先定好验收标准，再放手让它改
 - ID: `bm-dotey-verify-first` | Category: `verify-debug` | Source: `bookmark` | Author: @dotey & @huangyun_122 | Date: 2026-06-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-dotey-verify-first
 - Reference: https://x.com/dotey/status/2065948642301685829
@@ -315,7 +315,7 @@ It might already be done — you don't have to change anything. If it's good, le
 
 - Note: 把注意力从“盯过程”转移到“定计划 + 定验收标准”，彻底解放人类上下文。
 
-### “毒舌诚实”反阿谀 + 置信度标注 System Prompt
+### 让 AI 别附和，直接说真话
 - ID: `bm-gavin-pushback` | Category: `thinking-writing` | Source: `bookmark` | Author: @GavinAgent | Date: 2026-06-11
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-gavin-pushback
 - Reference: https://x.com/GavinAgent/status/2065095243553485086
@@ -333,7 +333,7 @@ It might already be done — you don't have to change anything. If it's good, le
 
 - Note: 从开场白、置信度标签到反驳坚守全链路封死 AI 的迎合倾向，实测准确率显著提高。
 
-### 扫描历史对话挖盲区 + 自动提炼 3 个 Skill
+### 从历史记录找盲区与提效法
 - ID: `bm-seekjourney-history` | Category: `memory-skills` | Source: `bookmark` | Author: @seekjourney | Date: 2026-07-06
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-seekjourney-history
 - Reference: https://x.com/seekjourney/status/2074090532775809227
@@ -347,7 +347,7 @@ It might already be done — you don't have to change anything. If it's good, le
 
 - Note: 用跨会话全局视角当自己的“第三只眼”，顺手把高频重复劳动一键转成可复用 Skill。
 
-### 一句话让子代理跨项目自检提效
+### 让 AI 翻旧记录找五个提效点
 - ID: `bm-binghe-5ways` | Category: `memory-skills` | Source: `bookmark` | Author: @binghe | Date: 2026-06-23
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-binghe-5ways
 - Reference: https://x.com/binghe/status/2069386692155601299
@@ -363,7 +363,7 @@ Look across my threads and projects and come up with five ways to simplify and w
 
 - Note: 点名用 sub-agents 并行扫全量项目，提出来的建议极度贴合你自己的真实习惯。
 
-### 每周复盘执行日志，让个人 Skill 自我进化
+### 每周复盘日志，沉淀个人习惯
 - ID: `bm-vista8-weekly-skill` | Category: `memory-skills` | Source: `bookmark` | Author: @vista8 | Date: 2026-05-27
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-vista8-weekly-skill
 - Reference: https://x.com/vista8/status/2059473257942958578
@@ -375,7 +375,7 @@ Look across my threads and projects and come up with five ways to simplify and w
 
 - Note: 受 @HiTw93 启发，让 AI 每周自己给自己的操作手册做无痛升级。
 
-### Karpathy 亲推：用航空受控语言 ASD-STE100 解释
+### 用最简单的大白话讲懂概念
 - ID: `bm-karpathy-ste100` | Category: `creative-explain` | Source: `bookmark` | Author: @karpathy | Date: 2026-10-02
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-karpathy-ste100
 - Reference: https://x.com/karpathy/status/2105819303471976479
@@ -391,7 +391,7 @@ Explain [topic] using ASD-STE100 (at about 80% strictness). Or even better: rend
 
 - Note: ASD-STE100 原本是为航空维修手册设计的极简无歧义语言规范，LLM 非常熟悉它，清晰度立竿见影。
 
-### Anthropic 内部极简理解咒语：ELI5 HTML 制品
+### 用图文网页把难懂概念讲透
 - ID: `bm-berryxia-eli5` | Category: `creative-explain` | Source: `bookmark` | Author: @berryxia | Date: 2026-08-22
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-berryxia-eli5
 - Reference: https://x.com/berryxia/status/2090958417942757783
@@ -403,7 +403,7 @@ Explain [topic] using ASD-STE100 (at about 80% strictness). Or even better: rend
 
 - Note: Anthropic 内部高频自用 Skill 的核心一句话，强制“少字 + 大图 + 可交互网页”。
 
-### “简历展示卷 + 请给我惊喜”创意上限解锁词
+### 让 AI 全力做出惊艳动效展示
 - ID: `bm-ajith-showreel` | Category: `creative-explain` | Source: `bookmark` | Author: @ajith_io & @dotey | Date: 2026-09-25
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-ajith-showreel
 - Reference: https://x.com/ajith_io/status/2103449416325890146
@@ -419,7 +419,7 @@ Make a dynamic 15-second motion graphics video showcasing your talent as an incr
 
 - Note: “当作简历展示卷”“全力以赴”“请给我惊喜”能解除模型默认保守输出的限制。
 
-### 每日认知盲区投喂（万维钢用法）
+### 每天给我讲一件意外新知识
 - ID: `bm-vista8-wanweigang` | Category: `creative-explain` | Source: `bookmark` | Author: @vista8 | Date: 2026-12-01
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=bm-vista8-wanweigang
 - Reference: https://x.com/vista8/status/2127799073914929505
@@ -431,7 +431,7 @@ Make a dynamic 15-second motion graphics video showcasing your talent as an incr
 
 - Note: 反向利用模型的知识广度与用户记忆，专攻“未知的未知”。
 
-### DHH 四字神句：能不能更简单？
+### 追问一句：能不能再简单点
 - ID: `fl-dhh-simpler` | Category: `refactor-perf` | Source: `following` | Author: @dhh (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-dhh-simpler
 - Reference: https://aiforui.dev/prompts
@@ -447,7 +447,7 @@ could this be simpler?
 
 - Note: DHH 表示这是他一遍又一遍敲的唯一追问，而且每一次都能逼出更好的简化版本。
 
-### 开工前先问：如何让这次改动完全可验证？
+### 开工前先问怎么证明改对了
 - ID: `fl-matt-verifiable` | Category: `verify-debug` | Source: `following` | Author: @mattpocockuk (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-matt-verifiable
 - Reference: https://aiforui.dev/prompts
@@ -463,7 +463,7 @@ How do we make this change fully verifiable?
 
 - Note: 在动手前问这一句，Agent 会主动设计端到端验证步骤，甚至自己打开浏览器点一遍。
 
-### Shopify CEO 激将法：高手说这里有 10 倍提速空间
+### 逼 AI 找出十倍提速的空间
 - ID: `fl-tobi-10x` | Category: `refactor-perf` | Source: `following` | Author: @tobi (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-tobi-10x
 - Reference: https://aiforui.dev/prompts
@@ -479,7 +479,7 @@ Hey my really cracked engineering friend had a look at what we're doing here and
 
 - Note: 用“确实存在 10 倍优化点”的强假设打破模型的安于现状，专挖深层算法与 I/O 瓶颈。
 
-### 一句挖出所有“隐式状态机”隐藏 Bug
+### 查出隐藏的状态冲突漏洞
 - ID: `fl-steve-statemachine` | Category: `verify-debug` | Source: `following` | Author: @steveruizok (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-steve-statemachine
 - Reference: https://aiforui.dev/prompts
@@ -495,7 +495,7 @@ find all of the implicit state machines in my app
 
 - Note: 一句话精准扫描那些用散乱布尔值拼凑、彼此打架的状态逻辑，极易顺藤摸瓜挖出顽疾 Bug。
 
-### 从上周的 Bug 修复反推架构根因
+### 从最近 Bug 反推结构问题
 - ID: `fl-steve-lastweek-bugs` | Category: `refactor-perf` | Source: `following` | Author: @steveruizok (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-steve-lastweek-bugs
 - Reference: https://aiforui.dev/prompts
@@ -511,7 +511,7 @@ Look at the last week of bugfixes. If we were to start this project over from sc
 
 - Note: 让 Agent 基于真实提交记录而非空泛架构教条推理，直击反复造孽的底层设计缺陷。
 
-### 一刀切掉 75% 的 Agent 垃圾界面
+### 删掉界面多余的四分之三元素
 - ID: `fl-lukew-75slop` | Category: `ui-taste` | Source: `following` | Author: @LukeW (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-lukew-75slop
 - Reference: https://aiforui.dev/prompts
@@ -527,7 +527,7 @@ remove the 75% of this UI that's agent slop.
 
 - Note: 给出 75% 的狠比例会迫使模型重新审视整个页面的唯一核心目的，远比温和地说“精简一下”有效。
 
-### 砍掉标语与提示词，看不懂就改布局
+### 砍掉废话文案，看不懂就改布局
 - ID: `fl-voxyz-cut-words` | Category: `ui-taste` | Source: `following` | Author: @Voxyz_ai (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-voxyz-cut-words
 - Reference: https://aiforui.dev/prompts
@@ -543,7 +543,7 @@ Cut taglines, helper text and secondary labels. If a screen needs them to make s
 
 - Note: 把“写说明”的退路堵死，倒逼模型用信息层级与排版解决可读性问题。
 
-### 截图自查 + 限死 5 色 Token 禁渐变重造
+### 截图自查，全站限用五种颜色
 - ID: `fl-voxyz-rebuild-scale` | Category: `ui-taste` | Source: `following` | Author: @Voxyz_ai (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-voxyz-rebuild-scale
 - Reference: https://aiforui.dev/prompts
@@ -559,7 +559,7 @@ Run my app, open every page in Chrome yourself and screenshot it. List the 5 big
 
 - Note: “最多 5 色 + 禁渐变 + 桌面/手机双宽度截图自检”一套组合拳直接根治视觉失控。
 
-### 新旗舰模型发布时的老项目全库大扫除
+### 用新模型把老项目清理一遍
 - ID: `fl-alex-newmodel-sweep` | Category: `verify-debug` | Source: `following` | Author: @alexalbert__ (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-alex-newmodel-sweep
 - Reference: https://aiforui.dev/prompts
@@ -575,7 +575,7 @@ Read this entire project and find everything that's broken, inconsistent, ineffi
 
 - Note: Anthropic 团队成员 Alex Albert 每次新模型上线都会对所有旧仓库跑这一句，把高确定性修复和待确认项 cleanly 分开。
 
-### 贵模型规划 → 交接给高性价比模型执行
+### 强模型定方案，交给快模型写
 - ID: `fl-mitchellh-handoff` | Category: `agent-workflow` | Source: `following` | Author: @mitchellh (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-mitchellh-handoff
 - Reference: https://aiforui.dev/prompts
@@ -591,7 +591,7 @@ This plan sounds good. Make me a handoff prompt for another highly capable, trus
 
 - Note: 点睛之笔在“trusted agent / 不要过度防御”——如果不加这句，交接提示词会被无意义的保姆式废话塞满。
 
-### 多屏宽 + 触控 + 3G 弱网打磨走查（附前后截图）
+### 模拟手机与慢网速检查页面
 - ID: `fl-emil-polish` | Category: `ui-taste` | Source: `following` | Author: @emilkowalski | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-emil-polish
 - Reference: https://aiforui.dev/prompts
@@ -607,7 +607,7 @@ Test this in the browser at different widths, with touch emulation, and on a thr
 
 - Note: Emil 在 Linear 曾靠手测干这活，现在直接交给能操作浏览器的 Agent 并强制留前后截图作证。
 
-### 根治页面布局抖动 (Layout Shift) + 录视频作证
+### 修好加载时页面突然跳动问题
 - ID: `fl-emil-cls` | Category: `ui-taste` | Source: `following` | Author: @emilkowalski | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-emil-cls
 - Reference: https://aiforui.dev/prompts
@@ -623,7 +623,7 @@ Load every page in my app with a slow connection and cache disabled, at mobile a
 
 - Note: 直接给出 CLS 根治清单（等宽数字、占位尺寸、真实骨架屏）+ 录视频验收闭环。
 
-### 用 Playwright 实测校准骨架屏尺寸
+### 把加载占位图对齐真实尺寸
 - ID: `fl-aiden-skeleton` | Category: `ui-taste` | Source: `following` | Author: @aidenybai (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-aiden-skeleton
 - Reference: https://aiforui.dev/prompts
@@ -639,7 +639,7 @@ Audit my skeleton UIs. First measure my loaded UIs in different states with Play
 
 - Note: 先量后改，彻底告别靠肉眼猜骨架屏高度导致的加载闪烁。
 
-### 纯键盘无鼠标盲测无障碍与焦点流
+### 不碰鼠标，纯用键盘测完页面
 - ID: `fl-mohak-keyboard` | Category: `verify-debug` | Source: `following` | Author: @MohakBajaj5 (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-mohak-keyboard
 - Reference: https://aiforui.dev/prompts
@@ -655,7 +655,7 @@ Use this app with the keyboard only. Tab through every screen, open every menu, 
 
 - Note: 实操性极强的维护提示词，同时封死了 AI 偷懒写 `tabindex` hack 的后路。
 
-### 三句话首屏 JS 与 LCP 极限瘦身
+### 延后加载次要代码，让页面秒开
 - ID: `fl-pontus-firstload` | Category: `refactor-perf` | Source: `following` | Author: @pontusab (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-pontus-firstload
 - Reference: https://aiforui.dev/prompts
@@ -671,7 +671,7 @@ Do a production build and record the gzipped initial JS and LCP. Find the bigges
 
 - Note: 短短三句话包含测量指标、优化手法、防破坏验证和对比报告四个闭环要素。
 
-### Web 字体无损子集化瘦身（337KB → 47KB）
+### 裁剪用不到的字体，减小体积
 - ID: `fl-shuding-fonts` | Category: `refactor-perf` | Source: `following` | Author: @shuding (via @emilkowalski) | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-shuding-fonts
 - Reference: https://aiforui.dev/prompts
@@ -687,7 +687,7 @@ Make this site's web fonts load faster without changing how anything looks. Don'
 
 - Note: Shu Ding 实测把自己博客的 Inter 字体从 337.5KB 压到了 47.8KB 且像素级零变化。
 
-### 2.4 万赞神作：把 AGENTS.md 废话全换成代码/Lint/测试 + 盲法消融
+### 把文档规矩换成自动检查测试
 - ID: `fl-poteto-audit-text` | Category: `agent-workflow` | Source: `following` | Author: @poteto | Date: 2026-12-03
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-poteto-audit-text
 - Reference: https://x.com/poteto/status/2128595523787431957
@@ -701,7 +701,7 @@ Make this site's web fonts load faster without changing how anything looks. Don'
 
 - Note: 近 30 天 X 上爆火的上下文治理哲学：用确定性代码/Lint 取代脆弱的自然语言叮嘱，用消融实验砍掉无效文本。
 
-### 4 倍数全局间距 + 格式塔原则赋值（千赞每次必用）
+### 用 4 倍数间距把页面排整齐
 - ID: `fl-kubai-gestalt` | Category: `ui-taste` | Source: `following` | Author: @Kubai087 | Date: 2026-12-16
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-kubai-gestalt
 - Reference: https://x.com/Kubai087/status/2133017453211070658
@@ -713,7 +713,7 @@ Make this site's web fonts load faster without changing how anything looks. Don'
 
 - Note: 绝大多数界面“看着怪”都是间距没体现亲密性分组，微调细节前先跑这一句立竿见影。
 
-### 不知道怎么调效果时的“参数化 GUI Playground”作弊法
+### 先做滑块面板，再手动调效果
 - ID: `fl-kubai-playground` | Category: `ui-taste` | Source: `following` | Author: @Kubai087 | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-kubai-playground
 - Reference: https://x.com/Kubai087/status/2132276886772269225
@@ -725,7 +725,7 @@ Make this site's web fonts load faster without changing how anything looks. Don'
 
 - Note: 人类对视觉手感极其敏感但很难用语言描述毫秒数和贝塞尔曲线，让 Agent 先吐一个调参面板效率翻十倍。
 
-### 一句话 GEO / AI 爬虫友好标准优化
+### 让网站更容易被 AI 搜到读懂
 - ID: `fl-vista8-geo` | Category: `agent-workflow` | Source: `following` | Author: @vista8 | Date: 2026-12-19
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-vista8-geo
 - Reference: https://x.com/vista8/status/2134087882340266456
@@ -737,7 +737,7 @@ Make this site's web fonts load faster without changing how anything looks. Don'
 
 - Note: 超短标准名直接激活 Agent 针对 llms.txt、结构化元数据、语义化 HTML 等 GEO 最佳实践的完整检查。
 
-### “首席工程师 + 最挑剔用户 + 署名负责”自检 Prompt
+### 站在最挑剔用户角度自查产品
 - ID: `fl-vista8-chief-eng` | Category: `verify-debug` | Source: `following` | Author: @vista8 | Date: 2026-12-15
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-vista8-chief-eng
 - Reference: https://x.com/vista8/status/2132831658042888510
@@ -753,7 +753,7 @@ Make this site's web fonts load faster without changing how anything looks. Don'
 
 - Note: “署名负责 + 盯住最差那一刻 + 空状态即产品 + 冲突取舍序”四重约束极其老道。
 
-### 长会话隐性经验无损沉淀成 Skill 的关键一句
+### 把这次聊顺手的经验存成技能
 - ID: `fl-dotey-session-to-skill` | Category: `memory-skills` | Source: `following` | Author: @dotey | Date: 2026-12-17
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-dotey-session-to-skill
 - Reference: https://x.com/dotey/status/2133377437467554103
@@ -771,7 +771,7 @@ Make this site's web fonts load faster without changing how anything looks. Don'
 
 - Note: 最后一句是灵魂——它会逼着模型把会话里原本“不言自明”的隐含上下文全部显式写出来。
 
-### 动手前复述目标 + 两次失败就质疑共同前提
+### 先复述目标，连续报错就换思路
 - ID: `fl-tao-poteto-restate` | Category: `agent-workflow` | Source: `following` | Author: @Tao100086 / @poteto | Date: 2026-12-16
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-tao-poteto-restate
 - Reference: https://x.com/Tao100086/status/2133131239137956350
@@ -784,7 +784,7 @@ Make this site's web fonts load faster without changing how anything looks. Don'
 
 - Note: 第一句防需求偏差，第二句专治 AI 在错误假设上死磕打补丁。
 
-### “被落下的 99% 还是加速的 1%”狠毒自我诊断
+### 让 AI 狠批我的工作习惯盲区
 - ID: `fl-berryxia-2027-harsh` | Category: `thinking-writing` | Source: `following` | Author: @berryxia | Date: 2026-12-19
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-berryxia-2027-harsh
 - Reference: https://x.com/berryxia/status/2134272069571625188
@@ -796,7 +796,7 @@ Make this site's web fonts load faster without changing how anything looks. Don'
 
 - Note: 把外部高信息密度文章 + 个人长期记忆 + 禁用奉承三者合体，往往比找真人咨询还扎心有效。
 
-### 两个一招见效的交互神词：可撤销提示 & 上下文标签
+### 误操作给撤销条，资料放标签
 - ID: `fl-ianneo-undo-toast` | Category: `ui-taste` | Source: `following` | Author: @ianneo_ai | Date: 2026-12-18
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-ianneo-undo-toast
 - Reference: https://x.com/ianneo_ai/status/2133847947775541327
@@ -809,7 +809,7 @@ Make this site's web fonts load faster without changing how anything looks. Don'
 
 - Note: 准确叫出设计专业词汇，往往比写三百字描述更能让 AI 一次做出优雅交互。
 
-### 先别光聊方案，直接“做个可交互原型”
+### 少写长篇解释，直接做可点原型
 - ID: `fl-raft-artifact` | Category: `agent-workflow` | Source: `following` | Author: @raft_hq | Date: 2026-12-03
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-raft-artifact
 - Reference: https://x.com/raft_hq/status/2128395734240371028
@@ -825,7 +825,7 @@ Build an interactive design prototype as an Artifact so I can click through the 
 
 - Note: 用可点击的原型代替纸上谈兵，看一眼、点两下就立刻知道要什么。
 
-### 一句话把热门问答做成竖屏线条动画视频
+### 把一问一答做成线条动画视频
 - ID: `fl-orange-zhihu-video` | Category: `creative-explain` | Source: `following` | Author: @oran_ge | Date: 2026-12-15
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-orange-zhihu-video
 - Reference: https://x.com/oran_ge/status/2132775391508959742
@@ -837,7 +837,7 @@ Build an interactive design prototype as an Artifact so I can click through the 
 
 - Note: 把版式、视觉元素、配音角色、克制美学压缩进一段话，代码直接渲染不翻车且时长不受限。
 
-### Cursor 风格“商业厨房”SDLC 重塑提示词
+### 把老项目改造成 AI 能稳稳交付
 - ID: `l30-eric-sdlc` | Category: `agent-workflow` | Source: `last30days` | Author: @ericzakariasson | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-eric-sdlc
 - Reference: https://x.com/ericzakariasson/status/2132605256504955043
@@ -855,7 +855,7 @@ Push recurring guidance UP the inverted pyramid: 1) Architecture & APIs → 2) T
 
 - Note: 近 30 天全网最火的工程化元提示词，把“调教提示词”升维成“改造代码环境给 Agent 装手和眼”。
 
-### 80 字硬上限：破解“粉红大象效应”的最快去 AI 味法
+### 字数限在 80 字内，逼出真干货
 - ID: `l30-reddit-80words` | Category: `thinking-writing` | Source: `last30days` | Author: r/PromptEngineering | Date: 2026-12-09
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-reddit-80words
 - Reference: https://www.reddit.com/r/PromptEngineering/comments/1ygll3w/why_adding_a_strict_80word_ceiling_to_your/
@@ -871,7 +871,7 @@ Strict 80-word ceiling. Every word must carry concrete information.
 
 - Note: 列 20 条“不要说 X”会让注意力头反复聚焦在禁用词上（粉红大象效应）；卡死字数上限会逼模型自动删光废话开场白。
 
-### 一句话打乱句长节奏，瞬间去掉机器腔
+### 长短句混写，去掉文章机器味
 - ID: `l30-reddit-sentence-rhythm` | Category: `thinking-writing` | Source: `last30days` | Author: r/PromptEngineering | Date: 2026-12-16
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-reddit-sentence-rhythm
 - Reference: https://www.reddit.com/r/PromptEngineering/comments/1ym6uwu/i_tried_banning_12_words_from_every_prompt_for_a/
@@ -887,7 +887,7 @@ Use plain words instead of corporate buzzwords. Vary sentence length. Some sente
 
 - Note: Reddit 评论区共识：单靠禁词模型只会换同义词，但强迫“句长错落 + 极短句”会立刻打破均匀的 AI 腔节奏。
 
-### 改稿前先逼它“引用自己最差的那句话”
+### 改稿前先挑出写得最差那句
 - ID: `l30-reddit-quote-weakest` | Category: `thinking-writing` | Source: `last30days` | Author: r/PromptEngineering | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-reddit-quote-weakest
 - Reference: https://www.reddit.com/r/PromptEngineering/comments/1ykjugu/a_prompting_technique_i_find_useful_make_ai_score/
@@ -903,7 +903,7 @@ Check your draft against each criterion using strict Pass/Fail (no 1-5 scores). 
 
 - Note: 1–5 分极易漂移注水，而“Pass/Fail + 逐字拎出最差句子”能把自检落到精准修改点上。
 
-### 反例 + 替换动作成对写（胜过 5 条抽象禁令）
+### 写清不要什么、直接换成什么
 - ID: `l30-reddit-bad-example-pair` | Category: `thinking-writing` | Source: `last30days` | Author: r/PromptEngineering | Date: 2026-12-16
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-reddit-bad-example-pair
 - Reference: https://www.reddit.com/r/PromptEngineering/comments/1ym9kws/one_small_prompting_change_that_improved_my/
@@ -919,7 +919,7 @@ Don't start with "I hope this email finds you well" — instead, lead with the d
 
 - Note: 只写“不要做 A”会留下真空让模型用另一种套话 B 填补；必须在同一行给出“不要 A → 改用具体动作 C”。
 
-### 极简 3 行万能结构（威力全在最后一句）
+### 说清目标，让 AI 先问再动手
 - ID: `l30-reddit-ask-first` | Category: `agent-workflow` | Source: `last30days` | Author: r/PromptEngineering | Date: 2026-11-26
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-reddit-ask-first
 - Reference: https://www.reddit.com/r/PromptEngineering/comments/1y5udke/beginners_overcomplicate_prompts_this_3line/
@@ -939,7 +939,7 @@ Don't start with "I hope this email finds you well" — instead, lead with the d
 
 - Note: 第三句直接关闭模型的“默认猜测补全”习惯，几乎适用于所有通用任务。
 
-### 偏航纠偏铁律：原地修改原提示词，绝不连发纠错
+### 聊歪就修改重发，别反复纠错
 - ID: `l30-reddit-edit-inplace` | Category: `agent-workflow` | Source: `last30days` | Author: r/ChatGPTPromptGenius | Date: 2026-12-11
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-reddit-edit-inplace
 - Reference: https://www.reddit.com/r/ChatGPTPromptGenius/comments/1yihyak/5_ai_facts_most_people_miss_until_their_outputs/
@@ -955,7 +955,7 @@ Don't start with "I hope this email finds you well" — instead, lead with the d
 
 - Note: 避免上下文污染（Context Pollution），一次重置比五轮补救更准更省 Token。
 
-### 双模型交接防“私货”指令
+### 交接时分清原要求与 AI 建议
 - ID: `l30-reddit-gemini-claude-handoff` | Category: `agent-workflow` | Source: `last30days` | Author: r/ClaudeAI | Date: 2026-11-26
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-reddit-gemini-claude-handoff
 - Reference: https://www.reddit.com/r/ClaudeAI/comments/1y6aabl/anyone_else_use_gemini_to_write_prompts_and/
@@ -971,7 +971,7 @@ For this handoff prompt, strictly separate what I explicitly requested from your
 
 - Note: 防止润色模型把你的随口试探包装成硬需求，导致写码模型过度实现。
 
-### 防脑补打分的“证据不足”安全阀
+### 资料里没写的内容，别瞎打分
 - ID: `l30-reddit-insufficient-evidence` | Category: `thinking-writing` | Source: `last30days` | Author: r/ChatGPTPromptGenius | Date: 2026-12-03
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-reddit-insufficient-evidence
 - Reference: https://www.reddit.com/r/ChatGPTPromptGenius/comments/1yc01oe/5_hr_prompts_i_reuse_every_week_copypaste_fill_in/
@@ -987,7 +987,7 @@ If the notes don't give evidence for a criterion, mark it "insufficient evidence
 
 - Note: 强迫模型诚实说“不知道”，大幅减少文档分析和面试评估中的幻觉。
 
-### Cursor 社区避坑：维护“试过但失败的方法”交接文档
+### 记下失败做法，别让 AI 再踩坑
 - ID: `l30-reddit-failed-log` | Category: `memory-skills` | Source: `last30days` | Author: r/cursor | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-reddit-failed-log
 - Reference: https://www.reddit.com/r/cursor/comments/1yknxzu/how_do_you_deal_with_the_challenges_of_working/
@@ -1003,7 +1003,7 @@ At the end of every task, append a brief entry to our handover doc listing what 
 
 - Note: 同时解决“失忆重复踩坑”和“死磕越改越烂”两大编程 Agent 顽疾。
 
-### Anthropic 官方改写示范：先钉死“保留什么”
+### 缩写文案时，提前钉死保留原句
 - ID: `l30-edgefill-keep-anchor` | Category: `thinking-writing` | Source: `last30days` | Author: @EdgeFillAI (Anthropic Academy) | Date: 2026-12-16
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-edgefill-keep-anchor
 - Reference: https://x.com/EdgeFillAI/status/2133270384480862623
@@ -1019,7 +1019,7 @@ Cut this email in half. Keep my first line and the deadline.
 
 - Note: 别说模糊的“帮我改好一点”，明确给“删减目标 + 不可动锚点”才不会误伤精华。
 
-### 一句话阻止 AI 给你上长篇大论的“建议课”
+### 别教我怎么做，直接给我成品
 - ID: `l30-alex-finished-thing` | Category: `agent-workflow` | Source: `last30days` | Author: @alex_prompter | Date: 2026-12-18
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-alex-finished-thing
 - Reference: https://x.com/alex_prompter/status/2133913936521281778
@@ -1035,7 +1035,7 @@ I want the finished thing, not advice about it.
 
 - Note: 一句极其干脆的交付契约，立刻掐断模型的“导师说教模式”。
 
-### 6 个点名即送的高级网页特效关键词
+### 六个点名即用的高级网页特效
 - ID: `l30-suraj-effects` | Category: `creative-explain` | Source: `last30days` | Author: @suraj_sharma14 | Date: 2026-12-13
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-suraj-effects
 - Reference: https://x.com/suraj_sharma14/status/2131939666261836277
@@ -1051,7 +1051,7 @@ Add one of these signature effects: glass shatter (click breaks page to reveal n
 
 - Note: AI 从不会主动加这些惊艳效果，但只要准确说出名字，现代前端模型就能直接用代码实现。
 
-### 编程 Agent 双触发词：Fresh eyes & Pro/Con
+### 换新视角审代码，选好方案直接改
 - ID: `l30-web-fresheyes-procon` | Category: `agent-workflow` | Source: `last30days` | Author: Adventures in Claude / CLAUDE.md Guides | Date: 2026-12-15
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=l30-web-fresheyes-procon
 - Reference: https://adventuresinclaude.ai/
@@ -1071,7 +1071,7 @@ Add one of these signature effects: glass shatter (click breaks page to reveal n
 
 - Note: 三个极短的 Agent 行为开关：强制独立复核、强制自主拍板、缺信息强制停下提问。
 
-### Prompt 作弊码：在指令里加上“empirical(ly)” (Prompt Cheat Code: Sprinkle in "empirical(ly)")
+### 要求 AI 拿真实运行结果当证据 (Prompt Cheat Code: Sprinkle in "empirical(ly)")
 - ID: `2127183911050690606` | Category: `verify-debug` | Source: `poteto` | Author: @poteto | Date: 2026-11-29
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2127183911050690606
 - Reference: https://x.com/poteto/status/2127183911050690606
@@ -1086,7 +1086,7 @@ Be empirical. Do not guess or assume—prove every claim empirically by running 
 
 > 中文对照：保持实证。不要猜测或假设——通过实际运行代码、采集测量数据或日志并展示真实输出，用实证证明每一项结论。
 
-### 你只能要求出你能想象到的东西：12 个高阶工程词汇 + /reframe (Learn New Words: You Can Only Ask For What You Can Imagine (+ /reframe))
+### 用十二个专业词拉高界面手感 (Learn New Words: You Can Only Ask For What You Can Imagine (+ /reframe))
 - ID: `2128224903812006072` | Category: `thinking-writing` | Source: `poteto` | Author: @poteto | Date: 2026-12-02
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2128224903812006072
 - Reference: https://x.com/poteto/status/2128224903812006072
@@ -1130,7 +1130,7 @@ Be empirical. Do not guess or assume—prove every claim empirically by running 
 
 > 中文对照：以下是我大致想要的效果，但我不知道专业怎么描述：<描述体验或行为>。请将其映射到成熟的领域专业术语（如 UI/UX、交互手感、分布式系统或形式化属性），解释取舍，并用精确术语帮我重写 Prompt。
 
-### 间接提问与“用你自己的话复述”：管理比你更聪明的 Agent (Indirect Prompting & "In Your Own Words": Supervising Someone Smarter Than You)
+### 先让 AI 大白话复述再查问题 (Indirect Prompting & "In Your Own Words": Supervising Someone Smarter Than You)
 - ID: `2097732320606507506-prompts` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-09-09
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2097732320606507506-prompts
 - Reference: https://x.com/poteto/status/2097732320606507506
@@ -1159,7 +1159,7 @@ Be empirical. Do not guess or assume—prove every claim empirically by running 
 
 > 中文对照：回顾我最近在 <子系统> 上的工作记录，然后阅读这份 Bug 报告。分别从运行时机制（how）和历史设计意图（why：git log/PR/文档）梳理当前实现是如何运作的。
 
-### 重架构与“仓库除草”核弹级 Power Prompts（含 pstack NSWF 提示词） (Agent-Friendly Re-architecture & Codebase Gardening Power Prompts)
+### 让 AI 自己找出老掉坑的代码 (Agent-Friendly Re-architecture & Codebase Gardening Power Prompts)
 - ID: `2111133080526495985-prompts` | Category: `refactor-perf` | Source: `poteto` | Author: @poteto | Date: 2026-10-16
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2111133080526495985-prompts
 - Reference: https://x.com/poteto/status/2111133080526495985
@@ -1187,7 +1187,7 @@ Use /poteto-mode on this repo. First, find the mistakes agents and humans keep r
 
 > 中文对照：对本仓库执行深度治理：先阅读 git log、历史 Bug 修复与评审意见，找出人类和 Agent 反复重犯的错误。随后让每一类错误“在机制上不可能发生”，而不是写进文档叮嘱。优先级：架构约束 -> 类型系统 -> 报错信息直接告知修法的 Lint 规则 -> 测试。删掉复述代码的注释，把有价值的注释约束编码化。针对并发、重试或状态机导致的真实 Bug，编写能重放历史 Bug 并触发失败的形式化模型接入 CI。用状态模型、真实数据库和 E2E 测试替代死绑实现细节的单元测试（保留安全与合规测试）。每步发一个可验证的小 PR，且必须先证明新检查真的能拦截真实的历史错误。
 
-### 代码注释审计与 Lint 清理 Prompt（/no-comments + 注释四分法） (Code Comment Audit & Lint Ratchet Prompts (/no-comments))
+### 清理代码里没用或遮丑的注释 (Code Comment Audit & Lint Ratchet Prompts (/no-comments))
 - ID: `2123898792487576021` | Category: `refactor-perf` | Source: `poteto` | Author: @poteto | Date: 2026-11-20
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2123898792487576021
 - Reference: https://x.com/poteto/status/2123898792487576021
@@ -1243,7 +1243,7 @@ Once this is done:
 - 在仓库里沉淀一个复用的清理 Skill
 - 估算全部清零后能削减多少行代码
 
-### 两步挖出应用里的隐式状态机：建模 + 可视化状态图 Prompt (Find Implicit State Machines -> Formal Model & Statechart Prompt)
+### 两步挖出隐藏状态并画流程图 (Find Implicit State Machines -> Formal Model & Statechart Prompt)
 - ID: `2119521036660314339` | Category: `verify-debug` | Source: `poteto` | Author: @poteto | Date: 2026-11-08
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2119521036660314339
 - Reference: https://x.com/poteto/status/2119521036660314339
@@ -1260,7 +1260,7 @@ Step 2: Use /create-formal-verification-skill to model these state machines (e.g
 > 中文对照：第一步：找出我应用里所有的隐式状态机，列出每个状态、触发事件与状态转移。
 第二步：为每个关键子系统建立形式化验证模型（如 TLA+），并画出核心用户流程的状态图（Statechart），标出不可达状态、死锁或竞争条件漏洞。
 
-### 高密度规格 Prompt 范例：如何把一套复杂音频合成系统浓缩成一段 Prompt (High-Density Spec Prompt Example: Synthesizing Game Audio Live in AudioWorklet)
+### 把复杂要求浓缩成一段规格书 (High-Density Spec Prompt Example: Synthesizing Game Audio Live in AudioWorklet)
 - ID: `2119313623155888626` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-11-08
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2119313623155888626
 - Reference: https://x.com/poteto/status/2119313623155888626
@@ -1279,7 +1279,7 @@ Music plays on two decks. A plain song change is a two-bar crossfade that starts
 
 > 中文对照：核心写法要点：1）明确线程边界与职责（主线程发事件，Worklet 逐样本渲染）；2）写死不变量（128 BPM、手写步进 Token、运行时禁止生成或移调）；3）用精确规则枚举所有分支状态（两碟重叠 4 小节、三种混音判定逻辑）。
 
-### 验证是一切的基石：给 Agent 造专用调试 CLI 与 Feature Map (Verification Is All You Need: Agent-Friendly CLIs & Feature Maps)
+### 给 AI 做一套能自测的命令行工具 (Verification Is All You Need: Agent-Friendly CLIs & Feature Maps)
 - ID: `2094457600259842065` | Category: `verify-debug` | Source: `poteto` | Author: @poteto | Date: 2026-08-31
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2094457600259842065
 - Reference: https://x.com/poteto/status/2094457600259842065
@@ -1359,7 +1359,7 @@ spawn a cloud agent to use /poteto-mode to improve the initial loading time of o
 # 性能优化+Trace 对比
 启动后台 Agent 改进应用首屏加载耗时：先采集当前基线性能 Trace 并定位瓶颈；做针对性修复后，再次采集 Trace 并多次复测以证实收益。
 
-### 信任 Agent 产出的“倒金字塔”模型：代码库 > 静态分析 > 提示词 > 人工审查 (The Inverse Pyramid of Agent Trust: Codebase > Static Analysis > Prose > Human Review)
+### 代码和自动检查比文档更靠谱 (The Inverse Pyramid of Agent Trust: Codebase > Static Analysis > Prose > Human Review)
 - ID: `2111133080526495985` | Category: `verify-debug` | Source: `poteto` | Author: @poteto | Date: 2026-10-16
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2111133080526495985
 - Reference: https://x.com/poteto/status/2111133080526495985
@@ -1380,7 +1380,7 @@ spawn a cloud agent to use /poteto-mode to improve the initial loading time of o
 3. 散文说明（极简注释、AGENTS.md、Skills——只放无法靠工具强校验的规则）
 4. 人工审查（聚焦环境设计与结果物验收，而非逐行读 diff）
 
-### 形式化方法祛魅：TLA+/定理证明/有界模型检测的取舍与三层防御 (Tempering Expectations on Formal Methods: TLA+, Proofs, Bounded Checking & Statecharts)
+### 什么时候该上最严格的代码检查 (Tempering Expectations on Formal Methods: TLA+, Proofs, Bounded Checking & Statecharts)
 - ID: `2118416074601545968` | Category: `verify-debug` | Source: `poteto` | Author: @poteto | Date: 2026-11-05
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2118416074601545968
 - Reference: https://x.com/poteto/status/2118416074601545968
@@ -1396,7 +1396,7 @@ spawn a cloud agent to use /poteto-mode to improve the initial loading time of o
 Formal methods prove code matches a spec under assumptions, not that the spec matches human intent. Compares TLA+/TLC, Lean/Dafny proofs, and CBMC/Kani bounded checking, advocating a layered stack paired with `/statechart` diagrams to verify intent.
 ```
 
-### 为什么“多模型对抗性代码评审”大多是在浪费 Token？ (Why Adversarial Code Reviews Are Mostly a Waste of Tokens)
+### 为什么多模型互审常在浪费钱 (Why Adversarial Code Reviews Are Mostly a Waste of Tokens)
 - ID: `2117437607940681849` | Category: `verify-debug` | Source: `poteto` | Author: @poteto | Date: 2026-11-03
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2117437607940681849
 - Reference: https://x.com/poteto/status/2117437607940681849
@@ -1412,7 +1412,7 @@ Formal methods prove code matches a spec under assumptions, not that the spec ma
 A candid reversal from @poteto: abstract code review—even multi-model adversarial review—mostly burns tokens on nitpicks and YAGNI hypotheticals. Spend those tokens on empirical execution + formal verification instead.
 ```
 
-### pstack 极速上手与全套工程技能速查表（10 秒教程） (pstack 10-Second Tutorial & Complete Skills Cheat Sheet)
+### 十秒上手整套工程技能工具包 (pstack 10-Second Tutorial & Complete Skills Cheat Sheet)
 - ID: `2110757066709356851` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-10-15
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2110757066709356851
 - Reference: https://x.com/poteto/status/2110757066709356851
@@ -1430,7 +1430,7 @@ A candid reversal from @poteto: abstract code review—even multi-model adversar
 
 > 中文对照：安装插件 -> 初始化预算与模型路由 -> 随时咨询用法 -> 用 /poteto-mode 触发严谨执行（在 Cursor 补全时按 Opt+Enter 可固定成 Custom Mode）
 
-### 用代码原型代替空洞规划：README 驱动、/architect 竞技场与 4 个实战工作流模板 (Measure 100 Times, Cut Once: Plan With Code, Prototypes & /architect)
+### 少写空洞规划，做小原型比对 (Measure 100 Times, Cut Once: Plan With Code, Prototypes & /architect)
 - ID: `2097732320606507506` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-09-09
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2097732320606507506
 - Reference: https://x.com/poteto/status/2097732320606507506
@@ -1466,7 +1466,7 @@ A candid reversal from @poteto: abstract code review—even multi-model adversar
 
 > 中文对照：为 <功能需求> 做几个交互原型，把 2~3 个方案放到一个简单切换器里；用验证工具实际跑通交互，附上截图、录屏和性能耗时供我挑选。
 
-### Deepcoding vs Vibecoding：把上下文“前置导入”，反转痛苦金字塔 (Deepcoding vs Vibecoding: Frontloading High-Signal Context)
+### 大项目动手前先把背景喂够 (Deepcoding vs Vibecoding: Frontloading High-Signal Context)
 - ID: `2014257661035094246` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-01-22
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2014257661035094246
 - Reference: https://x.com/poteto/status/2014257661035094246
@@ -1482,7 +1482,7 @@ Vibecoding 只描述终点、不给中间约束，适合做一次性原型，但
 Vibecoding works for throwaway prototypes but triggers an 'Agony Pyramid' in large repos because agents grep tech debt into context and copy it. Deepcoding inverts the flow: use isolated subagents to gather high-signal context and frontload specs before coding begins.
 ```
 
-### 用 Cloud Agents + Projects 替代本地 Worktree 并行，并整理侧边栏上下文 (Cloud Agents + Projects Over Local Worktrees (Plus Sidebar Hygiene))
+### 用云端并行多任务，别本地多开 (Cloud Agents + Projects Over Local Worktrees (Plus Sidebar Hygiene))
 - ID: `2098165460714057863` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-09-10
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2098165460714057863
 - Reference: https://x.com/poteto/status/2098165460714057863
@@ -1498,7 +1498,7 @@ Vibecoding works for throwaway prototypes but triggers an 'Agony Pyramid' in lar
 Local git worktrees cap out around ~10 parallel agents and eat disk/ports; invest in Cloud Agents with isolated environments and snapshots. Group scattered (even completed) chats into a persistent Project so a coordinator agent inherits all that context.
 ```
 
-### 修剪“盆景”而不是天天微操 Agent：把纠错沉淀成架构与硬约束 (Correct the Environment, Not the Agent (Bonsai Gardening & /correct))
+### 少在聊天里纠错，直接改规矩 (Correct the Environment, Not the Agent (Bonsai Gardening & /correct))
 - ID: `2106542593656111276` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-10-04
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2106542593656111276
 - Reference: https://x.com/poteto/status/2106542593656111276
@@ -1513,7 +1513,7 @@ Local git worktrees cap out around ~10 parallel agents and eat disk/ports; inves
 
 > 中文对照：梳理我们最近的纠错记录与提交历史，找出 Agent 反复犯的同类错误。优先通过调整架构或更强的类型约束从根源封死；若无法通过类型消除，则编写报错信息直接写明改法的自定义 Lint 规则或确定性测试。
 
-### 警惕“快速小修”：让 Agent 只改最小补丁反而会毁掉代码库 (Quick Fixes Considered Harmful: Bandaids Spread Like Wildfire via Agents)
+### 别只让 AI 最小修补，易留隐患 (Quick Fixes Considered Harmful: Bandaids Spread Like Wildfire via Agents)
 - ID: `2121646643124809848` | Category: `refactor-perf` | Source: `poteto` | Author: @poteto | Date: 2026-11-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2121646643124809848
 - Reference: https://x.com/poteto/status/2121646643124809848
@@ -1528,7 +1528,7 @@ Do NOT apply a quick bandaid or local workaround. Identify the underlying root c
 
 > 中文对照：不要打临时补丁或局部绕过。请找出根本原因，在正确的架构层级彻底修好它——即使重构涉及更多文件也没关系——避免后续 Agent 把这个 Hack 当成范例复制。
 
-### 封禁并删掉绝大多数代码注释：注释是 Agent 逃避重构的后门 (Ban & Delete Most Code Comments: Comments Are Unenforceable Escape Hatches)
+### 少写解释注释，靠好命名说清楚 (Ban & Delete Most Code Comments: Comments Are Unenforceable Escape Hatches)
 - ID: `2110149626133438732` | Category: `refactor-perf` | Source: `poteto` | Author: @poteto | Date: 2026-10-13
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2110149626133438732
 - Reference: https://x.com/poteto/status/2110149626133438732
@@ -1544,7 +1544,7 @@ Do NOT apply a quick bandaid or local workaround. Identify the underlying root c
 Comments are unstructured, unenforceable text that rot quickly and give agents an excuse to propagate hacks ('just one more workaround'). If code needs explaining, fix it with better names, types, lints, or tests.
 ```
 
-### 4 天合入 1,150 个 PR 的极限工程实战：把所有约束写进构建与文件名 (1,150 PRs in 4 Days (tibo.dog): Encoding Context in Filepaths, Lints & Determinism)
+### 用文件名和规则锁死高性能 (1,150 PRs in 4 Days (tibo.dog): Encoding Context in Filepaths, Lints & Determinism)
 - ID: `2117043478140276847` | Category: `refactor-perf` | Source: `poteto` | Author: @poteto | Date: 2026-11-01
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2117043478140276847
 - Reference: https://x.com/poteto/status/2117043478140276847
@@ -1560,7 +1560,7 @@ Comments are unstructured, unenforceable text that rot quickly and give agents a
 Concrete guardrails from tibo.dog: `.hot.ts` filepath convention + lint banning allocations in hot loops, lint rule per bug, hard 124KB gzipped bundle budget in CI, deterministic input-replay anti-cheat, headless bots tuning difficulty, and TLA+ per subsystem.
 ```
 
-### 从《格鲁夫给经理人的第一课》学管理 Agent：瓶颈识别、管理杠杆与逐叶迁移 (Managing Agents via High Output Management: Limiting Steps, Leverage & Leaf Migrations)
+### 像主管一样带几十个 AI 干活 (Managing Agents via High Output Management: Limiting Steps, Leverage & Leaf Migrations)
 - ID: `2069824386283319343` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-06-24
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2069824386283319343
 - Reference: https://x.com/poteto/status/2069824386283319343
@@ -1583,7 +1583,7 @@ Concrete guardrails from tibo.dog: `.hot.ts` filepath convention + lint banning 
 4. 定期复盘执行日志（Transcript），把高频踩坑固化成工具、Skill 或 Eval。
 5. 流水线靠真本事赢得信任后，再放开成无人值守自动化。
 
-### 不需要“软件工厂”噱头：月合入万级 PR 仍保持性能提升的工程真相 (No 'Software Factory' Hype Needed: Deterministic Engineering at 30x PR Volume)
+### 月合万次改动还能提速的秘诀 (No 'Software Factory' Hype Needed: Deterministic Engineering at 30x PR Volume)
 - ID: `2118613050462728659` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-11-06
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2118613050462728659
 - Reference: https://x.com/poteto/status/2118613050462728659
@@ -1599,7 +1599,7 @@ Concrete guardrails from tibo.dog: `.hot.ts` filepath convention + lint banning 
 Pairs @poteto's critique of 'software factory' marketing with AIE talk benchmarks: Grok Bot PRs scaled from 809/mo to 10,926/mo while cold launch improved -31% and long-chat typing p90 improved -59%—driven by deterministic engineering and senior-engineer guardrails.
 ```
 
-### “万物皆可自动化”心法 + 5 个手把手引导 Bot 的核心 Prompt (Automate Anything: Goal vs Process + 5 Bot Onboarding & Interview Prompts)
+### 让 AI 接管日常工作的五句话 (Automate Anything: Goal vs Process + 5 Bot Onboarding & Interview Prompts)
 - ID: `2123159537016533493` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-11-18
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2123159537016533493
 - Reference: https://x.com/poteto/status/2123159537016533493
@@ -1644,7 +1644,7 @@ Convert my existing scheduled routines to event-based ones so you only wake up a
 
 > 中文对照：把我现有的定时例程改成事件驱动（event-based），这样你只在真正发生相关事件时才会被唤醒执行。
 
-### 自动化发版与 QA Fuzz 流水线：发布经理 Bot + 工程师 Bot + 10+ 并发测试蜂群 (Automated Release & QA Pipeline: Release Manager Bot + Engineer Bot + Fuzz Swarm)
+### 机器人自动发版并并发跑测试 (Automated Release & QA Pipeline: Release Manager Bot + Engineer Bot + Fuzz Swarm)
 - ID: `2107527180263829827` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-10-06
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2107527180263829827
 - Reference: https://x.com/poteto/status/2107527180263829827
@@ -1660,7 +1660,7 @@ Convert my existing scheduled routines to event-based ones so you only wake up a
 Uses two specialized Slack team bots: `sandcastle` (release manager) runs cuts, DMs PR authors, triggers builds, and launches a 10+ agent `/swarm` fuzz (directed + chaos monkey) against the prior version; when new regressions appear, `poteto` (engineer bot) spins up a Project to triage, fix, and cherry-pick.
 ```
 
-### 无人值守 Bug 修复流水线（Benny）：分诊 -> 云端双次复现录屏 -> 人类卡点 -> 修复 PR (Self-Running Bug Maintenance Loops (Benny): Triage -> 2x Repro -> Human Gate -> Fix PR)
+### 自动复现 Bug、录屏并提交修复 (Self-Running Bug Maintenance Loops (Benny): Triage -> 2x Repro -> Human Gate -> Fix PR)
 - ID: `2058975157503570132` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-05-25
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2058975157503570132
 - Reference: https://x.com/poteto/status/2058975157503570132
@@ -1676,7 +1676,7 @@ Uses two specialized Slack team bots: `sandcastle` (release manager) runs cuts, 
 Benny maintenance loop architecture: (1) Triage attachments & history, (2) Cloud Repro must hit the exact broken state twice and attach video (or detect existing fix PRs), (3) Human checkpoint before fixing, (4) Fix on warm build and open draft PR with before/after video. Crucially, every stage can stop the line.
 ```
 
-### 28 人 + 2.2 万个 Agent 69 天重写 Cursor：多人协作 Project 真实数据 (Rewriting Cursor in 69 Days: 28 Humans, ~22K Agents, 8,851 PRs in One Multiplayer Project)
+### 28 人带两万 AI 重写软件实录 (Rewriting Cursor in 69 Days: 28 Humans, ~22K Agents, 8,851 PRs in One Multiplayer Project)
 - ID: `2127626859857002670` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-12-01
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=2127626859857002670
 - Reference: https://x.com/poteto/status/2127626859857002670
@@ -1692,7 +1692,7 @@ Grok Build 团队在短短 ~6 周至 69 天内基于 Dune 框架彻底重写桌�
 Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client framework (3–10x faster, lower memory). Telemetry from 69 days in one multiplayer Project: 28 humans sent 9,471 messages -> 21,971 agents -> 233K turns (25x leverage) -> 5.6M tool calls -> 8,851 PRs opened, running 24/7.
 ```
 
-### 让模型当项目 Owner：只给终点，不微操过程
+### 把项目交给 AI 管，只给终点
 - ID: `nt-010-project-owner` | Category: `next-token` | Source: `next-token` | Author: 杨攀 · Next Token #010 | Date: 2026-11-16
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-010-project-owner
 - Reference: https://nexttoken.tv/weekly/010/transcript
@@ -1706,7 +1706,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 杨攀在 #010 分享：当顶尖模型（如 Fable 5.2 / Opus 5.5 级）审美与架构能力已高于普通用户时，以“甲方派活”方式微操过程会锁死上限；把项目所有权交还模型、只对齐终点，产出质量能大幅跃升。
 
-### 修 Bug 防“头痛医头”必加尾句：包括但不限于全局泛化
+### 修 Bug 加上排查全部同类问题
 - ID: `nt-015-generalize-fix` | Category: `next-token` | Source: `next-token` | Author: 歸藏 · Next Token #015 | Date: 2026-12-20
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-015-generalize-fix
 - Reference: https://nexttoken.tv/weekly/015/transcript
@@ -1718,7 +1718,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 歸藏在 #015 总结：用户不可能把所有问题穷尽，而 AI 默认只会老老实实修你点名的那一处；在反馈末尾补上“包括但不限于、排查同类根因全局修复”，能直接把修复行为拉齐到资深工程师水准。
 
-### 「先搜索行业最佳实践，再动手」：用外部共识拉高审美与手感
+### 开工前先搜业内最好的成熟做法
 - ID: `nt-010-search-best-practice` | Category: `next-token` | Source: `next-token` | Author: 向阳乔木 & 橘子 · Next Token #010 | Date: 2026-11-16
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-010-search-best-practice
 - Reference: https://nexttoken.tv/weekly/010/transcript
@@ -1730,7 +1730,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 向阳乔木在 #010 点破：“搜索”负责扩充静态权重之外的一手参考，“最佳实践”则锚定行业共识的美好；橘子靠让 AI 打开浏览器扒 Craft、Linear 等海外标杆，直接做出超越原设计师的界面。
 
-### 「十倍约束 + 许愿式编程」：倒逼 AI 跳出平庸微调
+### 直接要十倍效果，逼 AI 大改
 - ID: `nt-007-10x-wish-coding` | Category: `next-token` | Source: `next-token` | Author: 橘子 & 歸藏 · Next Token #007 | Date: 2026-10-26
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-007-10x-wish-coding
 - Reference: https://nexttoken.tv/weekly/007/transcript
@@ -1742,7 +1742,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 橘子在 #007 分享：把 AI 当作智商高你 20 点的专家，别说“10 秒优到 5 秒”，直接要“优到 0.2 秒”；歸藏在 #010 同样靠 10MB 平台硬约束，让模型把 100 多兆 3D 游戏极限压缩到 8MB。
 
-### 百万上下文「全库盲区诊断」空会话提示词
+### 开新会话通读全库，查隐藏大坑
 - ID: `nt-011-full-repo-blindspot` | Category: `next-token` | Source: `next-token` | Author: 杨攀 · Next Token #011 | Date: 2026-11-21
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-011-full-repo-blindspot
 - Reference: https://nexttoken.tv/weekly/011/transcript
@@ -1754,7 +1754,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 杨攀在 #011 实测：用具备真 100 万上下文且中段检索不衰减的模型开一个全新空会话通读全库，往往能跳出作者惯性视角，一眼揪出真正致命的忽视盲区。
 
-### 「麦肯锡 100 行业黑话 + 标杆对标」跨行咒语升级法
+### 借用行业行话和标杆做跨界开发
 - ID: `nt-015-mckinsey-100` | Category: `next-token` | Source: `next-token` | Author: 向阳乔木 & 杨攀 · Next Token #015 | Date: 2026-12-20
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-015-mckinsey-100
 - Reference: https://nexttoken.tv/weekly/015/transcript
@@ -1770,7 +1770,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 大模型早已内化各行业最优解，但大白话（“做最好”“手感有点僵”）难以命中对应潜空间；先用“100 黑话”补齐精准专业词汇，再用 2–3 个具体标杆锚定审美基线，能瞬间解锁专家级产出。
 
-### 「零技术限制」放权打磨提示词，激发模型主动补齐杀手级功能
+### 放手让 AI 自己加惊艳好功能
 - ID: `nt-012-zero-constraint-polish` | Category: `next-token` | Source: `next-token` | Author: 向阳乔木 · Next Token #012 | Date: 2026-11-30
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-012-zero-constraint-polish
 - Reference: https://nexttoken.tv/weekly/012/transcript
@@ -1782,7 +1782,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 向阳乔木在 #012 实战：做完网页后只给了这句放权指令，模型自主构思出“勾选 Logo 一键生成 Homebrew 安装脚本”的超预期杀手级功能；不微操过程反而能释放模型的产品级想象力。
 
-### 「什么值得学」高 ROI 技能发掘元提示词
+### 挑出学得快又常用的高价值技能
 - ID: `nt-007-what-to-learn` | Category: `next-token` | Source: `next-token` | Author: 向阳乔木 · Next Token #007 | Date: 2026-10-26
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-007-what-to-learn
 - Reference: https://nexttoken.tv/weekly/007/transcript
@@ -1799,7 +1799,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 向阳乔木在 #007 分享：这是他连续追问 AI 五轮后由模型反向提炼出的筛选元标准，精准剔除了“听起来高级但用不上”或学习曲线过陡的知识，他直接据此做出了「什么值得学」专题站。
 
-### 模型跨代升级必做 Routine：删掉 90% 旧文档与过时 Skill，AGENTS.md 压到一页纸
+### 模型升级后，删掉九成过时文档
 - ID: `nt-012-slim-harness` | Category: `next-token` | Source: `next-token` | Author: 歸藏 & 杨攀 & 橘子 · Next Token #012 | Date: 2026-11-30
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-012-slim-harness
 - Reference: https://nexttoken.tv/weekly/012/transcript
@@ -1814,7 +1814,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 歸藏把老项目 26 万行交接文档和旧 Harness 删掉 90%、只留一页纸 AGENTS.md 后效率飙升；杨攀与橘子也在 #010/#015 印证：旧 Skill 对新一代强模型常构成负向约束，定期用新模型给旧 Skill 做减法是必做 Routine。
 
-### 三阶段多模型「规划—执行—核验」黄金分工工作流
+### 规划、写代码、验收分开选模型
 - ID: `nt-013-three-stage-models` | Category: `next-token` | Source: `next-token` | Author: 歸藏 & 向阳乔木 & 杨攀 · Next Token #013 | Date: 2026-12-07
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-013-three-stage-models
 - Reference: https://nexttoken.tv/weekly/013/transcript
@@ -1834,7 +1834,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 四位主理人在 #013 总结的帕累托最优实践：顶级模型纯聊天定 Plan 消耗极少却决定了天花板；把重体力编码交给便宜、快速、不偷懒的执行模型，最后由强工程模型核验兜底，质量与成本兼得。
 
-### 「节点标准 + 质量门禁 + 固定会话复用」一键启动持续模式
+### 定好检查卡点，一句话跑全流程
 - ID: `nt-015-persistent-start` | Category: `next-token` | Source: `next-token` | Author: 杨攀 · Next Token #015 | Date: 2026-12-20
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-015-persistent-start
 - Reference: https://nexttoken.tv/weekly/015/transcript
@@ -1849,7 +1849,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 杨攀在 #015 实操剪播客的终极形态：用明确节点标准 + 自动门禁守住下限，人工只在关键断点拍板并让 Agent 趁机并行，再靠固定会话 ID 避免每次失忆，把几十轮催促压缩成一句「启动」。
 
-### 跨 Agent 个人上下文收口：唯一仓库 + 双 Markdown 索引 + 临时看板
+### 把各工具笔记都收进同一个仓库
 - ID: `nt-009-unified-context` | Category: `next-token` | Source: `next-token` | Author: 歸藏 & 向阳乔木 · Next Token #009 | Date: 2026-11-09
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-009-unified-context
 - Reference: https://nexttoken.tv/weekly/009/transcript
@@ -1866,7 +1866,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: AI 产品更迭极快，唯一有长期复利的是你自己的 Context；歸藏与向阳乔木把不同工具按“获取生态上下文的能力”分工，全部回流到双 Markdown 开放库，需要盘点时临时生成看板、用完即删。
 
-### 「真实样本 + 匿名盲选三版」私人定制调优闭环
+### 用真样本做三套方案，盲选最好
 - ID: `nt-009-blind-ab-custom` | Category: `next-token` | Source: `next-token` | Author: 杨攀 & 歸藏 · Next Token #009 | Date: 2026-11-09
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-009-blind-ab-custom
 - Reference: https://nexttoken.tv/weekly/009/transcript
@@ -1882,7 +1882,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 商业软件必须迁就从 3 岁到 70 岁的所有设备环境，只能取折中解；杨攀在 #009 让 AI 针对自己录播环境现场写 3 版降噪让听友盲听选优，既消除先入为主偏见，又做出远超通用软件的定制效果。
 
-### 经典人设只做「多视角脑爆」，执行坚决回归单 Agent
+### 脑爆找名人视角，干活还是单干
 - ID: `nt-006-persona-brainstorm` | Category: `next-token` | Source: `next-token` | Author: 杨攀 & 橘子 & 歸藏 · Next Token #006 | Date: 2026-10-19
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-006-persona-brainstorm
 - Reference: https://nexttoken.tv/weekly/006/transcript
@@ -1901,7 +1901,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 公认真实/影视人物的特质已沉淀在模型权重里，点名即可零成本激活犀利视角；但正如橘子吐槽的“人类在 AI Native，Agent 却在 Human Native”，多角色干活只会复刻组织内耗，执行必须单人闭环。
 
-### 去 AI Slop 视频流：先审 Markdown 分镜 + 禁纯 SVG + 强搜真实素材
+### 先定文字分镜，再搜真素材剪片
 - ID: `nt-006-anti-slop-video` | Category: `next-token` | Source: `next-token` | Author: 歸藏 · Next Token #006 | Date: 2026-10-19
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-006-anti-slop-video
 - Reference: https://nexttoken.tv/weekly/006/transcript
@@ -1917,7 +1917,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 一眼假的矢量 SVG 是 AI 视频被贴上 AI Slop 标签的头号元凶；歸藏在 #006 实测：先用轻量 Markdown 分镜把关方向，再强制引入真实公开图片作 B-Roll，质感立刻跃升到专业人工剪辑水准。
 
-### 音画解耦与视频控场：火柴人录屏垫底 + 影视工程术语 + 图码动效省 98% 成本
+### 火柴人打草稿配音，低成本做片
 - ID: `nt-013-audio-video-decouple` | Category: `next-token` | Source: `next-token` | Author: 歸藏 & 橘子 · Next Token #013/#014 | Date: 2026-12-14
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-013-audio-video-decouple
 - Reference: https://nexttoken.tv/weekly/014/transcript
@@ -1932,7 +1932,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 歸藏与橘子在 #013/#014 实测踩坑总结：视频模型会过滤空泛形容词且抽卡极贵，而“前端火柴人垫动作 + 硬核影视术语 + 音画解耦”既能精准控场，又能把制作成本压低几十倍。
 
-### AI 大重构两板斧：单测锁逻辑安全换内核 + 架构蒸馏洁净室重写
+### 先写测试锁逻辑，再换底层重写
 - ID: `nt-005-refactor-cleanroom` | Category: `next-token` | Source: `next-token` | Author: 杨攀 & 橘子 · Next Token #005 | Date: 2026-10-08
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-005-refactor-cleanroom
 - Reference: https://nexttoken.tv/weekly/005/transcript
@@ -1950,7 +1950,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 杨攀与橘子在 #005 实战验证：单测锁死行为规范+纠偏 AI 套用人类工期的保守习惯，能安全完成大规模换栈；“先蒸馏架构文档、再洁净室重写”则能干净吸收开源精华且规避源码照抄与协议传染。
 
-### 新模型冷启动与跨 Session 全局自检收口
+### 新接口先写指南，多任务统一查
 - ID: `nt-003-coldstart-selfcheck` | Category: `next-token` | Source: `next-token` | Author: 杨攀 · Next Token #001/#003 | Date: 2026-09-21
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-003-coldstart-selfcheck
 - Reference: https://nexttoken.tv/weekly/003/transcript
@@ -1966,7 +1966,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 杨攀在 #001/#003 的两大高频起手式：面对全新 API 先强制调研写文档再干活，彻底消灭幻觉；面对凌乱的多线程分支与定时任务，直接让原生 Agent 横向巡检自查，比人肉收口快一个数量级。
 
-### 「代码优先 + 截图抽检」替代盲目 GUI 点击，Token 效率飙升
+### 写脚本批量做，只看截图验收
 - ID: `nt-002-code-first-screenshot` | Category: `next-token` | Source: `next-token` | Author: 歸藏 & 杨攀 · Next Token #002 | Date: 2026-09-13
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-002-code-first-screenshot
 - Reference: https://nexttoken.tv/weekly/002/transcript
@@ -1980,7 +1980,7 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 
 - Note: 歸藏与杨攀在 #002 对比发现：全靠 GUI 点击每步都要反复截屏推理，慢且极费 Token；让模型写底层脚本（bpy / FFmpeg / HTML）批量执行、只在终点截图抽检验收，效率与可控性成倍提升。
 
-### 防 AI 幻觉的 GEO 建站法：原子字段化 SSOT + llms.txt + 友链信任网
+### 建个开放主页，防止 AI 搜错信息
 - ID: `nt-008-geo-ssot` | Category: `next-token` | Source: `next-token` | Author: 向阳乔木 & 杨攀 & 歸藏 · Next Token #008 | Date: 2026-11-02
 - URL: https://tools.xiaosang.cc/magic-prompts/?id=nt-008-geo-ssot
 - Reference: https://nexttoken.tv/weekly/008/transcript
@@ -1994,3 +1994,457 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 ```
 
 - Note: 三位主理人在 #008 提醒：在封闭 App 反爬、AI 搜索直接给总结的时代，不在开放公网维护一份原子化 SSOT 官网就极易被模型幻觉曲解；零成本静态站 + `llms.txt` + 同行互链是最稳的“To A”信任基建。
+
+### 挖出你一直回避的真正问题
+- ID: `fl-lijigang-hidden-question` | Category: `thinking-writing` | Source: `following` | Author: @lijigang | Date: 2026-10-05
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-lijigang-hidden-question
+- Reference: https://x.com/lijigang/status/2107109142020395185
+- Scenario: 反复向 AI 追问同一类问题却总觉得没触及根源时
+
+```text
+在我最近反复讨论的问题背后，有没有一个更深的问题，是我一直在绕着它走，却没有真正问出来的？
+```
+
+- Note: 利用模型对你近期多轮对话的全局记忆，反客为主点破你下意识回避的真正核心矛盾。
+
+### 避开常见套路，先做五个怪原型
+- ID: `fl-tao-embrace-slop` | Category: `ui-taste` | Source: `following` | Author: @Tao100086 | Date: 2026-12-16
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-tao-embrace-slop
+- Reference: https://x.com/Tao100086/status/2132997370254434806
+- Scenario: AI 设计的界面或方案总是落入千篇一律的常规套路时
+
+```text
+列出人们设计 [X] 最常见的 10 种方式，然后全部忽略它们。做 5 个粗糙的、一次性的原型，尽可能远离那些默认做法，也尽可能彼此不同。把它们放在一个切换器后面，这样我就能从那些奇怪的版本里挖掘有用的东西，再把有效的部分提炼出来。
+```
+
+- Note: 先显式列出再封禁前 10 种平庸默认解，迫使模型脱离概率众数，并用带切换器的粗糙原型低成本淘出真正独特的设计灵感。
+
+### 切回项目只问改了啥、定啥事
+- ID: `fl-tao-delta-brief` | Category: `agent-workflow` | Source: `following` | Author: @Tao100086 | Date: 2026-12-20
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-tao-delta-brief
+- Reference: https://x.com/Tao100086/status/2134605370924642784
+- Scenario: 同时管理多个长时程 Agent 项目、隔段时间切回会话接续进度时
+
+```text
+以我上条消息为界，按影响列出此后发生的变化，每项附一条证据。有事要我决定时，写清选项、代价、你的建议和还缺的证据。没有就直说。看不到前一条消息时，说明从哪里开始算。
+```
+
+- Note: 彻底取代模糊的“现在进度怎样”，强制按影响排序、附带证据并结构化呈现待拍板事项，大幅降低多项目切换的认知成本。
+
+### 开启高并发子任务与长时运行
+- ID: `fl-thsottiaux-codex-128` | Category: `agent-workflow` | Source: `following` | Author: @thsottiaux | Date: 2026-12-14
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-thsottiaux-codex-128
+- Reference: https://x.com/thsottiaux/status/2132327938427425201
+- Scenario: 想把 Codex 并发吞吐和长时程自主执行能力彻底拉满时
+
+```text
+第一步：修改我的系统设置，允许使用 128 个子代理，并启用持久模式（Persistent Mode）。
+
+第二步：找到当前生效的全局 Codex 指令文件（同时考虑自定义路径和覆盖设置），在不删除现有内容的情况下追加以下指令，如有必要则创建 AGENTS.md：
+“始终主动寻找方法，在有益的情况下最多并行启动 128 个子代理，以更快地完成任务，无需等待明确请求，也不牺牲质量。”
+```
+
+```text
+Step 1: Modify my system settings to allow 128 subagents and enable persistent mode.
+
+Step 2: Find the currently active global Codex instructions file, taking custom paths and overrides into account, and without deleting existing content append the following instruction (creating AGENTS.md if necessary):
+"Always proactively look for ways to spin up to 128 subagents in parallel whenever helpful to finish tasks faster, without waiting to be asked and without sacrificing quality."
+```
+
+- Note: OpenAI Codex 负责人公开的 2.2 万赞重度玩法，用自然语言让 Codex 自改配置解锁高并发子代理蜂群与全局持久化规则。
+
+### 把 AI 当同事，只说目标和验收
+- ID: `fl-bcherny-colleague-goal` | Category: `agent-workflow` | Source: `following` | Author: @bcherny | Date: 2026-10-07
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-bcherny-colleague-goal
+- Reference: https://x.com/bcherny/status/2107565388250874193
+- Scenario: 写了几百行保姆式结构化 Prompt 却发现束缚了新一代前沿模型时
+
+```text
+和前沿模型对话时就把它当作同事，没有神秘的提示词公式；大多数任务无需过度结构化或逐行微操，给清晰目标它就会自己搞定。现代提示词只需沟通清楚三件事：
+1. 你希望它做什么（目标）
+2. 你希望它投入多少努力（深度/范围）
+3. 它应该如何验证自己做对了（闭环验收方式）
+```
+
+```text
+Talk to Claude like a colleague. There is no secret to prompting. For most tasks, there's no need to be overly structured or prescriptive—give it a goal and it will figure it out. Today, communicating three things matters far more:
+1. What you want it to do
+2. How much effort you want it to put in
+3. How it should verify it got it right
+```
+
+- Note: Claude Code 作者 Boris Cherny 亲述范式迁移：从逐字控步转向清晰传递「目标 + 投入度 + 验证方式」，彻底释放前沿模型上限。
+
+### 人改实验文档，AI 整夜跑指标
+- ID: `fl-karpathy-autoresearch` | Category: `agent-workflow` | Source: `following` | Author: @karpathy | Date: 2026-03-08
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-karpathy-autoresearch
+- Reference: https://x.com/karpathy/status/2030371219518931079
+- Scenario: 任何有明确可量化指标（速度、精度、体积、损失等）想让 Agent 通宵自主迭代优化时
+
+```text
+【Autoresearch 自主实验闭环】
+1. 将待优化系统收敛为一个自包含最小代码文件 + 单一明确可量化指标（如单次固定 5 分钟评估验证损失/耗时）。
+2. 人类只负责迭代研究说明文档（.md 提示词与实验策略）。
+3. Agent 在独立 Git 功能分支上自主循环迭代代码：提出改动 → 跑定量评估 → 指标更优则累积 Git 提交，退步则自动回滚 → 持续推进直到找到更优解。
+```
+
+```text
+Autoresearch autonomous loop:
+- Isolate the target into a minimal self-contained file with one clear quantitative metric and fixed run budget.
+- Human iterates on the prompt/spec (.md).
+- AI agent iterates autonomously on code on a git feature branch, running evaluations, accumulating commits whenever the metric improves, and reverting regressions indefinitely.
+```
+
+- Note: Karpathy 将人机分工从“逐轮盯代码”升级为“人改实验纲领 .md、AI 在 Git 分支通宵跑科学实验”，可迁移到一切可量化调优任务。
+
+### 建个总控仓库，统一管多个项目
+- ID: `fl-mattpocock-hub-repo` | Category: `memory-skills` | Source: `following` | Author: @mattpocockuk | Date: 2026-11-11
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-mattpocock-hub-repo
+- Reference: https://x.com/mattpocockuk/status/2120260969750540327
+- Scenario: 日常跨多个 Git 仓库并行开发，苦于 Skills、引导文件和上下文分散同步麻烦时
+
+```text
+【多仓库 Hub Repo 配置法】
+建立一个单独的“主仓库（Hub Repo）”集中存放你所有的 Skills、引导文档与项目 Wiki，平时统一在主仓库内启动 Agent，并在根目录 AGENTS.md 中写明各业务仓库的克隆路径与职责路由：
+```
+- 技能相关任务：将 org/skills 克隆至 ~/repos/skills 并在此目录协作。
+- 核心应用任务：将 org/app 克隆至 ~/repos/app 并在此目录协作。
+```
+让一个中枢上下文统一调度并跨多个仓库做大规模协同改动。
+```
+
+```text
+Use a single Hub Repo containing all your skills, steering files, and wikis. Run your agents inside the Hub Repo and point AGENTS.md to your other repos:
+```
+For skills work, clone org/skills into ~/repos/skills.
+For app work, clone org/app into ~/repos/app.
+```
+This keeps all steering files in one place, runs all agents from one hub, and unlocks large cross-repo changes.
+```
+
+- Note: 彻底消除在十几个业务仓库间反复复制粘贴 Skills 和个人规则的摩擦，一键实现跨仓重构与统一记忆管理。
+
+### 按数据、接口到界面顺序看改动
+- ID: `fl-dexhorthy-pr-layers` | Category: `verify-debug` | Source: `following` | Author: @dexhorthy | Date: 2026-12-05
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-dexhorthy-pr-layers
+- Reference: https://x.com/dexhorthy/status/2128943014953497042
+- Scenario: Agent 一次改了几十个文件，Git 默认按文件名首字母排列导致人类评审抓狂时
+
+```text
+不要按文件名字母顺序罗列本次改动。请按“数据库/Schema 变更 → API 与核心逻辑 → UI 交互层”的因果顺序组织这份 PR 说明与代码导读，并为每一层附上实际运行/测试通过的变更证据。
+```
+
+```text
+Do not present this PR alphabetically by filename. Organize the walkthrough and change summary in causal layers: 1) Database/Schema, 2) API/Core Logic, 3) UI—and attach concrete verification evidence for the changes.
+```
+
+- Note: 按“数据 → 接口 → 界面”的因果链路阅读比按字母序跳着看文件效率高出数倍，适合直接写入 `/pr` Skill 或仓库 AGENTS.md。
+
+### 塞极端假数据把页面撑爆再修
+- ID: `fl-emil-break-ui` | Category: `verify-debug` | Source: `following` | Author: @emilkowalski | Date: 2026-10-04
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-emil-break-ui
+- Reference: https://x.com/emilkowalski/status/2106752670405099523
+- Scenario: 正常示例数据下页面看着没问题，担心上线遇到真实脏数据或手机端就露馅时
+
+```text
+请对当前应用执行两项破坏性与体验打磨检查并直接修复：
+1. 破坏性边界压测（/break-ui）：注入超长用户名、异常格式邮箱、超长列表、空态与多行溢出文本等极端数据，故意把界面撑爆或搞崩，找出所有截断、错位和溢出缺陷并逐一修复。
+2. 移动端原生化（/mobile-native）：在触控设备上禁用粘滞 hover 态，优化点击反馈与触控热区，让 Web 应用手感接近原生 App。
+```
+
+```text
+Run two UI hardening passes and fix every issue you find:
+1. /break-ui: Actively try to break the UI by injecting ultra-long names, unusual emails, huge lists, empty states, and overflowing content, then fix every layout/truncation defect.
+2. /mobile-native: Make the web app feel native on mobile by disabling sticky hover effects on touch devices and polishing touch interactions.
+```
+
+- Note: AI 默认总用最规整的假数据自测，主动要求它用极端边界数据“搞破坏”能在发版前扫出 90% 的真实线上样式事故。
+
+### 先喂两倍多真资料，再压出干货
+- ID: `fl-danshipper-taylor-ratio` | Category: `thinking-writing` | Source: `following` | Author: @danshipper | Date: 2026-12-22
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-danshipper-taylor-ratio
+- Reference: https://x.com/danshipper/status/2135195716100424133
+- Scenario: 用 AI 写文章、帖子或报告总是注水空洞、充满套话时
+
+```text
+【写作“泰勒定律”蒸馏规则】
+不要把一句话扩写成千字长文——改为我先提供至少为成文长度 2.4 倍的原始笔记、真实案例、口述记录与观点碎片，你只负责高密度蒸馏压缩：
+- 目标输出字数不超过输入素材总字数的 40%（保持 ≥ 2.4:1 的输入/输出蒸馏比）；
+- 严禁脑补空泛大道理或过渡废话，每一句都必须源自输入素材里的真实信息。
+```
+
+```text
+Apply Taylor's Law (2.4:1 distillation ratio): treat this task as high-density distillation, not expansion. Compress my raw notes/transcripts into an output less than 40% of the input token length—keep only concrete insights and facts from the source material and squeeze out all generic filler.
+```
+
+- Note: 反直觉但极有效：AI 扩写必然产生注水 Slop，而当你投喂 2.4 倍以上的真实原始信息做“减法蒸馏”时，模型只能保留干货。
+
+### 先测水平，再一步步提问教会你
+- ID: `fl-dotey-socratic-tutor` | Category: `creative-explain` | Source: `following` | Author: @dotey | Date: 2026-12-17
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-dotey-socratic-tutor
+- Reference: https://x.com/dotey/status/2133399528870986168
+- Scenario: 自学新技术或硬核概念，想彻底摆脱“一看就会、一做就废”的被动灌输时
+
+```text
+接下来请按 Jane Street「苏格拉底导师（socratic-tutor）」三步法带我彻底掌握 [主题/概念]：
+1. 先摸底画进度条：把主题拆成 4–10 个子技能，先出 3–5 道题摸底（测完前不教），用 0–5 级进度条标出我每块的真实掌握度。
+2. 每次只问一句，答对也反问：问完立刻停住且不给提示；我答错就换更具体的小问题让我自己发现逻辑矛盾（连续两三次错才给答案并换角度重测）；我答对也不哄着夸，偶尔故意唱反调追问边界情况。
+3. 突击抽查防死记硬背：同一子技能需在两次以上独立测试答出才升级，中间无预告突击回访，答错掉级重学；全部达标后通过跨知识点综合大考才算毕业。
+```
+
+- Note: 宝玉拆解的华尔街量化机构 Jane Street 开源学习 Skill 精髓：用进度条 + 反阿谀追问 + 突击回访，把被动听课变成真正过脑的主动检索。
+
+### 让 AI 找行业现成顶尖开源工具
+- ID: `fl-oran-ge-sota-oss` | Category: `agent-workflow` | Source: `following` | Author: @oran_ge | Date: 2026-12-20
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-oran-ge-sota-oss
+- Reference: https://x.com/oran_ge/status/2134471188428870089
+- Scenario: 需要实现不熟悉垂直领域（如动作绑定、3D、音视频、仿真）的硬核功能，不想让 AI 闭门造玩具轮子时
+
+```text
+用 [目标垂直领域，如：具身智能 / 音视频处理 / 图形渲染] 行业常用的那些最优秀的开源仓库，来实现 [本机具体功能目标]，达到最佳效果。
+```
+
+- Note: 即使你连该领域有哪些知名开源库都没听过，前沿 Agent 也能自主检索、选型、安装并集成行业真正在用的 SOTA 工具链，而非手搓简陋玩具。
+
+### 对照十条设计心理学逐页查体验
+- ID: `fl-ianneo-design-psych` | Category: `ui-taste` | Source: `following` | Author: @ianneo_ai | Date: 2026-12-19
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-ianneo-design-psych
+- Reference: https://x.com/ianneo_ai/status/2134295315712991728
+- Scenario: 功能全跑通了但用户点两下总觉得别扭，想用成熟人因规律系统排查体验短板时
+
+```text
+请结合页面代码/截图，对照以下 10 条经典设计心理学法则逐条排查并给出具体修改方案：
+1. 美学可用性效应：先把界面做干净顺眼，视觉舒适会显著提高用户容忍度与易用感知。
+2. 雅各布定律：顺着成熟产品的常见操作习惯来，别为了显得有创意瞎改交互。
+3. 米勒定律：信息一多就分组，人脑一次顶多记住 5–7 块内容。
+4. 希克定律：选项别一次给太多，能收先收，主推项直接标亮。
+5. 冯·雷斯托夫效应：主按钮拉出视觉反差，让关键 CTA 一眼抢眼。
+6. 菲茨法则：常用核心按钮做大、放在手指/鼠标顺手位置。
+7. 特斯勒定律：复杂度留给系统扛，程序能自动算的绝不让用户手填。
+8. 波斯特法则：宽容兼容用户输入（如空格/大小写），严格规范系统输出。
+9. 多尔蒂阈值：操作反馈别干等，立刻响应或给进度/流式反馈。
+10. 峰终法则：重点打磨高潮瞬间、最糟出错态和最后结束那一屏。
+```
+
+- Note: Ian 总结的一线实战清单：把这 10 条人因定律和页面截图一起喂给 AI 逐条走查，比笼统说“帮我优化体验”精准十倍。
+
+### 底层归 AI 写，参数留成表格调
+- ID: `fl-trq212-engine-dsl` | Category: `refactor-perf` | Source: `following` | Author: @trq212 | Date: 2026-11-13
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-trq212-engine-dsl
+- Reference: https://x.com/trq212/status/2121069823069421706
+- Scenario: 用 Agent 开发复杂交互应用或游戏，既想交给 AI 写重代码又想自己保留高频创意微调权时
+
+```text
+请按“引擎与数据分离”的认知人体工程学思路设计本系统：由你全权负责底层引擎与运行逻辑代码，但把所有需要我高频打磨的核心规则、角色/业务配置与参数抽离为极简声明式 DSL 或直观表格文件，让我无需碰底层代码即可直接编辑行为。
+```
+
+```text
+Design this architecture for cognitive ergonomics: you own the underlying engine code, but define all core entities, rules, and behaviors in a clean declarative DSL or table-driven config so I can directly edit and iterate on the creative/interesting parts without touching engine internals.
+```
+
+- Note: 把枯燥的底层实现外包给 Agent，同时用声明式 DSL/配置表把人类的注意力精准聚焦在真正有趣、需要品味的创意决策层。
+
+### 每晚让 AI 读笔记采访，口述成文
+- ID: `fl-pmbackttfuture-daily-interview` | Category: `memory-skills` | Source: `following` | Author: @PMbackttfuture | Date: 2026-12-01
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-pmbackttfuture-daily-interview
+- Reference: https://x.com/PMbackttfuture/status/2127767993543471536
+- Scenario: 有很多实战心得但面对空白文档写不出来，想把零散灵感自动沉淀成深度笔记时
+
+```text
+【每日 AI 采访沉淀工作流】
+1. 每天固定时间（如每晚 9 点），让 Agent 扫描我当天在 Flomo / 社媒 / 笔记里的碎片记录，挑出 1–2 个最有深挖价值的点向我发问追访。
+2. 我直接用语音输入法随口畅聊回复，不纠结排版。
+3. 由 Agent 在保留我原话视角的前提下，将口述内容整理成一篇结构清晰的完整笔记，自动归档至 Obsidian / 知识库。
+```
+
+- Note: 把高阻力的“从零憋字”变成零压力的“被采访聊天”，既保证了内容真正过脑、有个人真实经验，又实现了知识库持续复利。
+
+### 先出图定风格，再转成可改 PPT
+- ID: `fl-oil-image-to-html-ppt` | Category: `creative-explain` | Source: `following` | Author: @I_am_oil_oil | Date: 2026-11-28
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-oil-image-to-html-ppt
+- Reference: https://x.com/I_am_oil_oil/status/2126695608929190145
+- Scenario: 让 AI 直接写代码做 PPT 排版呆板溢出，纯用生图模型又改不了错别字时
+
+```text
+不要直接手写干瘪的 HTML/PPT，请按三步工程化流水线制作高设计感可编辑演示文稿：
+1. 锁风格出整图：先问清使用场景与页数，仅对封面出 3 个风格方案；选定后，后续每页统一参考第 1 页封面生成整套设计稿（消除逐页递推磨损，并抽离纯背景）。
+2. 拆层还原 HTML 视觉闭环：将局部视觉元素裁切生成透明底素材，用脚本精准提取色号、字号与边距交给文字模型写 HTML；自动开浏览器渲染并与原设计稿逐页对比，偏差大就循环修到通过。
+3. 按需导出为原生可编辑 PPTX 格式。
+```
+
+- Note: oil-oil 开源 Oil Slide 的核心工程秘诀：用第 1 页封面锚定风格防漂移，用脚本提色号字号 + 浏览器视觉闭环还原 HTML，兼得顶级美感与可编辑性。
+
+### 别框套框，也别把字堆成流水账
+- ID: `fl-kubai-no-box-in-box` | Category: `ui-taste` | Source: `following` | Author: @Kubai087 | Date: 2026-12-22
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-kubai-no-box-in-box
+- Reference: https://x.com/Kubai087/status/2135236746468319353
+- Scenario: AI 生成的网页/组件里满屏卡片套卡片、描边套描边，且把所有字段像日志一样堆满屏幕时
+
+```text
+请重构当前界面的层级与文案密度：
+1. 消除嵌套：合并同类项并做信息聚类，大幅减少容器嵌套，严禁连续使用同一类的层级语言——绝不要出现“卡片套卡片、描边套描边、框子套框子”。
+2. 砍掉日志式堆字：这是给真实用户看的产品文案，不是后台日志打印——只保留用户真正关心的信息，大胆删掉 50% 的冗余描述后再让我看效果。
+```
+
+- Note: 枯白 Kubai 一针见血指出 AI 界面丑的两大元凶（过度嵌套框线 + 日志式全量堆字），强行“合并聚类 + 砍掉一半文案”立竿见影。
+
+### 少用外框，优先留白和分割线
+- ID: `fl-kubai-4-layout-rules` | Category: `ui-taste` | Source: `following` | Author: @Kubai087 | Date: 2026-12-18
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-kubai-4-layout-rules
+- Reference: https://x.com/Kubai087/status/2133726438163374159
+- Scenario: 信息结构复杂、字段繁多，想让 AI 排出清晰克制的高级视觉层级时
+
+```text
+请按以下 4 条复杂内容布局原则重新整理当前页面层级：
+1. 用够用的最弱方式分隔：按「留白 → 分割线 → 底色 → 外框」从轻到重尝试，够用即止；外框只留给可以单独操作的对象。
+2. 让位置承担含义：同一类信息固定放在同一个空间位置（例如卡片的四个角），让用户扫一眼就能形成肌肉记忆。
+3. 把零散信息组织成块：短小、同类、通常一起看的信息合成一块分列排布；长内容单独占一行。
+4. 让组件匹配信息类型：一组人用头像组，比例用进度条，可修改状态用选择器，操作严格按使用频率分出主次。
+```
+
+- Note: “留白→分割线→底色→外框，够用即止”是最容易被 AI 听懂且立刻拉高界面克制度的黄金排版原则。
+
+### 用真实浏览器并发调研与查错
+- ID: `fl-kubai-egolite-qa` | Category: `verify-debug` | Source: `following` | Author: @Kubai087 | Date: 2026-12-18
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-kubai-egolite-qa
+- Reference: https://x.com/Kubai087/status/2133779655702483083
+- Scenario: 手头有带登录态的浏览器 Agent（如 ego-browser），想超越简单点点点、发挥设计调研与深度排障威力时
+
+```text
+【带登录态浏览器 Agent 三大高频用法】
+1. 10 并发竞品调研：同时开多个任务抓取目标竞品的核心页面与模块细节，自动整理输出 HTML/结构化调研对比报告。
+2. 假数据全状态走查：直接向测试/预发环境注入各类边界假数据（空态、超长、报错、高并发），逐屏走查不同业务状态。
+3. 真实链路录制排障：复用登录态走完真实用户的全部操作链路，记录遇到的卡顿与断点，再结合前端源码与控制台报错推断是否存在状态机竞态等隐蔽逻辑 Bug。
+```
+
+- Note: 把浏览器自动化从“替代鼠标”升级为“并发调研 + 状态注入测试 + 结合源码排查状态机竞态”，极大提升产品打磨效率。
+
+### 删掉没拦过真 Bug 的废测试
+- ID: `fl-yetone-prune-unit-tests` | Category: `refactor-perf` | Source: `following` | Author: @yetone | Date: 2026-12-07
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-yetone-prune-unit-tests
+- Reference: https://x.com/yetone/status/2129860558287757683
+- Scenario: 项目里堆满了 AI 生成的脆弱冗余单元测试，拖慢迭代又不敢一把全删时
+
+```text
+结合项目的 Git 提交与修复历史，统计现有每个单元测试的真实贡献率——即它实际帮你拦截过多少次回归 Bug、以及因实现重构产生过多少次误报失败。列出贡献率最低的冗余测试清单，安全清理掉它们。
+```
+
+- Note: avante.nvim 作者 yetone 给出的务实解法：不要一刀切删光单测，也不要供着无效测试，用真实“拦 Bug 贡献率”做数据驱动剪枝。
+
+### 把冷门工具放进专门子助手里用
+- ID: `fl-yetone-mcp-subagent` | Category: `refactor-perf` | Source: `following` | Author: @yetone | Date: 2026-11-26
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-yetone-mcp-subagent
+- Reference: https://x.com/yetone/status/2125874416995450998
+- Scenario: 接入 Notion 等大型 MCP 后每轮白白塞进几十个工具、平白烧掉 8K+ 上下文 Token 时
+
+```text
+【MCP 上下文瘦身策略】
+不要在主会话直接挂载包含几十个工具的大型 MCP 插件（单插件工具 Schema 往往每轮吞掉 8K+ Token）。改为：
+1. 将重型外部 MCP 封装进一个独立的专属 Subagent（例如 `notion-subagent`）或动态 MCP 路由层；
+2. 主会话只保留 ~100 Token 的单一委托入口，需要读写外部系统时按需唤起 Subagent 隔离执行并只返回精炼结果。
+```
+
+- Note: 把 77 个冷门工具定义从主会话上下文彻底剥离出去，从 ~8,000 Token 降到 ~100 Token，既省钱又显著降低主模型工具选择幻觉。
+
+### 不确定风格时，并排看几个方案
+- ID: `fl-jarrodwatts-design-variants` | Category: `ui-taste` | Source: `following` | Author: @jarrodwatts | Date: 2026-10-10
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-jarrodwatts-design-variants
+- Reference: https://x.com/jarrodwatts/status/2108752553471324256
+- Scenario: 脑子里对界面风格还不确定，不想和 AI 猜谜来回返工十轮时
+
+```text
+针对这个页面/组件，请先探索多种风格迥异的设计变体，并将它们并排展示给我直观对比；等我选定最对味的方向或组合元素后，再深入打磨定稿。
+```
+
+```text
+Explore multiple distinct design variations for this view and display them side-by-side so I can compare them directly before committing to one direction.
+```
+
+- Note: 人很难凭空描述自己要什么审美，但只要把 3–4 个不同方向的真实渲染摆在一起，1 秒钟就能选出最好的那个。
+
+### 官网用真代码做可点预览，不贴图
+- ID: `fl-rene-code-preview-lp` | Category: `ui-taste` | Source: `following` | Author: @rea1DonandTrump | Date: 2026-08-18
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-rene-code-preview-lp
+- Reference: https://x.com/rea1DonandTrump/status/2089687961768223199
+- Scenario: 给产品做官网 Landing Page，准备放模糊截图或笨重录屏 GIF 时
+
+```text
+制作这个落地页的产品展示区时，不要用静态截图、雪碧图或笨重录屏——直接用轻量真实的 HTML/CSS/JS 代码实现一个高清、高帧率、访客可以顺手点按交互的微缩产品预览组件。
+```
+
+- Note: 设计工程师 Rene Wang 总结的落地页质感分水岭：真实代码实现的微缩预览在任何 Retina 屏上都锐利流畅，且能直接让访客动手体验产品手感。
+
+### 用经典小说里的一句话总结今年
+- ID: `fl-isukkaw-literary-recap` | Category: `thinking-writing` | Source: `following` | Author: @isukkaw | Date: 2026-12-22
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-isukkaw-literary-recap
+- Reference: https://x.com/isukkaw/status/2135088294832783457
+- Scenario: 想把一整年的社媒动态、日记或项目记录浓缩成一句有文学质感与共鸣的年度注脚时
+
+```text
+回顾我过去一年的帖子/记录，用《杀死一只知更鸟》（或你指定的经典作品）中的一句话来总结我的这一年：先给出英文原句，再附上简体中文翻译。
+```
+
+```text
+Looking back at all my posts from the past year, sum them up with one sentence quote from To Kill a Mockingbird: original English quote first, then Simplified Chinese translation.
+```
+
+- Note: 用一部文学经典的语言体系作为压缩滤镜，比直白的“帮我写年度总结”更有余韵和传播力。
+
+### 让 AI 自动挂机连着优化几小时
+- ID: `fl-vista8-persistent-100x` | Category: `verify-debug` | Source: `following` | Author: @vista8 | Date: 2026-12-21
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-vista8-persistent-100x
+- Reference: https://x.com/vista8/status/2134854428717203799
+- Scenario: 复杂软件写完主功能后不想人肉反复抠细节，想开 Codex / Agent 持续模式挂机打磨时
+
+```text
+全面检查软件的界面/交互、性能，优化到 100 倍好，达到世界顶级软件水平。
+```
+
+- Note: 向阳乔木实测在 GPT-6.3 Astra 持续模式下给自研阅读软件丢出这一句话，Agent 自主挂机跑了 2 小时 50 分钟连改 61 处细节。
+
+### 先把需求写死，再按阶段收口
+- ID: `fl-yadong-spec-control-theory` | Category: `agent-workflow` | Source: `following` | Author: @yadong_xie | Date: 2026-02-25
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-yadong-spec-control-theory
+- Reference: https://x.com/yadong_xie/status/2026349409034973397
+- Scenario: 想系统落地 Spec-Driven 开发、防止多 Agent 并行越改越乱或死循环发散时
+
+```text
+【Spec-Driven 工程设计三要素（自动控制原理视角）】
+把 Spec 视为产品的唯一资产（Single Source of Truth），代码只是可随模型升级重新生成的“编译产物”。启动复杂任务前先设计好三件事：
+1. Scope 划分：合理切分模块边界，让每个 Agent 在干净、有限的上下文内并行工作不互踩；
+2. 验收逻辑（停止条件）：设定清晰、客观、可自动判定的完成标准，让 Agent 能在合理循环内准确停机；
+3. Feedback Loop（负反馈收敛）：设计可执行的测试/观测反馈回路，确保 Agent 每次迭代都朝目标单调收敛，而非震荡发散。
+```
+
+- Note: 前 LeptonAI / NVIDIA 工程师 Yadong Xie 一语道破：Spec 才是长期资产，而 Agentic Engineering 的本质就是用《自动控制原理》设计可收敛的无人闭环系统。
+
+### 多步任务写脚本调度，防 AI 漏步
+- ID: `fl-antigravity-python-workflow` | Category: `agent-workflow` | Source: `following` | Author: @antigravity | Date: 2026-11-14
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-antigravity-python-workflow
+- Reference: https://x.com/antigravity/status/2121327669534933025
+- Scenario: 多步骤批量任务（如扇出审查几十个文件再聚合）纯靠自然语言提示词老是漏步或走偏时
+
+```text
+不要只靠一段长自然语言让模型靠记忆串行执行几十个子步骤。对于重复、可扇出（Fan-out）或多阶段流水线任务：
+1. 让 Agent 编写一个轻量 Python 编排脚本来显式调度并行与串行子代理，并定义结构化数据交接；
+2. 运行前由人类快速审阅脚本控制流；
+3. 将验证通过的脚本保存下来，后续随时确定性复跑，彻底消除自然语言长链路的提示漂移。
+```
+
+```text
+Use a deterministic orchestration script (/run-workflow) instead of pure prose prompting for multi-stage or fan-out tasks: have the agent write a Python workflow script that coordinates parallel and sequential subagents with structured handoffs, review the control flow before running, and save it for repeatable execution without prompt drift.
+```
+
+- Note: Google Antigravity 官方最佳实践：把“确定性控制流”交给代码脚本，把“模糊判断”留给子代理，兼具确定性与智能弹性。
+
+### 两个不同模型交叉写与互相审
+- ID: `fl-sofish-cross-model-review` | Category: `verify-debug` | Source: `following` | Author: @sofish | Date: 2026-12-01
+- URL: https://tools.xiaosang.cc/magic-prompts/?id=fl-sofish-cross-model-review
+- Reference: https://x.com/sofish/status/2127641558828843444
+- Scenario: 担心单一模型写完代码自己审容易陷入同一盲区、漏掉边界缺陷时
+
+```text
+采用跨模型交叉评审流水线：用模型 A 实现代码并提交 PR → 切换完全不同家族的模型 B 独立做 Code Review 找盲区与 nit → 回交给模型 A 修复更新 PR → 最终验证无误后合并部署。
+```
+
+- Note: 不同模型家族的训练分布与审美偏好天然互补，用异构模型交叉审 PR 能精准抓出单一模型自我审查永远看不见的盲点。
