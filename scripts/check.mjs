@@ -24,6 +24,11 @@ const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 assert.ok(html.includes("https://cloud.umami.is/script.js"), "index.html missing Umami analytics script");
 assert.ok(html.includes("./llms.txt"), "index.html missing llms.txt alternate link");
 
+const { version } = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+for (const script of ["prompts-data.js", "app.js"]) {
+  assert.ok(html.includes(`src="./${script}?v=${version}"`), `Update the cache version for ${script}`);
+}
+
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, "prompts-data.js"), "utf8"), ctx);
 
