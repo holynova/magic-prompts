@@ -2,7 +2,9 @@
 
 ## Overview
 
-Zero-build static workbench unifying **Magic Prompts** (67 curated prompts), **Poteto Field Manual** (26 `@poteto` engineering notes, 33 copyable blocks, 10 diagrams), **Next Token Podcast** (20 prompts & best practices from `#001`–`#015`), and **X Following Deep-Mine** (28 prompts & best practices from 75 AI builders' latest 100 tweets) into **140** deduplicated entries (`https://tools.xiaosang.cc/magic-prompts/`).
+Zero-build static workbench at `https://tools.xiaosang.cc/magic-prompts/` with **164** entries. The 26 bookmarks include one shared handbook entry. There are 68 followed posts, 16 web finds, 26 standalone handbook notes and 28 Next Token practices through #016.
+
+On 2026-12-29 the update added 8 podcast practices, 1 handbook note, 13 other X posts and 2 Reddit discussions. The previous X deep dive sampled 100 posts per account from 75 builders. This update used incremental searches. Keep stable IDs, link to the primary source and set `adapted: true` plus `sourceDetail` for rewritten templates. For Next Token, use the paragraph permalink and include the chapter and timestamp.
 
 ## Files
 
@@ -10,7 +12,7 @@ Zero-build static workbench unifying **Magic Prompts** (67 curated prompts), **P
 - `prompts-data.js`: Single source of truth (`PROMPT_CATEGORIES`, `PROMPT_SOURCES`, `QUICK_SCENARIOS`, `MAGIC_PROMPTS`).
 - `assets/images/`: 10 local diagrams referenced by `@poteto` entries.
 - `llms.txt`: Agent-readable Markdown index generated from `prompts-data.js` via `scripts/generate-llms.mjs`.
-- `scripts/check.mjs`: Verifies file presence, `prompts-data.js` integrity (140 entries, 26 `@poteto`, 33 blocks, 20 `next-token`, local images), and `llms.txt` sync.
+- `scripts/check.mjs`: Verifies file presence, `prompts-data.js` integrity (164 entries, 27 `@poteto`, 36 blocks, 28 `next-token`, local images), and `llms.txt` sync.
 
 ## Commands
 

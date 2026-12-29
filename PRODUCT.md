@@ -12,7 +12,7 @@ Engineers, builders, and AI coding agents searching, reading, and copying curate
 
 ## Product Purpose
 
-Combine `magic-prompts` (67 community prompts), `poteto-handbook` (26 `@poteto` field manual notes, 33 copyable blocks, 10 diagrams), Next Token podcast best practices (20 entries), and X Following deep-mined prompts (28 entries) into one distraction-free, zero-build static workbench.
+Combine community prompts, the `@poteto` field manual, Next Token podcast practices and workflows shared on X in a zero-build static workbench.
 
 ## Positioning
 
@@ -25,5 +25,5 @@ A clean Apple Notes / Linear–style three-pane workbench: single-source truth (
 
 ## Capabilities and Constraints
 
-- 140 deduplicated entries (67 community prompts with `bm-poteto-delusional` enriched + 25 `@poteto` field notes + 20 Next Token podcast items + 28 X Following deep-mined prompts; 26 total under `@poteto` filter).
+- 164 entries across 26 bookmarks, 68 followed posts, 16 web finds, 26 standalone handbook notes and 28 Next Token practices. Including the shared bookmark, the handbook contains 27 notes, 36 copyable blocks and 10 diagrams.
 - Default Apple Notes warm-paper light theme (`#FAF9F6`) with instant dark toggle (`#0B0C0E`), minimal list rows (Title + Author + Date only), preserve `?id=<id>` and legacy `#item-<id>` deep links, swipeable mobile bottom sheet, image lightbox, Share Card PNG export, and Umami analytics.

@@ -1,9 +1,9 @@
-// Magic Prompts + @poteto Field Manual Workbench (v1.1.0)
-// Unified static workbench: 92 curated prompts & @poteto notes, 3-pane desktop /
+// Magic Prompts + @poteto Field Manual Workbench (v1.2.0)
+// Unified static workbench: curated prompts, engineering notes and podcast practices, 3-pane desktop /
 // bottom-sheet mobile layout, dark/light themes, local favorites, deep links (?id= & #item-),
 // multi-block copy, diagram lightbox, and Canvas QR share cards.
 (function () {
-  const APP_VERSION = "1.1.0";
+  const APP_VERSION = "1.2.0";
   const REPO_URL = "https://github.com/holynova/magic-prompts";
   const DEMO_URL = "https://tools.xiaosang.cc/magic-prompts/";
   const FAV_KEY = "magic_prompts_favs_v1";
@@ -180,6 +180,8 @@
         p.promptZh,
         p.promptEn,
         p.author,
+        p.sourceDetail || "",
+        p.adapted ? "整理改写" : "",
         p.why || "",
         p.originalTextEn || "",
         p.translatedTextZh || "",
@@ -877,6 +879,7 @@
           <span>${esc(CAT_LABELS[p.category] || p.category)}</span>
           <span>·</span>
           <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.author)} · ${esc(p.date)} ↗</a>
+          ${p.adapted ? `<span>${esc(p.sourceDetail)} · 整理改写</span>` : ""}
         </div>
         <div class="wb-meta-tools">
           <button type="button" class="wb-icon-btn" data-action="toggle-fav" data-id="${esc(p.id)}" aria-pressed="${isFav}" aria-label="${isFav ? "取消收藏" : "收藏"}">${starSvg}</button>
@@ -893,7 +896,7 @@
             <button type="button" class="wb-prompt-btn pre" data-copy-id="${esc(p.id)}" data-lang="zh" aria-label="点击复制中文提示词">${hl(p.promptZh, state.query)}</button>
             ${
               hasEn
-                ? `<button type="button" class="wb-prompt-btn en mono pre" data-copy-id="${esc(p.id)}" data-lang="en" aria-label="点击复制英文原文">${hl(p.promptEn, state.query)}</button>`
+                ? `<button type="button" class="wb-prompt-btn en mono pre" data-copy-id="${esc(p.id)}" data-lang="en" aria-label="点击复制英文提示词">${hl(p.promptEn, state.query)}</button>`
                 : ""
             }
           </div>

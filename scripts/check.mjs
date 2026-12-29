@@ -34,16 +34,28 @@ const prompts = ctx.window.MAGIC_PROMPTS;
 assert.ok(Array.isArray(categories) && categories.length >= 8);
 assert.ok(categories.some((c) => c.id === "next-token"), "Missing next-token category");
 assert.ok(Array.isArray(sources) && sources.some((s) => s.id === "poteto") && sources.some((s) => s.id === "next-token"));
-assert.equal(prompts.length, 140, "Expected 140 merged prompts (67 + 25 @poteto + 20 Next Token + 28 X Following deep-mine)");
+const expectedBySource = { bookmark: 26, following: 68, last30days: 16, poteto: 26, "next-token": 28 };
+assert.equal(prompts.length, Object.values(expectedBySource).reduce((sum, count) => sum + count, 0));
+for (const [source, count] of Object.entries(expectedBySource)) {
+  assert.equal(prompts.filter((p) => p.source === source).length, count, `Unexpected count for ${source}`);
+}
 
 const nextTokenItems = prompts.filter((p) => p.category === "next-token");
-assert.equal(nextTokenItems.length, 20, "Expected all 20 Next Token podcast items under next-token category");
+assert.equal(nextTokenItems.length, expectedBySource["next-token"]);
+const episode16 = nextTokenItems.filter((p) => p.id.startsWith("nt-016-"));
+assert.equal(episode16.length, 8, "Expected eight practices from Next Token #016");
+assert.equal(new Set(episode16.map((p) => p.url)).size, episode16.length);
+for (const p of episode16) {
+  assert.match(p.url, /^https:\/\/nexttoken\.tv\/weekly\/016\/transcript#quote-[a-f0-9]+$/);
+  assert.ok(p.adapted && p.author.includes("#016"), `Missing episode credit on ${p.id}`);
+  assert.match(p.sourceDetail, /第 \d+ 章 · \d+:[0-5]\d:[0-5]\d/);
+}
 
 const potetoItems = prompts.filter((p) => p.source === "poteto" || p.inPotetoHandbook);
-assert.equal(potetoItems.length, 26, "Expected all 26 @poteto handbook notes accessible under @poteto filter");
+assert.equal(potetoItems.length, 27, "Expected all 27 @poteto handbook notes accessible under @poteto filter");
 
 const potetoBlocks = potetoItems.reduce((sum, p) => sum + (p.blocks?.length || 0), 0);
-assert.equal(potetoBlocks, 33, "Expected all 33 @poteto copyable blocks preserved");
+assert.equal(potetoBlocks, 36, "Expected all 36 @poteto copyable blocks preserved");
 
 const catIds = new Set(categories.map((c) => c.id));
 const sourceIds = new Set(sources.map((s) => s.id));
@@ -55,6 +67,15 @@ for (const p of prompts) {
   assert.ok(catIds.has(p.category) && p.category !== "all", `Invalid category on ${p.id}: ${p.category}`);
   assert.ok(sourceIds.has(p.source) && p.source !== "all", `Invalid source on ${p.id}: ${p.source}`);
   assert.ok(p.title && p.author && p.date && p.url, `Missing metadata on ${p.id}`);
+  if (p.adapted) {
+    assert.ok(p.sourceDetail && p.scenario, `Missing context on ${p.id}`);
+    if (p.blocks?.length) {
+      assert.ok(p.summaryZh && p.summaryEn && p.blocks.every((b) => b.contentZh && b.contentEn), `Incomplete bilingual note: ${p.id}`);
+    } else {
+      assert.ok(p.promptZh && p.why, `Missing template or explanation on ${p.id}`);
+      if (p.originalLang === "en") assert.ok(p.promptEn, `Missing English template on ${p.id}`);
+    }
+  }
   for (const relImg of p.images || []) {
     assert.ok(fs.existsSync(path.join(root, relImg)), `Missing image asset: ${relImg}`);
   }

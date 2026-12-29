@@ -29,6 +29,7 @@ export function buildLlmsTxt(data) {
     lines.push(`- ID: \`${p.id}\` | Category: \`${p.category}\` | Source: \`${p.source}\` | Author: ${p.author} | Date: ${p.date}`);
     lines.push(`- URL: https://tools.xiaosang.cc/magic-prompts/?id=${encodeURIComponent(p.id)}`);
     if (p.url) lines.push(`- Reference: ${p.url}`);
+    if (p.adapted) lines.push(`- Adapted template · ${p.sourceDetail}`);
     if (p.scenario) lines.push(`- Scenario: ${p.scenario}`);
     if (p.summaryZh) lines.push(`- Summary (ZH): ${p.summaryZh}`);
     if (p.summaryEn) lines.push(`- Summary (EN): ${p.summaryEn}`);
