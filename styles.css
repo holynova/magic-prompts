@@ -753,15 +753,26 @@ mark.hl {
   font-size: 0.88em;
 }
 
-/* Single / Bilingual Classic Prompt Buttons */
+/* Single / Bilingual Classic Prompt Text */
 .wb-prompt-stack {
   margin-top: 20px;
 }
 
-.wb-prompt-btn {
-  display: block;
-  width: 100%;
-  text-align: left;
+.wb-prompt-text,
+.wb-block-pre {
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.wb-prompt-text::selection,
+.wb-block-pre::selection,
+.wb-prompt-text mark::selection,
+.wb-block-pre mark::selection {
+  background: var(--accent-border);
+}
+
+.wb-prompt-text {
   padding: 18px 20px;
   border-radius: var(--radius-md);
   border: 0.5px solid var(--border-strong);
@@ -770,24 +781,9 @@ mark.hl {
   line-height: 1.72;
   color: var(--ink);
   margin-bottom: 12px;
-  transition:
-    border-color var(--t-fast) var(--ease-out),
-    background var(--t-fast) var(--ease-out),
-    box-shadow var(--t-base) var(--ease-out),
-    transform var(--t-press) var(--ease-out);
 }
 
-.wb-prompt-btn:hover {
-  border-color: var(--accent-border);
-  background: var(--surface-hover);
-}
-.wb-prompt-btn:active { transform: scale(0.992); }
-.wb-prompt-btn.flash-copied {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-glow);
-}
-
-.wb-prompt-btn.en {
+.wb-prompt-text.en {
   font-size: 13px;
   line-height: 1.65;
   color: var(--ink-secondary);
@@ -795,7 +791,6 @@ mark.hl {
   border: 0.5px solid var(--border);
   padding: 14px 18px;
 }
-.wb-prompt-btn.en:hover { border-color: var(--accent-border); color: var(--ink); }
 
 .wb-actions {
   display: flex;
@@ -1418,7 +1413,6 @@ dialog::backdrop {
   .wb-btn-primary:active,
   .wb-btn-ghost:active,
   .wb-item:active,
-  .wb-prompt-btn:active,
   .wb-mchip:active,
   .wb-icon-btn:active,
   .wb-close-icon:active {

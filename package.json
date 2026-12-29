@@ -1,6 +1,6 @@
 {
   "name": "magic-prompts",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "private": true,
   "type": "module",
   "description": "Curated workbench of 180 AI prompts and engineering notes, 16 standalone best practices, and X builder workflows with Chinese translations, instant search, and offline QR share cards.",

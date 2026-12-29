@@ -1,9 +1,9 @@
-// Magic Prompts + @poteto Field Manual Workbench (v1.3.0)
+// Magic Prompts + @poteto Field Manual Workbench (v1.3.1)
 // Unified static workbench: curated prompts, engineering notes and podcast practices, 3-pane desktop /
 // bottom-sheet mobile layout, dark/light themes, local favorites, deep links (?id= & #item-),
 // multi-block copy, diagram lightbox, and Canvas QR share cards.
 (function () {
-  const APP_VERSION = "1.3.0";
+  const APP_VERSION = "1.3.1";
   const REPO_URL = "https://github.com/holynova/magic-prompts";
   const DEMO_URL = "https://tools.xiaosang.cc/magic-prompts/";
   const FAV_KEY = "magic_prompts_favs_v1";
@@ -841,7 +841,7 @@
 
     sheet.addEventListener("pointerdown", (e) => {
       if (e.button !== 0 && e.pointerType === "mouse") return;
-      if (e.target.closest("button, a, input")) return;
+      if (e.target.closest("button, a, input, .wb-prompt-text, .wb-block-pre")) return;
       if (onStart(e.clientY, e.target)) {
         try {
           sheet.setPointerCapture(e.pointerId);
@@ -889,7 +889,7 @@
                     <button type="button" class="wb-mini-btn" data-copy-block="${esc(p.id)}" data-idx="${idx}">复制</button>
                   </div>
                 </div>
-                <button type="button" class="wb-block-pre pre" data-copy-block="${esc(p.id)}" data-idx="${idx}" aria-label="点击复制">${hl(txt, state.query)}</button>
+                <div class="wb-block-pre pre">${hl(txt, state.query)}</div>
               </div>
             `;
           })
@@ -930,10 +930,10 @@
       !practice && (!isHandbookNote || p.id === "bm-poteto-delusional")
         ? `
           <div class="wb-prompt-stack">
-            <button type="button" class="wb-prompt-btn pre" data-copy-id="${esc(p.id)}" data-lang="zh" aria-label="点击复制中文提示词">${hl(p.promptZh, state.query)}</button>
+            <div class="wb-prompt-text pre" lang="zh">${hl(p.promptZh, state.query)}</div>
             ${
               hasEn
-                ? `<button type="button" class="wb-prompt-btn en mono pre" data-copy-id="${esc(p.id)}" data-lang="en" aria-label="点击复制英文提示词">${hl(p.promptEn, state.query)}</button>`
+                ? `<div class="wb-prompt-text en mono pre" lang="en">${hl(p.promptEn, state.query)}</div>`
                 : ""
             }
           </div>
@@ -1215,7 +1215,7 @@
       return;
     }
 
-    const copyBlockBtn = e.target.closest("[data-copy-block]");
+    const copyBlockBtn = e.target.closest("button[data-copy-block]");
     if (copyBlockBtn) {
       const p = PROMPTS.find((item) => item.id === copyBlockBtn.dataset.copyBlock);
       const idx = Number(copyBlockBtn.dataset.idx);
@@ -1225,25 +1225,19 @@
       const curLang = state.blockLang[key] || "en";
       const payload = curLang === "zh" && block.contentZh ? block.contentZh : block.contentEn;
       copyText(payload, curLang === "en" ? "EN" : "");
-      const blockEl = copyBlockBtn.closest(".wb-block");
-      if (blockEl) flashPromptBlock(blockEl);
-      const actBtn = blockEl?.querySelector(`.wb-mini-btn[data-copy-block]`);
-      if (actBtn) flashButton(actBtn);
+      flashPromptBlock(copyBlockBtn.closest(".wb-block"));
+      flashButton(copyBlockBtn);
       return;
     }
 
-    const copyEl = e.target.closest("[data-copy-id]");
+    const copyEl = e.target.closest("button[data-copy-id]");
     if (copyEl) {
       const p = PROMPTS.find((item) => item.id === copyEl.getAttribute("data-copy-id"));
       if (!p) return;
       const lang = copyEl.getAttribute("data-lang") || "zh";
       const payload = lang === "en" && p.promptEn ? p.promptEn : p.promptZh;
       copyText(payload, lang === "en" ? "EN" : "");
-      if (copyEl.classList.contains("wb-btn-primary") || copyEl.classList.contains("wb-btn-ghost")) {
-        flashButton(copyEl);
-      } else if (copyEl.classList.contains("wb-prompt-btn")) {
-        flashPromptBlock(copyEl);
-      }
+      flashButton(copyEl);
       return;
     }
 

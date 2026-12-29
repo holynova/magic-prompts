@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://tools.xiaosang.cc/magic-prompts/"><strong>在线体验</strong></a> ·
   <a href="https://github.com/holynova/magic-prompts">GitHub 仓库</a> ·
-  <span>v1.3.0</span>
+  <span>v1.3.1</span>
 </p>
 
 **神奇提示词（Magic Prompts）** 收录 180 条提示词与手册笔记，另设 [最佳实践](https://tools.xiaosang.cc/magic-prompts/?section=practices) 板块，收录 16 条做法。提示词库包括 26 条收藏、68 条关注、16 条全网精选、26 篇独立的 @poteto 手册笔记和 44 条 Next Token 提示词。手册筛选还包含一条与收藏合并的笔记，共 27 篇。
@@ -25,7 +25,7 @@
 ## 核心特性
 
 - **180 条提示词与手册（含 `@poteto` 专题、Next Token 播客与 X 一线实战）** — 支持按 6 个来源（全部 / 收藏 / 关注 / 全网 / `@poteto` / 播客）、8 大场景分类、「一句话」与「★ 收藏」实时筛选，第二列仅展示短句标题、作者与日期。
-- **多段 Prompt 与原帖图解** — 既支持经典中英双语提示词点击即复制，也支持 `@poteto` 多段可复制代码块（共 36 段，支持单块切换中文/EN）、原帖配图灯箱放大与 `<details>` 原帖全文。
+- **多段 Prompt 与原帖图解** — 正文可自由选取，按 ⌘C 或 Ctrl+C 复制选中部分。点击复制按钮可复制整条提示词或当前手册段落。`@poteto` 手册的 36 个代码块可单独切换中英文，也可放大配图、展开原帖。
 - **键盘导航、深链与 Agent 友好** — 支持 `⌘K` / `/` 聚焦搜索、`↑`/`↓` 切换条目、`?id=` 与兼容 `#item-` 深链、离线 PNG 分享卡片，以及供 AI Agent 直接读取的 `llms.txt`。
 - **纯静态零依赖** — 原生 HTML / CSS / JavaScript 实现，无需打包即可运行。
 
