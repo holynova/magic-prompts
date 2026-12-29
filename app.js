@@ -1,9 +1,9 @@
-// Magic Prompts + @poteto Field Manual Workbench (v1.2.0)
+// Magic Prompts + @poteto Field Manual Workbench (v1.3.0)
 // Unified static workbench: curated prompts, engineering notes and podcast practices, 3-pane desktop /
 // bottom-sheet mobile layout, dark/light themes, local favorites, deep links (?id= & #item-),
 // multi-block copy, diagram lightbox, and Canvas QR share cards.
 (function () {
-  const APP_VERSION = "1.2.0";
+  const APP_VERSION = "1.3.0";
   const REPO_URL = "https://github.com/holynova/magic-prompts";
   const DEMO_URL = "https://tools.xiaosang.cc/magic-prompts/";
   const FAV_KEY = "magic_prompts_favs_v1";
@@ -11,6 +11,11 @@
 
   const PROMPTS = window.MAGIC_PROMPTS || [];
   const CATEGORIES = window.PROMPT_CATEGORIES || [];
+  const PRACTICES = window.BEST_PRACTICES || [];
+  const PRACTICE_CATEGORIES = window.PRACTICE_CATEGORIES || [];
+  const ENTRIES = [...PROMPTS, ...PRACTICES];
+  const entriesFor = (section) => section === "practices" ? PRACTICES : PROMPTS;
+  const sectionFor = (item) => item?.kind === "practice" ? "practices" : "prompts";
   const SOURCES = window.PROMPT_SOURCES || [
     { id: "all", label: "全部" },
     { id: "bookmark", label: "收藏" },
@@ -19,7 +24,7 @@
     { id: "poteto", label: "@poteto" },
   ];
 
-  const CAT_LABELS = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label]));
+  const CAT_LABELS = Object.fromEntries([...CATEGORIES, ...PRACTICE_CATEGORIES].map((c) => [c.id, c.label]));
 
   const SEARCH_SVG =
     '<svg class="wb-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
@@ -47,7 +52,7 @@
 
   function findPromptByIdOrAlias(rawId) {
     if (!rawId) return null;
-    return PROMPTS.find((p) => p.id === rawId || (p.aliases || []).includes(rawId)) || null;
+    return ENTRIES.find((p) => p.id === rawId || (p.aliases || []).includes(rawId)) || null;
   }
 
   function loadFavs() {
@@ -92,14 +97,17 @@
       const byHash = findPromptByIdOrAlias(hash.slice("#item-".length));
       if (byHash) return { id: byHash.id, deepLinked: true };
     }
-    return { id: PROMPTS[0] ? PROMPTS[0].id : null, deepLinked: false };
+    const section = new URLSearchParams(location.search).get("section");
+    return { id: entriesFor(section)[0]?.id, deepLinked: false };
   }
 
+  const episodeQuery = () => new URLSearchParams(location.search).get("episode") === "016" ? "#016" : "";
   const initialSelection = resolveInitialId();
 
   const state = {
     theme: initTheme(),
-    query: "",
+    section: sectionFor(findPromptByIdOrAlias(initialSelection.id)),
+    query: initialSelection.deepLinked ? "" : episodeQuery(),
     category: "all",
     source: "all",
     onlyOneLiner: false,
@@ -165,7 +173,7 @@
   function filterPrompts(opts = state) {
     const q = (opts.query || "").trim().toLowerCase();
     const favSet = opts.favs instanceof Set ? opts.favs : state.favs;
-    return PROMPTS.filter((p) => {
+    return entriesFor(opts.section ?? state.section).filter((p) => {
       if (opts.category && opts.category !== "all" && p.category !== opts.category) return false;
       if (!matchesSource(p, opts.source)) return false;
       if (opts.onlyOneLiner && !p.isOneLiner) return false;
@@ -181,7 +189,8 @@
         p.promptEn,
         p.author,
         p.sourceDetail || "",
-        p.adapted ? "整理改写" : "",
+        p.kind === "practice" ? "最佳实践 实践整理" : p.adapted ? "整理改写" : "",
+        p.example, p.check, ...(p.steps || []),
         p.why || "",
         p.originalTextEn || "",
         p.translatedTextZh || "",
@@ -333,13 +342,31 @@
     el?.focus();
   }
 
-  function syncUrlId(id) {
+  function resetFilters() {
+    Object.assign(state, { query: "", source: "all", category: "all", onlyOneLiner: false, onlyFavs: false });
+  }
+
+  function switchSection(section) {
+    resetFilters();
+    state.section = section;
+    state.selectedId = entriesFor(section)[0]?.id;
+    state.drawerOpen = false;
+    document.getElementById("wb-list").scrollTop = 0;
+    document.getElementById("wb-m-cats").scrollLeft = 0;
+    window.scrollTo(0, 0);
+  }
+
+  function syncUrlId(id, push = false) {
     try {
       const url = new URL(window.location.href);
       if (id) url.searchParams.set("id", id);
       else url.searchParams.delete("id");
+      if (state.section === "practices") url.searchParams.set("section", "practices");
+      else url.searchParams.delete("section");
+      url.searchParams.delete("episode");
       url.hash = "";
-      window.history.replaceState(null, "", url.toString());
+      if (push) history.pushState(null, "", url);
+      else history.replaceState(null, "", url);
     } catch (_) {}
   }
 
@@ -401,7 +428,9 @@
     const titleLines = wrapLines(mctx, prompt.title, innerW, 2);
 
     mctx.font = '400 26px -apple-system, "PingFang SC", sans-serif';
-    const zhLines = wrapLines(mctx, mainZh, innerW - 52, 8);
+    const zhLines = prompt.steps
+      ? prompt.steps.flatMap((step, i) => wrapLines(mctx, `${i + 1}. ${step}`, innerW - 52, 5))
+      : wrapLines(mctx, mainZh, innerW - 52, 8);
 
     let enLines = [];
     if (mainEn) {
@@ -436,7 +465,7 @@
 
     ctx.font = '600 22px -apple-system, "PingFang SC", sans-serif';
     ctx.fillStyle = isLight ? "#171614" : "#F2F2F4";
-    ctx.fillText("神奇提示词", pad + 24, y + 20);
+    ctx.fillText(prompt.steps ? "神奇提示词 · 最佳实践" : "神奇提示词", pad + 24, y + 20);
 
     const catText = CAT_LABELS[prompt.category] || "";
     ctx.font = '500 18px -apple-system, "PingFang SC", sans-serif';
@@ -563,6 +592,11 @@
   }
 
   function mountShell() {
+    const sectionsHtml = `
+      <nav class="wb-sections" aria-label="内容板块">
+        <button type="button" data-action="section" data-value="prompts">提示词 <span>${PROMPTS.length}</span></button>
+        <button type="button" data-action="section" data-value="practices">最佳实践 <span>${PRACTICES.length}</span></button>
+      </nav>`;
     const segButtonsHtml = SOURCES.map(
       (s) => `<button type="button" class="wb-seg-btn" data-action="source" data-value="${s.id}">${esc(s.label)}</button>`
     ).join("");
@@ -581,6 +615,7 @@
               <button type="button" class="wb-icon-btn" data-action="toggle-theme">${THEME_ICONS_HTML}</button>
             </div>
           </div>
+          ${sectionsHtml}
           <div class="wb-search-wrap" id="wb-m-search-wrap">
             ${SEARCH_SVG}
             <input id="search-mobile" class="wb-search" type="search" placeholder="搜索" aria-label="搜索提示词" autocomplete="off" />
@@ -605,6 +640,7 @@
             </div>
           </div>
 
+          ${sectionsHtml}
           <div class="wb-search-wrap" id="wb-d-search-wrap">
             ${SEARCH_SVG}
             <input id="search-desktop" class="wb-search" type="search" placeholder="搜索" aria-label="搜索提示词" autocomplete="off" />
@@ -646,7 +682,7 @@
           </footer>
         </aside>
 
-        <section class="wb-list-pane" aria-label="提示词列表">
+        <section class="wb-list-pane" aria-label="内容列表">
           <div class="wb-list quiet-scroll" id="wb-list">
             <span class="wb-list-indicator" id="wb-list-ind" aria-hidden="true"></span>
             <div id="wb-list-items"></div>
@@ -660,7 +696,7 @@
           </footer>
         </section>
 
-        <main class="wb-detail quiet-scroll" id="wb-detail" aria-label="提示词详情"></main>
+        <main class="wb-detail quiet-scroll" id="wb-detail" aria-label="内容详情"></main>
 
         <div class="wb-drawer" id="wb-drawer" aria-hidden="true">
           <div class="wb-drawer-backdrop" id="wb-backdrop" data-action="close-drawer"></div>
@@ -682,7 +718,7 @@
               <span class="wb-modal-title">分享卡片</span>
               <button type="button" class="wb-close-icon" data-action="close-share" aria-label="关闭">×</button>
             </div>
-            <img id="wb-share-img" class="wb-share-preview" alt="提示词分享卡片预览" />
+            <img id="wb-share-img" class="wb-share-preview" alt="分享卡片预览" />
             <div class="wb-modal-actions">
               <button type="button" class="wb-btn-primary" data-action="download-share">保存图片</button>
               <button type="button" class="wb-btn-ghost" data-action="copy-share-link">复制链接</button>
@@ -868,6 +904,7 @@
     }
     const isFav = state.favs.has(p.id);
     const hasEn = Boolean(p.promptEn);
+    const practice = p.kind === "practice";
     const isHandbookNote = Boolean(p.summaryZh);
     const starSvg = isFav
       ? STAR_SVG.replace('fill="none"', 'fill="currentColor"')
@@ -879,7 +916,7 @@
           <span>${esc(CAT_LABELS[p.category] || p.category)}</span>
           <span>·</span>
           <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.author)} · ${esc(p.date)} ↗</a>
-          ${p.adapted ? `<span>${esc(p.sourceDetail)} · 整理改写</span>` : ""}
+          ${p.adapted ? `<span>${esc(p.sourceDetail)} · ${practice ? "实践整理" : "整理改写"}</span>` : ""}
         </div>
         <div class="wb-meta-tools">
           <button type="button" class="wb-icon-btn" data-action="toggle-fav" data-id="${esc(p.id)}" aria-pressed="${isFav}" aria-label="${isFav ? "取消收藏" : "收藏"}">${starSvg}</button>
@@ -890,7 +927,7 @@
 
     // Classic Magic Prompts card (or merged bm-poteto-delusional)
     const classicHtml =
-      !isHandbookNote || p.id === "bm-poteto-delusional"
+      !practice && (!isHandbookNote || p.id === "bm-poteto-delusional")
         ? `
           <div class="wb-prompt-stack">
             <button type="button" class="wb-prompt-btn pre" data-copy-id="${esc(p.id)}" data-lang="zh" aria-label="点击复制中文提示词">${hl(p.promptZh, state.query)}</button>
@@ -932,9 +969,25 @@
         </div>`
       : "";
 
-    const refsHtml = p.externalLinks?.length
+    const practiceHtml = practice ? `
+      <section class="wb-practice">
+        <p class="wb-prose">${hl(p.scenario, state.query)}</p>
+        <h3>节目里的例子</h3>
+        <p>${hl(p.example, state.query)}</p>
+        <h3>怎么做</h3>
+        <ol>${p.steps.map(step => `<li>${hl(step, state.query)}</li>`).join("")}</ol>
+        <h3>如何判断有效</h3>
+        <p>${hl(p.check, state.query)}</p>
+      </section>` : "";
+
+    const links = p.id.startsWith("nt-016-") ? [
+      { label: practice ? "本期提示词" : "本期最佳实践", url: practice ? "?episode=016" : "?section=practices&episode=016" },
+      { label: "定位到原文", url: p.url },
+      { label: "Markdown 全文", url: "https://nexttoken.tv/weekly/016/transcript.md" },
+    ] : p.externalLinks;
+    const refsHtml = links?.length
       ? `<div class="wb-refs">
-          ${p.externalLinks
+          ${links
             .map(
               (l) =>
                 `<a class="wb-ref-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`
@@ -958,6 +1011,7 @@
       <article class="wb-detail-inner ${animateClass || ""}" data-prompt-id="${esc(p.id)}" data-category="${esc(p.category)}" data-source="${esc(p.source)}">
         ${metaRow}
         <h2 class="wb-detail-title">${hl(p.title, state.query)}</h2>
+        ${practiceHtml}
         ${handbookProseHtml}
         ${classicHtml}
         ${blocksHtml}
@@ -969,6 +1023,14 @@
   }
 
   function render() {
+    const practice = state.section === "practices";
+    const entries = entriesFor(state.section);
+    const categories = practice ? PRACTICE_CATEGORIES : CATEGORIES;
+    document.querySelectorAll('[data-action="section"]').forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.value === state.section));
+    });
+    document.getElementById("wb-one").hidden = practice;
+    if (state.query !== "#016" && episodeQuery()) syncUrlId(null);
     const items = filterPrompts(state);
     let selected = items.find((p) => p.id === state.selectedId);
     if (!selected && items.length) {
@@ -983,6 +1045,7 @@
     for (const id of ["wb-sources", "wb-m-sources"]) {
       const seg = document.getElementById(id);
       if (!seg) continue;
+      seg.hidden = practice;
       seg.querySelectorAll(".wb-seg-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-value") === state.source);
       });
@@ -994,12 +1057,12 @@
     document.getElementById("wb-one-count").textContent = `${oneCount}`;
     document.getElementById("wb-one").classList.toggle("active", state.onlyOneLiner);
 
-    const favCount = PROMPTS.filter((p) => state.favs.has(p.id)).length;
+    const favCount = entriesFor(state.section).filter((p) => state.favs.has(p.id)).length;
     document.getElementById("wb-fav-count").textContent = `${favCount}`;
     document.getElementById("wb-fav").classList.toggle("active", state.onlyFavs);
 
-    document.getElementById("wb-cats-items").innerHTML = CATEGORIES.map((c) => {
-      const cnt = PROMPTS.filter(
+    document.getElementById("wb-cats-items").innerHTML = categories.map((c) => {
+      const cnt = entries.filter(
         (p) =>
           (c.id === "all" || p.category === c.id) &&
           matchesSource(p, state.source) &&
@@ -1010,9 +1073,9 @@
     }).join("");
 
     document.getElementById("wb-m-cats").innerHTML =
-      `<button type="button" class="wb-mchip ${state.onlyOneLiner ? "active" : ""}" data-action="toggle-one">一句话</button>` +
+      (practice ? "" : `<button type="button" class="wb-mchip ${state.onlyOneLiner ? "active" : ""}" data-action="toggle-one">一句话</button>`) +
       `<button type="button" class="wb-mchip ${state.onlyFavs ? "active" : ""}" data-action="toggle-fav-filter">${favCount > 0 ? `★ ${favCount}` : "★"}</button>` +
-      CATEGORIES.map(
+      categories.map(
         (c) =>
           `<button type="button" class="wb-mchip ${state.category === c.id ? "active" : ""}" data-action="category" data-value="${c.id}">${esc(c.short)}</button>`
       ).join("");
@@ -1051,6 +1114,10 @@
 
     document.getElementById("wb-detail").innerHTML = renderDetail(selected, animClass);
     document.getElementById("wb-drawer-body").innerHTML = renderDetail(selected, "");
+    if (selChanged) {
+      document.getElementById("wb-detail").scrollTop = 0;
+      document.getElementById("wb-sheet").scrollTop = 0;
+    }
     lastSelectedId = selected ? selected.id : null;
     selectionDir = 0;
 
@@ -1058,6 +1125,8 @@
 
     for (const id of ["search-desktop", "search-mobile"]) {
       const el = document.getElementById(id);
+      el.placeholder = practice ? "搜索最佳实践" : "搜索提示词与手册";
+      el.setAttribute("aria-label", el.placeholder);
       if (el && el.value !== state.query) el.value = state.query;
     }
     for (const wrapId of ["wb-d-search-wrap", "wb-m-search-wrap"]) {
@@ -1082,7 +1151,7 @@
       render();
       return;
     }
-    const favCount = PROMPTS.filter((p) => state.favs.has(p.id)).length;
+    const favCount = entriesFor(state.section).filter((p) => state.favs.has(p.id)).length;
     const favCountEl = document.getElementById("wb-fav-count");
     if (favCountEl) favCountEl.textContent = String(favCount);
     const mobileFavChip = document.querySelector('.wb-mchip[data-action="toggle-fav-filter"]');
@@ -1110,13 +1179,12 @@
     syncListIndicator();
   });
 
-  window.addEventListener("hashchange", () => {
-    const hash = window.location.hash || "";
-    if (!hash.startsWith("#item-")) return;
-    const match = findPromptByIdOrAlias(hash.slice("#item-".length));
-    if (!match) return;
-    state.selectedId = match.id;
-    if (window.matchMedia("(max-width: 900px)").matches) state.drawerOpen = true;
+  window.addEventListener("popstate", () => {
+    const selection = resolveInitialId();
+    switchSection(sectionFor(findPromptByIdOrAlias(selection.id)));
+    state.selectedId = selection.id;
+    if (!selection.deepLinked) state.query = episodeQuery();
+    state.drawerOpen = selection.deepLinked && window.matchMedia("(max-width: 900px)").matches;
     render();
   });
 
@@ -1198,7 +1266,11 @@
     const action = act.getAttribute("data-action");
     const val = act.getAttribute("data-value");
 
-    if (action === "category") {
+    if (action === "section") {
+      if (val === state.section) return;
+      switchSection(val);
+      syncUrlId(null, true);
+    } else if (action === "category") {
       state.category = val;
       selectionDir = 0;
     } else if (action === "source") {
@@ -1247,11 +1319,7 @@
       copyText(shareUrl, "链接");
       return;
     } else if (action === "reset") {
-      state.query = "";
-      state.category = "all";
-      state.source = "all";
-      state.onlyOneLiner = false;
-      state.onlyFavs = false;
+      resetFilters();
     }
     render();
   });
@@ -1312,7 +1380,7 @@
 
   window.MagicPromptsAPI = {
     version: APP_VERSION,
-    getState: () => ({ ...state, favs: [...state.favs], total: PROMPTS.length, visible: filterPrompts(state).length }),
+    getState: () => ({ ...state, favs: [...state.favs], total: ENTRIES.length, sectionTotal: entriesFor(state.section).length, visible: filterPrompts(state).length }),
     list: (opts) => filterPrompts(opts || state),
     getById: (id) => findPromptByIdOrAlias(id),
     setTheme: (theme) => applyTheme(theme, true),
@@ -1320,11 +1388,17 @@
     select: (id) => {
       const match = findPromptByIdOrAlias(id);
       if (!match) return;
+      if (sectionFor(match) !== state.section) switchSection(sectionFor(match));
+      if (!filterPrompts(state).includes(match)) resetFilters();
       state.selectedId = match.id;
       syncUrlId(match.id);
       render();
     },
-    setFilter: ({ query, category, source, onlyOneLiner, onlyFavs } = {}) => {
+    setFilter: ({ section, query, category, source, onlyOneLiner, onlyFavs } = {}) => {
+      if (["prompts", "practices"].includes(section) && section !== state.section) {
+        switchSection(section);
+        syncUrlId(null);
+      }
       if (query !== undefined) state.query = query;
       if (category !== undefined) state.category = category;
       if (source !== undefined) state.source = source;

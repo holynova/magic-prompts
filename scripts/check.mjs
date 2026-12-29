@@ -25,6 +25,7 @@ assert.ok(html.includes("https://cloud.umami.is/script.js"), "index.html missing
 assert.ok(html.includes("./llms.txt"), "index.html missing llms.txt alternate link");
 
 const { version } = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+assert.ok(html.includes(`href="./styles.css?v=${version}"`), "Update the CSS cache version");
 for (const script of ["prompts-data.js", "app.js"]) {
   assert.ok(html.includes(`src="./${script}?v=${version}"`), `Update the cache version for ${script}`);
 }
@@ -39,7 +40,7 @@ const prompts = ctx.window.MAGIC_PROMPTS;
 assert.ok(Array.isArray(categories) && categories.length >= 8);
 assert.ok(categories.some((c) => c.id === "next-token"), "Missing next-token category");
 assert.ok(Array.isArray(sources) && sources.some((s) => s.id === "poteto") && sources.some((s) => s.id === "next-token"));
-const expectedBySource = { bookmark: 26, following: 68, last30days: 16, poteto: 26, "next-token": 28 };
+const expectedBySource = { bookmark: 26, following: 68, last30days: 16, poteto: 26, "next-token": 44 };
 assert.equal(prompts.length, Object.values(expectedBySource).reduce((sum, count) => sum + count, 0));
 for (const [source, count] of Object.entries(expectedBySource)) {
   assert.equal(prompts.filter((p) => p.source === source).length, count, `Unexpected count for ${source}`);
@@ -48,9 +49,14 @@ for (const [source, count] of Object.entries(expectedBySource)) {
 const nextTokenItems = prompts.filter((p) => p.category === "next-token");
 assert.equal(nextTokenItems.length, expectedBySource["next-token"]);
 const episode16 = nextTokenItems.filter((p) => p.id.startsWith("nt-016-"));
-assert.equal(episode16.length, 8, "Expected eight practices from Next Token #016");
-assert.equal(new Set(episode16.map((p) => p.url)).size, episode16.length);
-for (const p of episode16) {
+assert.equal(episode16.length, 24, "Expected 24 prompts from Next Token #016");
+const practices = ctx.window.BEST_PRACTICES;
+const practiceCategories = ctx.window.PRACTICE_CATEGORIES;
+assert.equal(practices.length, 16);
+assert.ok(practices.every(p => p.id.startsWith("nt-016-")));
+const episodeEntries = [...episode16, ...practices];
+assert.equal(new Set(episodeEntries.map((p) => p.url)).size, episodeEntries.length);
+for (const p of episodeEntries) {
   assert.match(p.url, /^https:\/\/nexttoken\.tv\/weekly\/016\/transcript#quote-[a-f0-9]+$/);
   assert.ok(p.adapted && p.author.includes("#016"), `Missing episode credit on ${p.id}`);
   assert.match(p.sourceDetail, /第 \d+ 章 · \d+:[0-5]\d:[0-5]\d/);
@@ -86,8 +92,17 @@ for (const p of prompts) {
   }
 }
 
-const expectedLlms = buildLlmsTxt({ categories, prompts });
+const practiceIds = new Set(practiceCategories.map(c => c.id));
+for (const p of practices) {
+  assert.ok(p.id && !seenIds.has(p.id), `Duplicate or empty id: ${p.id}`);
+  seenIds.add(p.id);
+  assert.ok(p.kind === "practice" && practiceIds.has(p.category) && p.category !== "all");
+  assert.ok(p.title && p.date && p.source === "next-token" && p.scenario && p.example && p.check);
+  assert.ok(Array.isArray(p.steps) && p.steps.length >= 2 && p.steps.every(step => step.trim()));
+  assert.ok(!p.promptZh && !p.promptEn && !p.blocks, `Unexpected prompt in practice: ${p.id}`);
+}
+const expectedLlms = buildLlmsTxt({ categories, prompts, practiceCategories, practices });
 const actualLlms = fs.readFileSync(path.join(root, "llms.txt"), "utf8");
 assert.equal(actualLlms, expectedLlms, "llms.txt is out of sync with prompts-data.js (run: pnpm run llms)");
 
-console.log(`CHECK PASSED: ${prompts.length} prompts (${potetoItems.length} @poteto, ${potetoBlocks} blocks, ${nextTokenItems.length} Next Token), assets & llms.txt verified.`);
+console.log(`CHECK PASSED: ${prompts.length} prompts and notes + ${practices.length} practices (${potetoItems.length} @poteto, ${potetoBlocks} blocks, ${nextTokenItems.length} Next Token), assets & llms.txt verified.`);

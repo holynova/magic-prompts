@@ -1,5 +1,5 @@
 // Unified Prompt, @poteto Field Manual, Next Token Podcast & X Following Dataset
-// 164 entries. The 2026-12-29 additions are adapted templates with links to their sources.
+// 180 prompts and handbook notes, plus 16 standalone practices.
 
 window.PROMPT_CATEGORIES = [
   {
@@ -115,7 +115,830 @@ window.QUICK_SCENARIOS = [
   }
 ];
 
+window.PRACTICE_CATEGORIES = [
+  {
+    "id": "all",
+    "label": "全部",
+    "short": "全部"
+  },
+  {
+    "id": "production",
+    "label": "内容制作",
+    "short": "内容制作"
+  },
+  {
+    "id": "automation",
+    "label": "自动化",
+    "short": "自动化"
+  },
+  {
+    "id": "product",
+    "label": "产品验证",
+    "short": "产品验证"
+  },
+  {
+    "id": "testing",
+    "label": "软件测试",
+    "short": "软件测试"
+  },
+  {
+    "id": "collaboration",
+    "label": "协作与分享",
+    "short": "协作与分享"
+  }
+];
+
+window.BEST_PRACTICES = [
+  {
+    "id": "nt-016-glossary",
+    "title": "让上期改过的字幕帮下期少出错",
+    "scenario": "每期都要手改同一批嘉宾名、产品名和英文缩写。",
+    "category": "production",
+    "source": "next-token",
+    "sourceDetail": "第 31 章 · 2:41:46",
+    "author": "向阳乔木 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-837c2113359b739e0741",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "向阳乔木谈到，团队把校准过的字幕积累成知识库，下期转写时就有了热词来源。",
+    "steps": [
+      "校对时顺手记下误写、正确拼法和原声时间点。人名跟嘉宾核实，产品名查官方写法。",
+      "录下一期前，按嘉宾名单和提纲挑出可能再出现的词，交给转写工具作热词。",
+      "用同一段新录音各转写一次，对照加词前后的错字，也看看普通词有没有被误替换。"
+    ],
+    "check": "旧错误减少，且没有把原本正确的同音词改错，才把这组热词留下。"
+  },
+  {
+    "id": "nt-016-handover",
+    "title": "把前几次交付变成自动化的验收标准",
+    "scenario": "准备把一整套重复工作交给 Agent 连续执行。",
+    "category": "automation",
+    "source": "next-token",
+    "sourceDetail": "第 31 章 · 2:43:04",
+    "author": "杨攀 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-0102e3dd9b3d2b4060f6",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "杨攀能尝试连续制作整期节目，靠的是前 14 期积累的素材、标准、验证脚本和交付规则。",
+    "steps": [
+      "挑一次满意的交付和一次被退回的交付，备齐当时的输入，写明哪里决定了能否发布。",
+      "把能自动判断的要求做成检查。审美、事实争议和授权问题留给具体的人确认。",
+      "让 Agent 在副本里重跑旧任务，先看它能不能拦住那份被退回的成品，再试下一次新任务。"
+    ],
+    "check": "合格样本顺利通过，失败样本停在正确步骤，并且能看出要由谁处理。"
+  },
+  {
+    "id": "nt-016-watch",
+    "title": "请同行打开电脑，演示一次真实操作",
+    "scenario": "别人分享了一套高效流程，回到自己电脑上却复现不了。",
+    "category": "collaboration",
+    "source": "next-token",
+    "sourceDetail": "第 2 章 · 0:11:38",
+    "author": "AJ · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-9cfc4b970c31c943b221",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "AJ 在线下交流时会请创作者打开电脑或手机，一起看实际的对话和做出来的页面。",
+    "steps": [
+      "先取得对方同意，挑一件可展示、已隐去私人信息的近期任务。",
+      "请对方从第一份输入做到交付，特别留意他在哪停下来、舍弃了哪版结果、又补了什么。",
+      "换成自己的材料走一遍，在第一次卡住的地方追问当时的判断依据。"
+    ],
+    "check": "自己能独立做出一个可用结果，还能指出哪一步最依赖经验。"
+  },
+  {
+    "id": "nt-016-reference",
+    "title": "先还原观察到的细节，再尝试变体",
+    "scenario": "给了很多风格词，产出的画面却一直偏离想要的感觉。",
+    "category": "production",
+    "source": "next-token",
+    "sourceDetail": "第 6 章 · 0:33:19",
+    "author": "AJ · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-a1955b306fa618cc80c6",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "AJ 会在街上拍下打动自己的场景，让 Agent 先练习还原，再尝试新方向。",
+    "steps": [
+      "从自己拍摄的素材里挑一小段，圈出最在意的光线、空间关系或动作节奏。",
+      "先做一版小样，只看它能否重现这个细节。并排比较，记下偏差出现在哪一帧或哪个位置。",
+      "保留已经对齐的部分，每次只放开一个变量做新版本。"
+    ],
+    "check": "你能说清哪一处来自原始观察，哪一处变化让作品更适合当前用途。"
+  },
+  {
+    "id": "nt-016-consent",
+    "title": "共享链接发出去之前，先换个身份看",
+    "scenario": "一份协作文档同时装着私密记录和可公开内容。",
+    "category": "collaboration",
+    "source": "next-token",
+    "sourceDetail": "第 9 章 · 0:48:43",
+    "author": "AJ · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-0008009e8fbc7387b024",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "AJ 想把旅行链接转给别人时，助手提醒他，同行者的账本也在里面，需要先征求同意。",
+    "steps": [
+      "按接收者列出可以看的内容，另建一份最少信息的公开副本。",
+      "逐项确认同行者的照片、账目和地点是否获准分享。没有答复的内容先移出副本。",
+      "用无登录窗口打开待发链接，逐个点附件、地图标记和返回入口，确认无法绕回私人资料。"
+    ],
+    "check": "陌生人能看到的范围与大家同意的范围一致，再分享链接。"
+  },
+  {
+    "id": "nt-016-screen",
+    "title": "异形大屏先做一小段实尺寸测试",
+    "scenario": "画面需要跨屏对齐，普通视频样片很难看出边缘问题。",
+    "category": "production",
+    "source": "next-token",
+    "sourceDetail": "第 16 章 · 1:24:23",
+    "author": "汗青 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-eea96807b02608d24cab",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "汗青谈到接近 12K 的舞台画面时，团队遇到了视频模型难以处理的部分，最后用代码完成了不少内容。",
+    "steps": [
+      "拿到屏幕像素图、接缝位置和播放规格，选一段跨过接缝的运动作为样本。",
+      "把必须精确定位的文字和几何运动交给代码控制，纹理素材独立制作。",
+      "按最终尺寸导出几秒，走一遍现场播放链路，再决定哪些层值得整段渲染。"
+    ],
+    "check": "跨屏运动不断裂，文字不压缝，现场设备能按目标帧率播放。"
+  },
+  {
+    "id": "nt-016-voice",
+    "title": "后期省工，保住说话人的原意",
+    "scenario": "口语转成文字后很顺，却听不出谁在说话了。",
+    "category": "production",
+    "source": "next-token",
+    "sourceDetail": "第 30 章 · 2:34:14",
+    "author": "橘子 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-b66520a04f900654b279",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "橘子谈到，团队希望把重复的后期工作交给 AI，把表达上的改进留给说话人自己。",
+    "steps": [
+      "开工前约定哪些能批量处理，例如降噪、断句、时间轴对齐。",
+      "涉及立场、犹豫、改口和玩笑的删改，回听前后两句，把会改变语义的地方交还本人。",
+      "把反复需要修补的表达记成下次录制提醒，保留这一期真实的说法。"
+    ],
+    "check": "听众从成片里听到的判断、保留意见和语气，与当时的发言相符。"
+  },
+  {
+    "id": "nt-016-one-change",
+    "title": "把一条听众反馈带到下一期",
+    "scenario": "节目每周都做，改进清单比制作时间长。",
+    "category": "production",
+    "source": "next-token",
+    "sourceDetail": "第 31 章 · 2:41:14",
+    "author": "向阳乔木 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-5f6956a9fc90e8d0b58b",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "向阳乔木回忆，第一期有人说脸太暗，第二期就调了灯光。后来观众觉得画面单一，团队又加了补充镜头。",
+    "steps": [
+      "选一条能定位到具体片段的反馈，保存原画面或短录音。",
+      "下一期试录时只调整相关变量，例如灯位。尽量用相同机位和环境留下对照。",
+      "让没参与调试的人看两段，先听他描述差异，再决定是否把新设置写进开录清单。"
+    ],
+    "check": "旁观者不经提示也能指出预期改善，并且没有引入更明显的问题。"
+  },
+  {
+    "id": "nt-016-rerun",
+    "title": "模型换代时，拿旧任务重跑一次",
+    "scenario": "新模型上线，旧流程里还留着很多补救步骤。",
+    "category": "automation",
+    "source": "next-token",
+    "sourceDetail": "第 31 章 · 2:46:10",
+    "author": "杨攀 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-7d167e2cbbcd65c2f681",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "杨攀说，团队几乎每周都调整播客制作方法，节奏跟模型版本的变化有关。",
+    "steps": [
+      "保存一份常规任务和一份过去容易失败的任务，连同旧版结果和人工耗时。",
+      "先保持流程不变试新模型，再去掉一个曾经必要的补救步骤，分别记录结果。",
+      "对照错误数、返工时间和成本。保留能恢复旧流程的配置。"
+    ],
+    "check": "两份任务都达标，而且省下的工作没有转移到另一位同事身上。"
+  },
+  {
+    "id": "nt-016-daily-use",
+    "title": "把自己的工具放进日常工作里",
+    "scenario": "新工具演示起来很顺，拿不准值不值得继续做。",
+    "category": "product",
+    "source": "next-token",
+    "sourceDetail": "第 38 章 · 3:28:09",
+    "author": "汤威（Tw93） · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-51e05c946df72a19b88f",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "汤威说，他做的许多工具先在本地用了半年到一年，感觉顺手后才公开。",
+    "steps": [
+      "选一件每周真要完成的事，把新工具设成这件事的首选入口，保留原来能用的办法。",
+      "每次切回旧工具时，立即写下当时的输入和卡住的那一步。",
+      "优先修反复导致放弃的地方，再看下次没有刻意提醒时自己会先打开哪个工具。"
+    ],
+    "check": "稳定复用比试了多少天更有意义。准备公开时，还要找不熟悉项目的人独立试一次。"
+  },
+  {
+    "id": "nt-016-coverage",
+    "title": "按不同人群补齐测试样本",
+    "scenario": "在开发机上一直正常，某些用户却反复遇到问题。",
+    "category": "testing",
+    "source": "next-token",
+    "sourceDetail": "第 40 章 · 3:38:28",
+    "author": "汤威（Tw93） · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-73cf7b609833a17ed183",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "汤威把不同国家的常用软件榜单合并，逐批扩大测试范围。这才注意到自己很少接触的游戏用户。",
+    "steps": [
+      "把经授权的汇总数据按地区、职业或使用场景分组，各取一批常用环境。",
+      "合并去重时保留组别，专门挑出在总榜靠后、在小组内却很常见的组合。",
+      "从每组取代表样本，在备用真机或隔离环境中复测。下一批从覆盖最薄弱的组开始。"
+    ],
+    "check": "能指出哪些使用场景已经实测、哪些还空着，避免用一个总数代替覆盖情况。"
+  },
+  {
+    "id": "nt-016-distribution",
+    "title": "分开观察产品吸引力和作者影响力",
+    "scenario": "每次发新产品都靠老读者捧场，很难判断陌生人能否看懂。",
+    "category": "product",
+    "source": "next-token",
+    "sourceDetail": "第 43 章 · 4:02:57",
+    "author": "汤威（Tw93） · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-3c6ca8cb4374416eb4a7",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "汤威试过暂时不借个人名气推广一款产品。他提到有人到访，但当时没有成交。",
+    "steps": [
+      "保留必要的运营者信息，让产品页靠任务示例说明用途，先记录自然到访者的行为。",
+      "再从个人渠道分享，给不同入口单独做标记。保持产品版本、价格和页面一致。",
+      "分别看访问、完成第一次任务和付费的人数，找出差距从哪一步开始。"
+    ],
+    "check": "样本少或受众差异大时，把结果当作下一次访谈的线索，别直接归因给个人品牌。"
+  },
+  {
+    "id": "nt-016-incident",
+    "title": "一次故障，留下一条会失败的测试",
+    "scenario": "同一种错误换个文件或输入就又出现了。",
+    "category": "testing",
+    "source": "next-token",
+    "sourceDetail": "第 45 章 · 4:16:27",
+    "author": "汤威（Tw93） · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-450eafd9220b5263a32b",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "汤威介绍 Mole 的自动化检查时提到，危险操作和内存占用等测试来自一次次实际遇到的问题。",
+    "steps": [
+      "用脱敏副本缩小复现范围，保留引发错误的最少条件。",
+      "先在旧版本运行测试，确认它确实会抓到这次故障。再加一个相近但应当正常通过的样本。",
+      "修复后重跑两者，把它们放进以后每次相关改动都要运行的检查。"
+    ],
+    "check": "旧版能复现，新版能通过，正常样本没有因修复被误拦。"
+  },
+  {
+    "id": "nt-016-reply",
+    "title": "用亲手改过的回复校准助手",
+    "scenario": "助手能回答常见问题，却总在语气或承诺上拿捏不准。",
+    "category": "automation",
+    "source": "next-token",
+    "sourceDetail": "第 45 章 · 4:17:26",
+    "author": "汤威（Tw93） · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-5c5c5a9f3cc6630c02ab",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "汤威发现有些自动回复太啰嗦，会亲自改写，再让助手从这次修改中学习。",
+    "steps": [
+      "在发送前保留脱敏初稿和人工定稿，标出删掉了哪句、为什么删。",
+      "每次只归纳一条可观察的规则，例如没有确定日期就不承诺上线时间。",
+      "拿另一条相似的旧问题试写，再找一条需要详细解释的反例，检查助手是否过度简化。"
+    ],
+    "check": "新回复能守住承诺边界，同时保留解决问题需要的细节。"
+  },
+  {
+    "id": "nt-016-demand",
+    "title": "写代码前，先发一个能让人回应的例子",
+    "scenario": "手上有产品想法，却不知道谁真的会用。",
+    "category": "product",
+    "source": "next-token",
+    "sourceDetail": "第 59 章 · 5:28:43",
+    "author": "阴明 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-23a744d200594f7b9818",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "阴明把公开写作当成低投入了解需求的方式，也把持续交流看作建立信任的过程。",
+    "steps": [
+      "用一份自己的真实材料展示处理前后差别，说明目前做到哪一步。",
+      "请有同样问题的人描述上一次怎么解决、耗时多久，愿意的话提供一份脱敏样本。",
+      "用手工方式帮一位回应者完成一次，过几天再看他是否带着新任务回来。"
+    ],
+    "check": "能收集到真实输入和重复使用的理由，才值得为这一步投入自动化开发。"
+  },
+  {
+    "id": "nt-016-group",
+    "title": "按对话质量决定小群要不要扩",
+    "scenario": "社群人数一直涨，愿意讲失败经历的人却越来越少。",
+    "category": "collaboration",
+    "source": "next-token",
+    "sourceDetail": "第 60 章 · 5:35:37",
+    "author": "向阳乔木 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-1e72360804db1f83781a",
+    "tags": [
+      "NextToken",
+      "播客",
+      "最佳实践"
+    ],
+    "adapted": true,
+    "kind": "practice",
+    "example": "向阳乔木观察到，群太大时大家放不开，太小时又很难持续聊起来。",
+    "steps": [
+      "围绕同一个具体问题组一小桌人，约好哪些内容可以外传。",
+      "先观察几次讨论，记下谁提出真实难题、谁愿意接话，以及上次的建议有没有后续。",
+      "没人能回应时定向邀请有经验的人。熟人开始沉默时先分成小组试一次。"
+    ],
+    "check": "成员愿意带着真实问题回来，也有人能接着上次的讨论往下聊。"
+  }
+];
+
 window.MAGIC_PROMPTS = [
+  {
+    "id": "nt-016-rewind",
+    "title": "回到决策当天，再选一次",
+    "scenario": "复盘一次结果出乎意料的产品决策时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 35 章 · 3:10:45",
+    "author": "庄明浩 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-0d156e31ca21fc374835",
+    "tags": [
+      "NextToken",
+      "播客",
+      "复盘",
+      "决策",
+      "后见之明"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "把时间停在【决策日】。只用我提供的材料中当时已知的信息，列出两个可行选择、各自押注的前提，以及当时能观察到的反对证据。给出你的选择，说明什么新信号会让你改主意。\n先停在这里。等我提供后续结果，再对照当初的前提，区分当时漏看的线索和事后才出现的变量。",
+    "promptEn": "",
+    "why": "把后续结果留到第二轮，才容易看出当时究竟漏掉了什么。"
+  },
+  {
+    "id": "nt-016-launch-kit",
+    "title": "同一部作品，做三种宣发稿",
+    "scenario": "系列作品即将上线，需要跨渠道发布时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 2 章 · 0:13:27",
+    "author": "AJ · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-3777e2ffd75f003995c4",
+    "tags": [
+      "NextToken",
+      "播客",
+      "多语言",
+      "海报",
+      "公众号",
+      "发布"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "根据【作品简介、集目、署名和观看地址】先列一张事实表。再给出三份可排版的稿件：面向【语言清单】的海报短句、能逐集浏览的网页文案、适合手机竖读的公众号长图分屏稿。\n每份都要让第一次看到的人知道从哪一集开始看。最后逐份核对人名、集数和入口，缺译名的地方留给我确认。",
+    "promptEn": "",
+    "why": "海报要留下印象，网页要方便选集，长图要让人一路读到观看入口。三份稿子可以共用同一份事实表。"
+  },
+  {
+    "id": "nt-016-hobby-map",
+    "title": "把爱好笔记做成一张探索地图",
+    "scenario": "有一批潜点、观鸟点或拍摄地记录，想决定下次去哪时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 5 章 · 0:27:47",
+    "author": "AJ · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-134b928a7b098c343af5",
+    "tags": [
+      "NextToken",
+      "播客",
+      "兴趣",
+      "地图",
+      "探索",
+      "潜水"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "读我的【地点记录】，设计一张可以按“我想看到什么”反查地点的探索地图。先挑三个差异明显的地点，做出能筛选、点开看详情的最小样例。\n卡片分开写亲眼见到的、资料里提到的和还没确认的。每项标注记录日期与出处，缺坐标就列入待定位清单，敏感位置只展示大致区域。",
+    "promptEn": "",
+    "why": "从一次真实的出行选择开始，就能发现哪些字段值得继续补录。"
+  },
+  {
+    "id": "nt-016-travel-split",
+    "title": "一叠小票，分出私账和公开攻略",
+    "scenario": "多人旅行结束后，需要对账又想分享路线时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 9 章 · 0:48:25",
+    "author": "AJ · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-238916d3465a71161f29",
+    "tags": [
+      "NextToken",
+      "播客",
+      "旅行",
+      "记账",
+      "隐私"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "用我提供的小票和照片时间整理每天的行程，合并同一笔消费的重复照片。交付两份独立草稿。\n同行人账本列付款人、金额、币种、参与人和凭证编号。参与人不明的支出先别均摊。公开攻略只写可公开的店名、顺序和体验，移除姓名、票据、住址与精确行程时间。列出还需谁同意的内容，先不要发布。",
+    "promptEn": "",
+    "why": "对账需要能追溯到凭证，分享路线只需保留读者用得上的信息。"
+  },
+  {
+    "id": "nt-016-museum",
+    "title": "把过期教程改成一部工具小史",
+    "scenario": "旧知识库混着不同版本的教程时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 12 章 · 1:03:03",
+    "author": "AJ · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-e6c7e4737d10cd7163cc",
+    "tags": [
+      "NextToken",
+      "播客",
+      "知识库",
+      "历史",
+      "版本"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "选出知识库里反复被解决的一个问题。按发布日期排出历次解法，每个阶段展示一篇代表笔记，注明当时的工具限制、为此多做的步骤，以及哪次变化让这一步失去作用。\n把仍可复用的方法单列，附原文链接。没有版本证据的条目标为待考，保留原文件。",
+    "promptEn": "",
+    "why": "教程即使失去操作价值，也能解释团队为什么曾经需要那些复杂步骤。"
+  },
+  {
+    "id": "nt-016-interview",
+    "title": "给访谈准备能跳着问的提纲",
+    "scenario": "想让对谈有准备，又能顺着现场回答往下聊时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 14 章 · 1:09:44",
+    "author": "歸藏 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-d7ed48ac494baa349f16",
+    "tags": [
+      "NextToken",
+      "播客",
+      "访谈",
+      "提纲",
+      "追问"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "根据【嘉宾作品和公开发言】，找出我和嘉宾都有亲身经验、判断却可能不同的一件事。用一个具体作品开场，写三张可以交换顺序的问题卡。\n每张写一个短问题、一条有出处的线索，以及嘉宾同意或反对时各一个追问。标出哪些问题一旦前面聊过就可以跳过。别替嘉宾预写答案。",
+    "promptEn": "",
+    "why": "手上有可核对的作品和追问，主持人就能顺着回答走。"
+  },
+  {
+    "id": "nt-016-workstation",
+    "title": "找出最值得自己搭的那段工具",
+    "scenario": "创作时在几个平台间反复搬运素材时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 20 章 · 1:38:55",
+    "author": "汗青 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-f3567b5221e8c7d7fce1",
+    "tags": [
+      "NextToken",
+      "播客",
+      "工作站",
+      "API",
+      "创作"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "这是我完成一次【创作任务】的操作记录。按素材流向列出每次导出、改名、上传和重填参数的地方，估算一周重复多少次。\n只挑最费事的一段，画出单屏工作台的输入、预览、人工选择和输出。标出已有 API、待查能力和必须保留的手工入口。用一次真实任务说明能省掉哪几步。",
+    "promptEn": "",
+    "why": "先看重复搬运的成本，能让自建工具的第一版小到足以试用。"
+  },
+  {
+    "id": "nt-016-red-lines",
+    "title": "给长期项目写一页「不做清单」",
+    "scenario": "一个新机会可能改变角色设定或产品方向时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 24 章 · 2:06:04",
+    "author": "杨攀 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-7e5640f08506d4af57cf",
+    "tags": [
+      "NextToken",
+      "播客",
+      "边界",
+      "IP",
+      "取舍"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "读【项目设定、过往作品和新提案】，找出三条最值得守住的边界。每条写清保护的体验、一个有诱惑力却会越界的请求、一个仍能满足需求的替代做法。\n用新提案逐条试判。区分已有明文约定和你从作品里推测的偏好，把需要我拍板的地方空出来。",
+    "promptEn": "",
+    "why": "具体的反例能让团队发现，大家对同一个角色或产品的理解差在哪里。"
+  },
+  {
+    "id": "nt-016-weekly-three",
+    "title": "一周的新闻，只挑三件深聊",
+    "scenario": "准备周播、周报或小组讨论时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 30 章 · 2:40:18",
+    "author": "橘子 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-c3f0ebd9ab21479b5707",
+    "tags": [
+      "NextToken",
+      "播客",
+      "选题",
+      "周报",
+      "播客"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "把这周的素材按同一件事合并，保留一手出处。最多选三个值得深入讨论的题，每题写明这周发生了什么变化、我们有什么亲历、哪一点可能出现分歧，以及一个能引出具体例子的开场问题。\n剩下的分成一句带过和暂缓两组。只有热度、没有新材料的题不要凑数。",
+    "promptEn": "",
+    "why": "把能聊出亲历和分歧的题目留在桌上，才有时间把一件事说透。"
+  },
+  {
+    "id": "nt-016-forecast-ledger",
+    "title": "拿这个季度的材料，给上季判断打分",
+    "scenario": "按季度复查旧判断时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 37 章 · 3:25:30",
+    "author": "庄明浩 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-3e47f04df5de717802b4",
+    "tags": [
+      "NextToken",
+      "播客",
+      "季度总结",
+      "预测",
+      "证据"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "从上季总结中逐字摘出可以被证伪的判断，保留原文日期和当初给出的理由。再用本季笔记逐条找支持和反对的证据，附文件名或页码。\n分成仍成立、已推翻、尚不能判定三组。挑出最值得改的一条，解释哪个前提变了，并写下下季度要观察的一个信号。",
+    "promptEn": "",
+    "why": "冻结旧判断能防止复盘时无意中改写自己原来的预测。"
+  },
+  {
+    "id": "nt-016-shelf",
+    "title": "把书封和瓶身的排版用到界面上",
+    "scenario": "界面层级模糊，又不想只对着同类产品找灵感时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 44 章 · 4:06:19",
+    "author": "汤威（Tw93） · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-4d78168df9d552ab388b",
+    "tags": [
+      "NextToken",
+      "播客",
+      "设计",
+      "书封",
+      "排版",
+      "UI"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "对照我拍的【书封或洗护瓶】和【界面截图】，按视线顺序说出第一眼、第二眼、凑近后分别读到了什么。指出字重、留白、颜色或单字标签如何引导这个顺序。\n选一条规律，用我现有的文案重排一个界面。给出具体字号和间距，保留完整的操作名称。最后说出缩到手机宽度时最先需要检查什么。",
+    "promptEn": "",
+    "why": "实物包装要让人迅速分辨用途。把这种阅读顺序移到界面上，比直接借用图案更有用。"
+  },
+  {
+    "id": "nt-016-title-cut",
+    "title": "给塞满关键词的标题做减法",
+    "scenario": "多人协作把每个卖点都写进了标题时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 53 章 · 4:53:27",
+    "author": "杨攀 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-24652eacc56d3791a4d4",
+    "tags": [
+      "NextToken",
+      "播客",
+      "标题",
+      "编辑",
+      "删减"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "对照【标题草稿】和【正文】，圈出标题里最值得读者点开的一个问题，指出正文在哪里兑现了它。给出保留原口吻的一版和更短的一版，每版只承诺一件事。\n列出删掉的关键词，把仍有检索价值的放进简介或章节名。正文没回答的悬念直接撤掉。",
+    "promptEn": "",
+    "why": "被移到简介里的词仍能被搜到，主标题则可以把一个意思讲清楚。"
+  },
+  {
+    "id": "nt-016-community-pilot",
+    "title": "设计一个听友能一起维护的小实验",
+    "scenario": "想测试小社群是否愿意持续共创时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 56 章 · 5:04:36",
+    "author": "阴明 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-791a685cadb6dbe8ef8d",
+    "tags": [
+      "NextToken",
+      "播客",
+      "社群",
+      "共创",
+      "听友"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "从这批已获授权的社群素材里挑一个成员都懂的梗，设计一周内能试玩的小活动。写出新人第一分钟能做什么、老成员明天为什么回来，以及一次反馈怎样变成下一轮内容。\n列出成员可直接改动、需管理员确认和不能公开的部分。给出继续或停止的观察依据，区分回来参与的人和只点开过的人。",
+    "promptEn": "",
+    "why": "先观察有没有人愿意回来贡献一次修改，才能判断共同维护的设想是否可行。"
+  },
+  {
+    "id": "nt-016-long-topic",
+    "title": "从旧文章找出自己能写很久的题",
+    "scenario": "打算长期创作，却总被热点牵着走时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 61 章 · 5:40:13",
+    "author": "向阳乔木 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-5bb36775a6d74b9ddead",
+    "tags": [
+      "NextToken",
+      "播客",
+      "兴趣",
+      "创作",
+      "定位"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "读我过去一年的文章和随手笔记，找出即使阅读量低、没人催我也反复记录的主题。每个候选列三处不同日期的证据，区分亲身实践和转述新闻。\n选一个足够具体、我能继续亲手做的题，给出下一篇的观察任务。如果缺少阅读量或动机信息，直接问我，别替我猜。",
+    "promptEn": "",
+    "why": "一个人持续记录的小事，往往比他给自己写的职业标签更能说明下一篇写什么。"
+  },
+  {
+    "id": "nt-016-overnight",
+    "title": "给夜间任务留一张早晨决策单",
+    "scenario": "睡前想交给 Agent 一件可独立验证的工作时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 62 章 · 5:41:25",
+    "author": "橘子 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-9b60e77a0cdc9bee5f21",
+    "tags": [
+      "NextToken",
+      "播客",
+      "自动化",
+      "夜间",
+      "交接"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "今晚只处理【任务】，可用范围是【资料和工作目录】，上限是【时间或费用】。先记下起点，按可独立验证的小步推进，每步保存产物和检查结果。遇到权限不足、需要对外发送或不可撤销的动作就停在草稿。\n明早交给我一页交接单：先列最需要我决定的事和各选项的代价，再列已验证的结果、失败尝试、文件位置和恢复工作的第一步。",
+    "promptEn": "",
+    "why": "事先定义醒来后要看的证据，可以少翻一晚上积累的运行日志。"
+  },
+  {
+    "id": "nt-016-late-outline",
+    "title": "把年终稿里最容易过时的部分留到最后",
+    "scenario": "发布前还有一周，行业消息仍在变化时",
+    "category": "next-token",
+    "source": "next-token",
+    "sourceDetail": "第 28 章 · 2:25:46",
+    "author": "庄明浩 · Next Token #016",
+    "date": "2026-12-28",
+    "url": "https://nexttoken.tv/weekly/016/transcript#quote-98af59f81b7b7d5086f5",
+    "tags": [
+      "NextToken",
+      "播客",
+      "年终总结",
+      "时效",
+      "演讲"
+    ],
+    "adapted": true,
+    "isOneLiner": false,
+    "originalLang": "zh",
+    "promptZh": "根据【已有材料】和【交稿日】做一份能分两次完成的演讲大纲。把已经发生的故事与仍可能变化的排名、数字、结论分开。先写稳定段落，给每个待定处留下占位、核对来源和最晚核对时间。\n模拟交稿前一天出现一条相反消息，指出必须改动的段落，并给出即使查不到新数据也成立的收尾。",
+    "promptEn": "",
+    "why": "把依赖最新消息的结论集中起来，临近交稿时就能只重查真正会变的地方。"
+  },
   {
     "id": "fl-kubai-list-return",
     "title": "别让无限滚动把页脚挤跑",

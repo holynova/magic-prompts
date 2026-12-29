@@ -6,11 +6,11 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export function buildLlmsTxt(data) {
-  const { categories, prompts } = data;
+  const { categories, prompts, practiceCategories, practices } = data;
   const lines = [
     "# 神奇提示词 · Magic Prompts + @poteto Field Manual",
     "",
-    `> Curated bilingual workbench of ${prompts.length} high-leverage AI prompts and @poteto engineering field notes.`,
+    `> Curated bilingual workbench of ${prompts.length} high-leverage AI prompts and @poteto engineering field notes, plus ${practices.length} standalone best practices.`,
     "> Includes verbatim English prompts, natural Chinese translations, multi-block pstack/verification workflows, and original diagrams.",
     "",
     "## Categories",
@@ -48,6 +48,22 @@ export function buildLlmsTxt(data) {
     lines.push("");
   }
 
+  lines.push("## 最佳实践 · Best practices", "", "https://tools.xiaosang.cc/magic-prompts/?section=practices", "");
+  const labels = new Map(practiceCategories.map(c => [c.id, c.label]));
+  for (const p of practices) {
+    lines.push(
+      `### ${p.title}`,
+      `- ID: \`${p.id}\` | Category: ${labels.get(p.category)} | Source: ${p.author} | Date: ${p.date}`,
+      `- URL: https://tools.xiaosang.cc/magic-prompts/?id=${p.id}`,
+      `- Reference: ${p.url} · ${p.sourceDetail}`,
+      `- 适用场景　${p.scenario}`,
+      `- 节目实例　${p.example}`,
+      "", "#### 操作步骤（整理）", "",
+      ...p.steps.map((step, i) => `${i + 1}. ${step}`),
+      "", `**如何判断有效**　${p.check}`, ""
+    );
+  }
+
   return lines.join("\n");
 }
 
@@ -57,7 +73,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const content = buildLlmsTxt({
     categories: ctx.window.PROMPT_CATEGORIES,
     prompts: ctx.window.MAGIC_PROMPTS,
+    practiceCategories: ctx.window.PRACTICE_CATEGORIES,
+    practices: ctx.window.BEST_PRACTICES,
   });
   fs.writeFileSync(path.join(root, "llms.txt"), content, "utf8");
-  console.log(`Generated llms.txt for ${ctx.window.MAGIC_PROMPTS.length} items.`);
+  console.log(`Generated llms.txt for ${ctx.window.MAGIC_PROMPTS.length + ctx.window.BEST_PRACTICES.length} items.`);
 }
