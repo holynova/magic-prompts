@@ -23,9 +23,14 @@
 - Adapted template · 第 35 章 · 3:10:45
 - Scenario: 复盘一次结果出乎意料的产品决策时
 
+#### 第一轮：停在决策当天做判断
 ```text
-把时间停在【决策日】。只用我提供的材料中当时已知的信息，列出两个可行选择、各自押注的前提，以及当时能观察到的反对证据。给出你的选择，说明什么新信号会让你改主意。
-先停在这里。等我提供后续结果，再对照当初的前提，区分当时漏看的线索和事后才出现的变量。
+把时间停在【决策日】。只用我提供的材料中当时已知的信息，列出两个可行选择、各自押注的前提，以及当时能观察到的反对证据。给出你的选择，说明什么新信号会让你改主意。先停在这里，等我提供后续结果。
+```
+
+#### 第二轮：揭晓结果后对照复盘
+```text
+这是后续结果：【填写后续结果】。请对照你刚才押注的前提，区分当时漏看的线索和事后才出现的变量。
 ```
 
 - Note: 把后续结果留到第二轮，才容易看出当时究竟漏掉了什么。
@@ -1379,9 +1384,14 @@ Make this site's web fonts load faster without changing how anything looks. Don'
 - Reference: https://x.com/Tao100086/status/2133131239137956350
 - Scenario: 怕 AI 理解歪了需求，或在同一个坑里连续修两次都不过时
 
+#### 1. 动手前：先复述目标
 ```text
-1. 动手前：请用你自己的话复述一下，你认为我的目标是什么，我想解决的又是什么问题。
-2. 卡住时：如果两次或更多次修复都依赖同一个前提，又都没通过同一项检查，先怀疑那个前提，别只盯着修复方案。
+请用你自己的话复述一下，你认为我的目标是什么，我想解决的又是什么问题。
+```
+
+#### 2. 卡住时：连续失败就怀疑前提
+```text
+如果两次或更多次修复都依赖同一个前提，又都没通过同一项检查，先怀疑那个前提，别只盯着修复方案。
 ```
 
 - Note: 第一句防需求偏差，第二句专治 AI 在错误假设上死磕打补丁。
@@ -1404,9 +1414,14 @@ Make this site's web fonts load faster without changing how anything looks. Don'
 - Reference: https://x.com/ianneo_ai/status/2133847947775541327
 - Scenario: AI 默认到处弹“确定删除吗”弹窗，或 AI 输入框引用杂乱时
 
+#### 可逆操作：用撤销条代替确认弹窗
 ```text
-• 可逆操作（归档、移除等）不要弹确认框，改用“可撤销提示（Undo Toast）”：先立即执行，底部挂 5 秒撤销条；仅不可逆破坏性操作才用确认弹窗。
-• AI 输入框把引用的文件、图片、链接拎到输入框上方做成可点叉删除的“上下文标签”，下方只留核心指令。
+可逆操作（归档、移除等）不要弹确认框，改用“可撤销提示（Undo Toast）”：先立即执行，底部挂 5 秒撤销条；仅不可逆破坏性操作才用确认弹窗。
+```
+
+#### AI 输入框：把引用资料拎成上下文标签
+```text
+AI 输入框把引用的文件、图片、链接拎到输入框上方做成可点叉删除的“上下文标签”，下方只留核心指令。
 ```
 
 - Note: 准确叫出设计专业词汇，往往比写三百字描述更能让 AI 一次做出优雅交互。
@@ -1659,17 +1674,26 @@ Add one of these signature effects: glass shatter (click breaks page to reveal n
 - Reference: https://adventuresinclaude.ai/
 - Scenario: 提交前想独立盲审代码，或模型把技术选型甩锅回给你时
 
+#### 独立盲审（Fresh eyes） (Review with fresh eyes)
 ```text
-• 用“全新视角（Fresh eyes）”审查：提交前拉起一个无历史上下文偏见的独立子代理重审改动。
-• 别把选择权甩回给我：列出各方案的优缺点（Pro/Con）权衡，自主选出最优解并直接实现。
-• 【写入 CLAUDE.md】如果你缺少必要的数据、上下文或需求，先停下来问我，不要盲目写代码或直接交差。
+Review with fresh eyes (spawn a clean-context reviewer with zero prior bias before commit).
 ```
 
+> 中文对照：用“全新视角（Fresh eyes）”审查：提交前拉起一个无历史上下文偏见的独立子代理重审改动。
+
+#### 列出权衡并直接拍板实现 (Pick the best option and implement)
 ```text
-• Review with fresh eyes (spawn a clean-context reviewer with zero prior bias before commit).
-• Don't punt the decision to me — list the Pro/Con trade-offs, pick the best option, and implement it.
-• [CLAUDE.md] If you are missing data, context, or requirements from me, stop and ask before you code or finish.
+Don't punt the decision to me — list the Pro/Con trade-offs, pick the best option, and implement it.
 ```
+
+> 中文对照：别把选择权甩回给我：列出各方案的优缺点（Pro/Con）权衡，自主选出最优解并直接实现。
+
+#### 缺信息先问（写入 CLAUDE.md） (Stop and ask (CLAUDE.md))
+```text
+If you are missing data, context, or requirements from me, stop and ask before you code or finish.
+```
+
+> 中文对照：如果你缺少必要的数据、上下文或需求，先停下来问我，不要盲目写代码或直接交差。
 
 - Note: 三个极短的 Agent 行为开关：强制独立复核、强制自主拍板、缺信息强制停下提问。
 
@@ -1853,14 +1877,19 @@ Once this is done:
 - Summary (ZH): 先让 Agent 找出应用里隐藏的隐式状态机，接着按子系统逐一生成形式化验证模型（如 TLA+），再用 `/statechart` 画成人类一眼能看懂的状态流转图，把隐藏的边界状态和死角直接摊在眼前。
 - Summary (EN): Pair 'find all implicit state machines in my app' with modeling each subsystem formally and visualizing user flows as statecharts so edge-case bugs jump off the page.
 
-#### 两步状态机审计与建模组合 Prompt (2-Step State Machine Discovery & Modeling Prompt)
+#### 第一步：找出所有隐式状态机 (Step 1: Find implicit state machines)
 ```text
-Step 1: Find all of the implicit state machines in my app and list every state, event, and transition.
-Step 2: Use /create-formal-verification-skill to model these state machines (e.g. TLA+), one skill per subsystem, and use /statechart to visualize my most important user flows and highlight unreachable or broken states.
+Find all of the implicit state machines in my app and list every state, event, and transition.
 ```
 
-> 中文对照：第一步：找出我应用里所有的隐式状态机，列出每个状态、触发事件与状态转移。
-第二步：为每个关键子系统建立形式化验证模型（如 TLA+），并画出核心用户流程的状态图（Statechart），标出不可达状态、死锁或竞争条件漏洞。
+> 中文对照：找出我应用里所有的隐式状态机，列出每个状态、触发事件与状态转移。
+
+#### 第二步：形式化建模并画状态图 (Step 2: Formal model & statechart)
+```text
+Use /create-formal-verification-skill to model these state machines (e.g. TLA+), one skill per subsystem, and use /statechart to visualize my most important user flows and highlight unreachable or broken states.
+```
+
+> 中文对照：为每个关键子系统建立形式化验证模型（如 TLA+），并画出核心用户流程的状态图（Statechart），标出不可达状态、死锁或竞争条件漏洞。
 
 ### 把复杂要求浓缩成一段规格书 (High-Density Spec Prompt Example: Synthesizing Game Audio Live in AudioWorklet)
 - ID: `2119313623155888626` | Category: `agent-workflow` | Source: `poteto` | Author: @poteto | Date: 2026-11-08
@@ -1946,20 +1975,19 @@ node .cursor/skills/verify-app/control-app.mjs snapshot
 ## 已知坑点（Gotchas）
 记录权限门控、焦点丢失恢复方法等注意事项。
 
-#### 带视频/截图自证的新功能 & 性能优化 Prompt (Feature & Perf Prompts with Verification Proof)
+#### 新功能开发 + 实测自证 Prompt (Build feature with proof)
 ```text
-# Build feature with proof
 /poteto-mode build <description of feature, any useful context>. use /control-app to verify your changes and show me a video and screenshots as proof
+```
 
-# Perf optimization with trace & swarm
+> 中文对照：使用严谨模式实现 <功能描述与上下文>。用应用验证工具实测改动，并把操作视频和截图作为证据展示给我。
+
+#### 性能优化 + Trace 对比 Prompt (Perf optimization with trace & swarm)
+```text
 spawn a cloud agent to use /poteto-mode to improve the initial loading time of our app. first use /control-app to take a trace of the status quo, and identify opportunities for improvement. then do a targeted fix and use /control-app + a /swarm to confirm the win
 ```
 
-> 中文对照：# 新功能开发+自证
-使用严谨模式实现 <功能描述与上下文>。用应用验证工具实测改动，并把操作视频和截图作为证据展示给我。
-
-# 性能优化+Trace 对比
-启动后台 Agent 改进应用首屏加载耗时：先采集当前基线性能 Trace 并定位瓶颈；做针对性修复后，再次采集 Trace 并多次复测以证实收益。
+> 中文对照：启动后台 Agent 改进应用首屏加载耗时：先采集当前基线性能 Trace 并定位瓶颈；做针对性修复后，再次采集 Trace 并多次复测以证实收益。
 
 ### 代码和自动检查比文档更靠谱 (The Inverse Pyramid of Agent Trust: Codebase > Static Analysis > Prose > Human Review)
 - ID: `2111133080526495985` | Category: `verify-debug` | Source: `poteto` | Author: @poteto | Date: 2026-10-16
@@ -2362,11 +2390,13 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 - Reference: https://nexttoken.tv/weekly/015/transcript
 - Scenario: 跨行做网页、游戏或视频剪辑，觉得效果不对劲却说不出专业词来精准调动模型时
 
+#### 第一步：100 个行业黑话速通（武装咒语词库）
 ```text
-【第一步：100 个行业黑话速通（武装咒语词库）】
 我要进入 [目标领域，如：网页交互 / 平台跳跃游戏手感 / 综艺风剪辑]，请整理该领域最核心、最能精准调动专业效果的 100 个专业术语/行业黑话（如游戏里的 Coyote Time 土狼时间、剪辑里的花字与节奏反转），按维度分类，每个词配一句大白话解释和适用场景，做成可检索的网页卡片供我速查。
+```
 
-【第二步：标杆产品精准锚定（替代空泛的“做最好”）】
+#### 第二步：标杆产品精准锚定（替代空泛的“做最好”）
+```text
 接下来我要做 [具体产品]，请重点对标行业体验最顶尖的 2–3 个标杆：[标杆 A] 和 [标杆 B]（如做阅读器对标 iBooks、Readwise）。先拆解它们的核心交互与细节标准，再结合以上专业术语将作品对齐到这一水准。
 ```
 
@@ -2422,16 +2452,19 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 - Reference: https://nexttoken.tv/weekly/013/transcript
 - Scenario: 开发中大型功能，既想吃满顶级模型的架构品味，又想控制 Token 成本和执行速度时
 
+#### 1. 规划阶段（最强推理 / 审美模型，纯对话极省 Token）
 ```text
-【三阶段多模型协作分工】
-1. 规划阶段（最强推理/审美模型，纯对话极省 Token）：
-「我们要实现 [目标功能]，先不要写大段代码。请和我对齐产品思路、边界与潜在隐患，最终输出一份结构清晰、可直接交给执行模型落地的 Plan 文档。」
+我们要实现 [目标功能]，先不要写大段代码。请和我对齐产品思路、边界与潜在隐患，最终输出一份结构清晰、可直接交给执行模型落地的 Plan 文档。
+```
 
-2. 执行阶段（高性价比 / 高速度 / 强服从“工兵”模型）：
-「严格按这份 Plan 文档逐步实现代码，不擅自删减需求、不偷懒，完成后自测跑通。」
+#### 2. 执行阶段（高性价比 / 高速度 / 强服从模型）
+```text
+严格按这份 Plan 文档逐步实现代码，不擅自删减需求、不偷懒，完成后自测跑通。
+```
 
-3. 核验阶段（强工程力审查模型）：
-「对照最初的 Plan 逐项审查本次改动，重点排查逻辑 Bug、架构退化与边界遗漏，直接给出精确修复。」
+#### 3. 核验阶段（强工程力审查模型）
+```text
+对照最初的 Plan 逐项审查本次改动，重点排查逻辑 Bug、架构退化与边界遗漏，直接给出精确修复。
 ```
 
 - Note: 四位主理人在 #013 总结的帕累托最优实践：顶级模型纯聊天定 Plan 消耗极少却决定了天花板；把重体力编码交给便宜、快速、不偷懒的执行模型，最后由强工程模型核验兜底，质量与成本兼得。
@@ -2491,17 +2524,13 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 - Scenario: 做产品脑爆需要多元尖锐视角，或在设计 Multi-Agent 时纠结要不要让多个 Bot 群聊干活时
 
 ```text
-【脑爆阶段：直接点名公认经典人设，免写冗长人设描述】
 请分别以以下几位经典人物的视角，对我的方案 [简述想法] 做一轮尖锐圆桌挑刺（每人给 3 条最核心的盲区或增量建议，不客套）：
 - 产品极简与审美视角：Steve Jobs
 - 技术架构与工程上限视角：Jeff Dean
 - 品牌定位与传播视角：《广告狂人》Don Draper / 《穿普拉达的女王》Miranda
-
-【执行铁律】
-脑爆收束后立刻解散多角色，把最终方案交给「单个主 Agent」端到端交付；绝不让多 Agent 开会互改内耗 Token，拆分子 Bot 的唯一理由是后台异步并发。
 ```
 
-- Note: 公认真实/影视人物的特质已沉淀在模型权重里，点名即可零成本激活犀利视角；但正如橘子吐槽的“人类在 AI Native，Agent 却在 Human Native”，多角色干活只会复刻组织内耗，执行必须单人闭环。
+- Note: 公认真实/影视人物的特质已沉淀在模型权重里，点名即可零成本激活犀利视角。执行铁律：脑爆收束后立刻解散多角色，把最终方案交给单个主 Agent 端到端交付，绝不让多 Agent 开会互改内耗 Token，拆分子 Bot 的唯一理由是后台异步并发。
 
 ### 先定文字分镜，再搜真素材剪片
 - ID: `nt-006-anti-slop-video` | Category: `next-token` | Source: `next-token` | Author: 歸藏 · Next Token #006 | Date: 2026-10-19
@@ -2540,13 +2569,15 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 - Reference: https://nexttoken.tv/weekly/005/transcript
 - Scenario: 要把项目迁移到新语言/新底层内核，或参考开源项目理念但脱离原代码与强传染协议时
 
+#### 方案 A：单测锁逻辑，跨语言 / 换底层内核
 ```text
-【板斧 A：单测锁逻辑，跨语言/换底层内核】
 准备将底层从 [旧内核/语言，如 Milkdown/Canvas] 替换为 [新内核/语言，如 CodeMirror 6/PixiJS]。
 1. 先为现有核心逻辑补齐高覆盖率单元测试，用测试把行为规范完全锁死；
 2. 不要按人类工程师的“一周工期”评估工作量并退缩，你是 AI，请直接规划并分模块一次性完成替换，跑通全部单测。
+```
 
-【板斧 B：参考开源项目但脱离协议/依赖（洁净室重写）】
+#### 方案 B：参考开源项目但脱离协议 / 依赖（洁净室重写）
+```text
 先通读参考项目，将其核心架构、交互理念与关键技术点蒸馏导出为独立设计文档 `ARCHITECTURE.md`（不照搬源码）；再完全脱离原项目代码与依赖，仅基于这份设计文档从零重写一套干净实现。
 ```
 
@@ -2558,11 +2589,13 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 - Reference: https://nexttoken.tv/weekly/003/transcript
 - Scenario: 第一时间吃透刚发布的新 API/框架，或并行开了太多分支/定时任务想一键盘点收口时
 
+#### 场景 A：新模型 / SDK 冷启动（防知识过时幻觉）
 ```text
-【场景 A：新模型/SDK 冷启动（防知识过时幻觉）】
 [产品/模型名] 刚刚发布（参考链接：[URL]），超出你原有知识截止期。请先联网通读官方文档、API 签名、定价与能力边界，把调研结果整理落盘为 `docs/<名称>-guide.md`；落盘后再基于该文档和我讨论 3 个落地场景并写可运行原型。
+```
 
-【场景 B：跨 Session / 分支 / 定时任务全局收口】
+#### 场景 B：跨 Session / 分支 / 定时任务全局收口
+```text
 请检索你在本项目下的历史 Session、Git Branch、Worktree 和运行日志，整理一份收口清单：哪些分支可合并或清理、哪些 Worktree 已废弃、是否有静默失效的定时任务，定位报错根因并给出修复方案。
 ```
 
@@ -2639,19 +2672,21 @@ Grok Build rewrote Cursor from scratch in ~6 weeks on top of the Dune client fra
 - Reference: https://x.com/thsottiaux/status/2132327938427425201
 - Scenario: 想把 Codex 并发吞吐和长时程自主执行能力彻底拉满时
 
+#### 第一步：开启 128 子代理与持久模式 (Step 1: Enable 128 subagents & persistent mode)
 ```text
-第一步：修改我的系统设置，允许使用 128 个子代理，并启用持久模式（Persistent Mode）。
-
-第二步：找到当前生效的全局 Codex 指令文件（同时考虑自定义路径和覆盖设置），在不删除现有内容的情况下追加以下指令，如有必要则创建 AGENTS.md：
-“始终主动寻找方法，在有益的情况下最多并行启动 128 个子代理，以更快地完成任务，无需等待明确请求，也不牺牲质量。”
+Modify my system settings to allow 128 subagents and enable persistent mode.
 ```
 
-```text
-Step 1: Modify my system settings to allow 128 subagents and enable persistent mode.
+> 中文对照：修改我的系统设置，允许使用 128 个子代理，并启用持久模式（Persistent Mode）。
 
-Step 2: Find the currently active global Codex instructions file, taking custom paths and overrides into account, and without deleting existing content append the following instruction (creating AGENTS.md if necessary):
+#### 第二步：追加全局 AGENTS.md 指令 (Step 2: Append global AGENTS.md instruction)
+```text
+Find the currently active global Codex instructions file, taking custom paths and overrides into account, and without deleting existing content append the following instruction (creating AGENTS.md if necessary):
 "Always proactively look for ways to spin up to 128 subagents in parallel whenever helpful to finish tasks faster, without waiting to be asked and without sacrificing quality."
 ```
+
+> 中文对照：找到当前生效的全局 Codex 指令文件（同时考虑自定义路径和覆盖设置），在不删除现有内容的情况下追加以下指令，如有必要则创建 AGENTS.md：
+“始终主动寻找方法，在有益的情况下最多并行启动 128 个子代理，以更快地完成任务，无需等待明确请求，也不牺牲质量。”
 
 - Note: OpenAI Codex 负责人公开的 2.2 万赞重度玩法，用自然语言让 Codex 自改配置解锁高并发子代理蜂群与全局持久化规则。
 
@@ -2748,17 +2783,19 @@ Do not present this PR alphabetically by filename. Organize the walkthrough and 
 - Reference: https://x.com/emilkowalski/status/2106752670405099523
 - Scenario: 正常示例数据下页面看着没问题，担心上线遇到真实脏数据或手机端就露馅时
 
+#### 1. 破坏性边界压测（/break-ui） (1. Break UI (/break-ui))
 ```text
-请对当前应用执行两项破坏性与体验打磨检查并直接修复：
-1. 破坏性边界压测（/break-ui）：注入超长用户名、异常格式邮箱、超长列表、空态与多行溢出文本等极端数据，故意把界面撑爆或搞崩，找出所有截断、错位和溢出缺陷并逐一修复。
-2. 移动端原生化（/mobile-native）：在触控设备上禁用粘滞 hover 态，优化点击反馈与触控热区，让 Web 应用手感接近原生 App。
+Actively try to break the UI by injecting ultra-long names, unusual emails, huge lists, empty states, and overflowing content, then fix every layout/truncation defect.
 ```
 
+> 中文对照：注入超长用户名、异常格式邮箱、超长列表、空态与多行溢出文本等极端数据，故意把界面撑爆或搞崩，找出所有截断、错位和溢出缺陷并逐一修复。
+
+#### 2. 移动端原生化（/mobile-native） (2. Mobile Native (/mobile-native))
 ```text
-Run two UI hardening passes and fix every issue you find:
-1. /break-ui: Actively try to break the UI by injecting ultra-long names, unusual emails, huge lists, empty states, and overflowing content, then fix every layout/truncation defect.
-2. /mobile-native: Make the web app feel native on mobile by disabling sticky hover effects on touch devices and polishing touch interactions.
+Make the web app feel native on mobile by disabling sticky hover effects on touch devices and polishing touch interactions.
 ```
+
+> 中文对照：在触控设备上禁用粘滞 hover 态，优化点击反馈与触控热区，让 Web 应用手感接近原生 App。
 
 - Note: AI 默认总用最规整的假数据自测，主动要求它用极端边界数据“搞破坏”能在发版前扫出 90% 的真实线上样式事故。
 

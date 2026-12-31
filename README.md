@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://tools.xiaosang.cc/magic-prompts/"><strong>Live Demo</strong></a> ·
   <a href="https://github.com/holynova/magic-prompts">Repository</a> ·
-  <span>v1.3.1</span>
+  <span>v1.3.2</span>
 </p>
 
 **Magic Prompts** includes 180 prompts and handbook notes, plus [16 standalone best practices](https://tools.xiaosang.cc/magic-prompts/?section=practices). The prompt library includes 26 bookmarks, 68 posts from followed accounts, 16 web finds, 26 standalone @poteto notes and 44 Next Token prompts. One bookmark also appears in the handbook.
@@ -25,7 +25,7 @@
 ## Highlights
 
 - **180 Prompt Library Entries (Prompts + `@poteto` + Next Token + X Following)** — Browse across 6 sources (`All`, `Bookmarks`, `Following`, `Web`, `@poteto`, `Podcast`) and 8 categories, plus `One-Liners` and `Favorites (★)` filters.
-- **Multi-Block Prompts & Diagrams** — Select any passage to copy it, or use the copy buttons for a full prompt or an individual handbook block. The 36 `@poteto` blocks support per-block language switching. Original diagrams can be enlarged and X threads expanded.
+- **Multi-Block Prompts & Diagrams** — Select any passage to copy it, or use the copy buttons for a full prompt or an individual block. Multi-step prompts are split into separate copyable blocks on the same page, and the 38 `@poteto` blocks support per-block language switching. Original diagrams can be enlarged and X threads expanded.
 - **Keyboard & Deep-Link Friendly** — `⌘K` or `/` to search, `↑`/`↓` to navigate, `?id=<id>` and legacy `#item-<id>` deep links, offline PNG share cards with QR code, and `llms.txt` for AI agents.
 - **Pure Static Architecture** — Vanilla HTML / CSS / JavaScript with zero runtime dependencies.
 

@@ -66,7 +66,7 @@ const potetoItems = prompts.filter((p) => p.source === "poteto" || p.inPotetoHan
 assert.equal(potetoItems.length, 27, "Expected all 27 @poteto handbook notes accessible under @poteto filter");
 
 const potetoBlocks = potetoItems.reduce((sum, p) => sum + (p.blocks?.length || 0), 0);
-assert.equal(potetoBlocks, 36, "Expected all 36 @poteto copyable blocks preserved");
+assert.equal(potetoBlocks, 38, "Expected all 38 @poteto copyable blocks preserved");
 
 const catIds = new Set(categories.map((c) => c.id));
 const sourceIds = new Set(sources.map((s) => s.id));
@@ -80,8 +80,11 @@ for (const p of prompts) {
   assert.ok(p.title && p.author && p.date && p.url, `Missing metadata on ${p.id}`);
   if (p.adapted) {
     assert.ok(p.sourceDetail && p.scenario, `Missing context on ${p.id}`);
-    if (p.blocks?.length) {
+    if (p.blocks?.length && p.summaryZh) {
       assert.ok(p.summaryZh && p.summaryEn && p.blocks.every((b) => b.contentZh && b.contentEn), `Incomplete bilingual note: ${p.id}`);
+    } else if (p.blocks?.length) {
+      assert.ok(p.why && p.blocks.every((b) => b.labelZh && b.contentZh), `Incomplete multi-block prompt: ${p.id}`);
+      if (p.originalLang === "en") assert.ok(p.blocks.every((b) => b.contentEn), `Missing English block on ${p.id}`);
     } else {
       assert.ok(p.promptZh && p.why, `Missing template or explanation on ${p.id}`);
       if (p.originalLang === "en") assert.ok(p.promptEn, `Missing English template on ${p.id}`);

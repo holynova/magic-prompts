@@ -1,9 +1,9 @@
-// Magic Prompts + @poteto Field Manual Workbench (v1.3.1)
+// Magic Prompts + @poteto Field Manual Workbench (v1.3.2)
 // Unified static workbench: curated prompts, engineering notes and podcast practices, 3-pane desktop /
 // bottom-sheet mobile layout, dark/light themes, local favorites, deep links (?id= & #item-),
 // multi-block copy, diagram lightbox, and Canvas QR share cards.
 (function () {
-  const APP_VERSION = "1.3.1";
+  const APP_VERSION = "1.3.2";
   const REPO_URL = "https://github.com/holynova/magic-prompts";
   const DEMO_URL = "https://tools.xiaosang.cc/magic-prompts/";
   const FAV_KEY = "magic_prompts_favs_v1";
@@ -419,7 +419,9 @@
     const pad = 56;
     const innerW = W - pad * 2;
 
-    const mainZh = stripInlineMarkdown(prompt.summaryZh ? prompt.summaryZh : prompt.promptZh);
+    const mainZh = stripInlineMarkdown(
+      prompt.summaryZh ? prompt.summaryZh : prompt.promptZh || prompt.blocks?.[0]?.contentZh || ""
+    );
     const mainEn = prompt.blocks?.[0]?.contentEn || prompt.promptEn || "";
 
     const measureCanvas = document.createElement("canvas");
@@ -866,30 +868,40 @@
     document.body.style.overflow = state.drawerOpen && window.matchMedia("(max-width: 900px)").matches ? "hidden" : "";
   }
 
+  function resolveBlockLang(p, b, idx) {
+    const key = `${p.id}_${idx}`;
+    const hasBoth = Boolean(b.contentZh && b.contentEn);
+    const defaultLang = p.inPotetoHandbook ? "en" : "zh";
+    if (!hasBoth) return b.contentZh ? "zh" : "en";
+    return state.blockLang[key] || defaultLang;
+  }
+
   function renderBlocksHtml(p) {
     const blocks = p.blocks || [];
     if (!blocks.length) return "";
+    const isPromptGroup = !p.inPotetoHandbook;
     return `
-      <div class="wb-blocks">
+      <div class="wb-blocks${isPromptGroup ? " is-prompt-group" : ""}">
         ${blocks
           .map((b, idx) => {
             const key = `${p.id}_${idx}`;
-            const curLang = state.blockLang[key] || "en";
-            const txt = curLang === "zh" && b.contentZh ? b.contentZh : b.contentEn;
+            const hasBoth = Boolean(b.contentZh && b.contentEn);
+            const curLang = resolveBlockLang(p, b, idx);
+            const txt = curLang === "zh" ? b.contentZh || b.contentEn : b.contentEn || b.contentZh;
             return `
-              <div class="wb-block" data-block-key="${esc(key)}">
+              <div class="wb-block${isPromptGroup ? " is-prompt" : ""}${curLang === "en" ? " is-en" : " is-zh"}" data-block-key="${esc(key)}">
                 <div class="wb-block-head">
                   <span class="wb-block-title">${esc(b.labelZh || b.labelEn)}</span>
                   <div class="wb-block-acts">
                     ${
-                      b.contentZh
+                      hasBoth
                         ? `<button type="button" class="wb-mini-btn" data-toggle-blang="${esc(key)}" data-prompt-id="${esc(p.id)}" data-idx="${idx}">${curLang === "en" ? "中文" : "EN"}</button>`
                         : ""
                     }
                     <button type="button" class="wb-mini-btn" data-copy-block="${esc(p.id)}" data-idx="${idx}">复制</button>
                   </div>
                 </div>
-                <div class="wb-block-pre pre">${hl(txt, state.query)}</div>
+                <div class="wb-block-pre pre${isPromptGroup && curLang === "en" ? " mono" : ""}" lang="${curLang}">${hl(txt, state.query)}</div>
               </div>
             `;
           })
@@ -904,6 +916,7 @@
     }
     const isFav = state.favs.has(p.id);
     const hasEn = Boolean(p.promptEn);
+    const hasBlocks = Boolean(p.blocks?.length);
     const practice = p.kind === "practice";
     const isHandbookNote = Boolean(p.summaryZh);
     const starSvg = isFav
@@ -926,9 +939,12 @@
     `;
 
     // Classic Magic Prompts card (or merged bm-poteto-delusional)
-    const classicHtml =
-      !practice && (!isHandbookNote || p.id === "bm-poteto-delusional")
-        ? `
+    const showClassic =
+      !practice &&
+      (!isHandbookNote || p.id === "bm-poteto-delusional") &&
+      (!hasBlocks || p.id === "bm-poteto-delusional");
+    const classicHtml = showClassic
+      ? `
           <div class="wb-prompt-stack">
             <div class="wb-prompt-text pre" lang="zh">${hl(p.promptZh, state.query)}</div>
             ${
@@ -944,7 +960,7 @@
           </div>
           ${p.why ? `<p class="wb-why">${hl(p.why, state.query)}</p>` : ""}
         `
-        : "";
+      : "";
 
     const handbookProseHtml = isHandbookNote
       ? `
@@ -954,6 +970,8 @@
       : "";
 
     const blocksHtml = renderBlocksHtml(p);
+    const blockWhyHtml =
+      !practice && !showClassic && p.why ? `<p class="wb-why wb-blocks-why">${hl(p.why, state.query)}</p>` : "";
 
     const mediaHtml = p.images?.length
       ? `<div class="wb-media-grid">
@@ -1015,6 +1033,7 @@
         ${handbookProseHtml}
         ${classicHtml}
         ${blocksHtml}
+        ${blockWhyHtml}
         ${mediaHtml}
         ${refsHtml}
         ${originalHtml}
@@ -1202,13 +1221,19 @@
       const idx = Number(toggleBlockBtn.dataset.idx);
       const block = p?.blocks?.[idx];
       if (!block) return;
-      const cur = state.blockLang[key] || "en";
+      const cur = resolveBlockLang(p, block, idx);
       const next = cur === "en" ? "zh" : "en";
       state.blockLang[key] = next;
       const blockEl = toggleBlockBtn.closest(".wb-block");
       const preEl = blockEl?.querySelector(".wb-block-pre");
+      if (blockEl) {
+        blockEl.classList.toggle("is-en", next === "en");
+        blockEl.classList.toggle("is-zh", next === "zh");
+      }
       if (preEl) {
-        const txt = next === "zh" && block.contentZh ? block.contentZh : block.contentEn;
+        const txt = next === "zh" ? block.contentZh || block.contentEn : block.contentEn || block.contentZh;
+        preEl.setAttribute("lang", next);
+        if (!p.inPotetoHandbook) preEl.classList.toggle("mono", next === "en");
         preEl.innerHTML = hl(txt, state.query);
       }
       toggleBlockBtn.textContent = next === "en" ? "中文" : "EN";
@@ -1221,9 +1246,8 @@
       const idx = Number(copyBlockBtn.dataset.idx);
       const block = p?.blocks?.[idx];
       if (!block) return;
-      const key = `${p.id}_${idx}`;
-      const curLang = state.blockLang[key] || "en";
-      const payload = curLang === "zh" && block.contentZh ? block.contentZh : block.contentEn;
+      const curLang = resolveBlockLang(p, block, idx);
+      const payload = curLang === "zh" ? block.contentZh || block.contentEn : block.contentEn || block.contentZh;
       copyText(payload, curLang === "en" ? "EN" : "");
       flashPromptBlock(copyBlockBtn.closest(".wb-block"));
       flashButton(copyBlockBtn);

@@ -574,7 +574,19 @@ window.MAGIC_PROMPTS = [
     "originalLang": "zh",
     "promptZh": "把时间停在【决策日】。只用我提供的材料中当时已知的信息，列出两个可行选择、各自押注的前提，以及当时能观察到的反对证据。给出你的选择，说明什么新信号会让你改主意。\n先停在这里。等我提供后续结果，再对照当初的前提，区分当时漏看的线索和事后才出现的变量。",
     "promptEn": "",
-    "why": "把后续结果留到第二轮，才容易看出当时究竟漏掉了什么。"
+    "why": "把后续结果留到第二轮，才容易看出当时究竟漏掉了什么。",
+    "blocks": [
+      {
+        "labelZh": "第一轮：停在决策当天做判断",
+        "type": "prompt",
+        "contentZh": "把时间停在【决策日】。只用我提供的材料中当时已知的信息，列出两个可行选择、各自押注的前提，以及当时能观察到的反对证据。给出你的选择，说明什么新信号会让你改主意。先停在这里，等我提供后续结果。"
+      },
+      {
+        "labelZh": "第二轮：揭晓结果后对照复盘",
+        "type": "prompt",
+        "contentZh": "这是后续结果：【填写后续结果】。请对照你刚才押注的前提，区分当时漏看的线索和事后才出现的变量。"
+      }
+    ]
   },
   {
     "id": "nt-016-launch-kit",
@@ -2673,6 +2685,18 @@ window.MAGIC_PROMPTS = [
       "复述目标",
       "质疑前提",
       "防死循环"
+    ],
+    "blocks": [
+      {
+        "labelZh": "1. 动手前：先复述目标",
+        "type": "prompt",
+        "contentZh": "请用你自己的话复述一下，你认为我的目标是什么，我想解决的又是什么问题。"
+      },
+      {
+        "labelZh": "2. 卡住时：连续失败就怀疑前提",
+        "type": "prompt",
+        "contentZh": "如果两次或更多次修复都依赖同一个前提，又都没通过同一项检查，先怀疑那个前提，别只盯着修复方案。"
+      }
     ]
   },
   {
@@ -2717,6 +2741,18 @@ window.MAGIC_PROMPTS = [
       "交互词汇",
       "Undo Toast",
       "UX"
+    ],
+    "blocks": [
+      {
+        "labelZh": "可逆操作：用撤销条代替确认弹窗",
+        "type": "prompt",
+        "contentZh": "可逆操作（归档、移除等）不要弹确认框，改用“可撤销提示（Undo Toast）”：先立即执行，底部挂 5 秒撤销条；仅不可逆破坏性操作才用确认弹窗。"
+      },
+      {
+        "labelZh": "AI 输入框：把引用资料拎成上下文标签",
+        "type": "prompt",
+        "contentZh": "AI 输入框把引用的文件、图片、链接拎到输入框上方做成可点叉删除的“上下文标签”，下方只留核心指令。"
+      }
     ]
   },
   {
@@ -3067,6 +3103,29 @@ window.MAGIC_PROMPTS = [
       "Fresh eyes",
       "CLAUDE.md",
       "子代理"
+    ],
+    "blocks": [
+      {
+        "labelZh": "独立盲审（Fresh eyes）",
+        "labelEn": "Review with fresh eyes",
+        "type": "prompt",
+        "contentZh": "用“全新视角（Fresh eyes）”审查：提交前拉起一个无历史上下文偏见的独立子代理重审改动。",
+        "contentEn": "Review with fresh eyes (spawn a clean-context reviewer with zero prior bias before commit)."
+      },
+      {
+        "labelZh": "列出权衡并直接拍板实现",
+        "labelEn": "Pick the best option and implement",
+        "type": "prompt",
+        "contentZh": "别把选择权甩回给我：列出各方案的优缺点（Pro/Con）权衡，自主选出最优解并直接实现。",
+        "contentEn": "Don't punt the decision to me — list the Pro/Con trade-offs, pick the best option, and implement it."
+      },
+      {
+        "labelZh": "缺信息先问（写入 CLAUDE.md）",
+        "labelEn": "Stop and ask (CLAUDE.md)",
+        "type": "prompt",
+        "contentZh": "如果你缺少必要的数据、上下文或需求，先停下来问我，不要盲目写代码或直接交差。",
+        "contentEn": "If you are missing data, context, or requirements from me, stop and ask before you code or finish."
+      }
     ]
   },
   {
@@ -3361,11 +3420,18 @@ window.MAGIC_PROMPTS = [
     "summaryEn": "Pair 'find all implicit state machines in my app' with modeling each subsystem formally and visualizing user flows as statecharts so edge-case bugs jump off the page.",
     "blocks": [
       {
-        "labelZh": "两步状态机审计与建模组合 Prompt",
-        "labelEn": "2-Step State Machine Discovery & Modeling Prompt",
+        "labelZh": "第一步：找出所有隐式状态机",
+        "labelEn": "Step 1: Find implicit state machines",
         "type": "prompt",
-        "contentEn": "Step 1: Find all of the implicit state machines in my app and list every state, event, and transition.\nStep 2: Use /create-formal-verification-skill to model these state machines (e.g. TLA+), one skill per subsystem, and use /statechart to visualize my most important user flows and highlight unreachable or broken states.",
-        "contentZh": "第一步：找出我应用里所有的隐式状态机，列出每个状态、触发事件与状态转移。\n第二步：为每个关键子系统建立形式化验证模型（如 TLA+），并画出核心用户流程的状态图（Statechart），标出不可达状态、死锁或竞争条件漏洞。"
+        "contentEn": "Find all of the implicit state machines in my app and list every state, event, and transition.",
+        "contentZh": "找出我应用里所有的隐式状态机，列出每个状态、触发事件与状态转移。"
+      },
+      {
+        "labelZh": "第二步：形式化建模并画状态图",
+        "labelEn": "Step 2: Formal model & statechart",
+        "type": "prompt",
+        "contentEn": "Use /create-formal-verification-skill to model these state machines (e.g. TLA+), one skill per subsystem, and use /statechart to visualize my most important user flows and highlight unreachable or broken states.",
+        "contentZh": "为每个关键子系统建立形式化验证模型（如 TLA+），并画出核心用户流程的状态图（Statechart），标出不可达状态、死锁或竞争条件漏洞。"
       }
     ],
     "images": [],
@@ -3461,11 +3527,18 @@ window.MAGIC_PROMPTS = [
         "contentZh": "# <功能名称>\n\n一句话说明该页面/功能的用途。\n\n## 子功能清单\n- sub-feature-id：简述及触发入口\n\n## 用户视角到达路径\n从用户视角出发的具体点击或快捷键步骤。\n\n## CLI 驱动方式\n附上对应的控制脚本命令、无障碍树根节点特征与关键断言。\n\n## 已知坑点（Gotchas）\n记录权限门控、焦点丢失恢复方法等注意事项。"
       },
       {
-        "labelZh": "带视频/截图自证的新功能 & 性能优化 Prompt",
-        "labelEn": "Feature & Perf Prompts with Verification Proof",
+        "labelZh": "新功能开发 + 实测自证 Prompt",
+        "labelEn": "Build feature with proof",
         "type": "prompt",
-        "contentEn": "# Build feature with proof\n/poteto-mode build <description of feature, any useful context>. use /control-app to verify your changes and show me a video and screenshots as proof\n\n# Perf optimization with trace & swarm\nspawn a cloud agent to use /poteto-mode to improve the initial loading time of our app. first use /control-app to take a trace of the status quo, and identify opportunities for improvement. then do a targeted fix and use /control-app + a /swarm to confirm the win",
-        "contentZh": "# 新功能开发+自证\n使用严谨模式实现 <功能描述与上下文>。用应用验证工具实测改动，并把操作视频和截图作为证据展示给我。\n\n# 性能优化+Trace 对比\n启动后台 Agent 改进应用首屏加载耗时：先采集当前基线性能 Trace 并定位瓶颈；做针对性修复后，再次采集 Trace 并多次复测以证实收益。"
+        "contentEn": "/poteto-mode build <description of feature, any useful context>. use /control-app to verify your changes and show me a video and screenshots as proof",
+        "contentZh": "使用严谨模式实现 <功能描述与上下文>。用应用验证工具实测改动，并把操作视频和截图作为证据展示给我。"
+      },
+      {
+        "labelZh": "性能优化 + Trace 对比 Prompt",
+        "labelEn": "Perf optimization with trace & swarm",
+        "type": "prompt",
+        "contentEn": "spawn a cloud agent to use /poteto-mode to improve the initial loading time of our app. first use /control-app to take a trace of the status quo, and identify opportunities for improvement. then do a targeted fix and use /control-app + a /swarm to confirm the win",
+        "contentZh": "启动后台 Agent 改进应用首屏加载耗时：先采集当前基线性能 Trace 并定位瓶颈；做针对性修复后，再次采集 Trace 并多次复测以证实收益。"
       }
     ],
     "images": [],
@@ -4402,6 +4475,18 @@ window.MAGIC_PROMPTS = [
       "跨行创作",
       "向阳乔木",
       "杨攀"
+    ],
+    "blocks": [
+      {
+        "labelZh": "第一步：100 个行业黑话速通（武装咒语词库）",
+        "type": "prompt",
+        "contentZh": "我要进入 [目标领域，如：网页交互 / 平台跳跃游戏手感 / 综艺风剪辑]，请整理该领域最核心、最能精准调动专业效果的 100 个专业术语/行业黑话（如游戏里的 Coyote Time 土狼时间、剪辑里的花字与节奏反转），按维度分类，每个词配一句大白话解释和适用场景，做成可检索的网页卡片供我速查。"
+      },
+      {
+        "labelZh": "第二步：标杆产品精准锚定（替代空泛的“做最好”）",
+        "type": "prompt",
+        "contentZh": "接下来我要做 [具体产品]，请重点对标行业体验最顶尖的 2–3 个标杆：[标杆 A] 和 [标杆 B]（如做阅读器对标 iBooks、Readwise）。先拆解它们的核心交互与细节标准，再结合以上专业术语将作品对齐到这一水准。"
+      }
     ]
   },
   {
@@ -4496,6 +4581,23 @@ window.MAGIC_PROMPTS = [
       "最佳实践",
       "歸藏",
       "向阳乔木"
+    ],
+    "blocks": [
+      {
+        "labelZh": "1. 规划阶段（最强推理 / 审美模型，纯对话极省 Token）",
+        "type": "prompt",
+        "contentZh": "我们要实现 [目标功能]，先不要写大段代码。请和我对齐产品思路、边界与潜在隐患，最终输出一份结构清晰、可直接交给执行模型落地的 Plan 文档。"
+      },
+      {
+        "labelZh": "2. 执行阶段（高性价比 / 高速度 / 强服从模型）",
+        "type": "prompt",
+        "contentZh": "严格按这份 Plan 文档逐步实现代码，不擅自删减需求、不偷懒，完成后自测跑通。"
+      },
+      {
+        "labelZh": "3. 核验阶段（强工程力审查模型）",
+        "type": "prompt",
+        "contentZh": "对照最初的 Plan 逐项审查本次改动，重点排查逻辑 Bug、架构退化与边界遗漏，直接给出精确修复。"
+      }
     ]
   },
   {
@@ -4581,9 +4683,9 @@ window.MAGIC_PROMPTS = [
     "url": "https://nexttoken.tv/weekly/006/transcript",
     "isOneLiner": false,
     "originalLang": "zh",
-    "promptZh": "【脑爆阶段：直接点名公认经典人设，免写冗长人设描述】\n请分别以以下几位经典人物的视角，对我的方案 [简述想法] 做一轮尖锐圆桌挑刺（每人给 3 条最核心的盲区或增量建议，不客套）：\n- 产品极简与审美视角：Steve Jobs\n- 技术架构与工程上限视角：Jeff Dean\n- 品牌定位与传播视角：《广告狂人》Don Draper / 《穿普拉达的女王》Miranda\n\n【执行铁律】\n脑爆收束后立刻解散多角色，把最终方案交给「单个主 Agent」端到端交付；绝不让多 Agent 开会互改内耗 Token，拆分子 Bot 的唯一理由是后台异步并发。",
+    "promptZh": "请分别以以下几位经典人物的视角，对我的方案 [简述想法] 做一轮尖锐圆桌挑刺（每人给 3 条最核心的盲区或增量建议，不客套）：\n- 产品极简与审美视角：Steve Jobs\n- 技术架构与工程上限视角：Jeff Dean\n- 品牌定位与传播视角：《广告狂人》Don Draper / 《穿普拉达的女王》Miranda",
     "promptEn": "",
-    "why": "公认真实/影视人物的特质已沉淀在模型权重里，点名即可零成本激活犀利视角；但正如橘子吐槽的“人类在 AI Native，Agent 却在 Human Native”，多角色干活只会复刻组织内耗，执行必须单人闭环。",
+    "why": "公认真实/影视人物的特质已沉淀在模型权重里，点名即可零成本激活犀利视角。执行铁律：脑爆收束后立刻解散多角色，把最终方案交给单个主 Agent 端到端交付，绝不让多 Agent 开会互改内耗 Token，拆分子 Bot 的唯一理由是后台异步并发。",
     "tags": [
       "Next Token",
       "Multi-Agent",
@@ -4662,6 +4764,18 @@ window.MAGIC_PROMPTS = [
       "洁净室重写",
       "杨攀",
       "橘子"
+    ],
+    "blocks": [
+      {
+        "labelZh": "方案 A：单测锁逻辑，跨语言 / 换底层内核",
+        "type": "prompt",
+        "contentZh": "准备将底层从 [旧内核/语言，如 Milkdown/Canvas] 替换为 [新内核/语言，如 CodeMirror 6/PixiJS]。\n1. 先为现有核心逻辑补齐高覆盖率单元测试，用测试把行为规范完全锁死；\n2. 不要按人类工程师的“一周工期”评估工作量并退缩，你是 AI，请直接规划并分模块一次性完成替换，跑通全部单测。"
+      },
+      {
+        "labelZh": "方案 B：参考开源项目但脱离协议 / 依赖（洁净室重写）",
+        "type": "prompt",
+        "contentZh": "先通读参考项目，将其核心架构、交互理念与关键技术点蒸馏导出为独立设计文档 `ARCHITECTURE.md`（不照搬源码）；再完全脱离原项目代码与依赖，仅基于这份设计文档从零重写一套干净实现。"
+      }
     ]
   },
   {
@@ -4685,6 +4799,18 @@ window.MAGIC_PROMPTS = [
       "跨Session自检",
       "Worktree",
       "杨攀"
+    ],
+    "blocks": [
+      {
+        "labelZh": "场景 A：新模型 / SDK 冷启动（防知识过时幻觉）",
+        "type": "prompt",
+        "contentZh": "[产品/模型名] 刚刚发布（参考链接：[URL]），超出你原有知识截止期。请先联网通读官方文档、API 签名、定价与能力边界，把调研结果整理落盘为 `docs/<名称>-guide.md`；落盘后再基于该文档和我讨论 3 个落地场景并写可运行原型。"
+      },
+      {
+        "labelZh": "场景 B：跨 Session / 分支 / 定时任务全局收口",
+        "type": "prompt",
+        "contentZh": "请检索你在本项目下的历史 Session、Git Branch、Worktree 和运行日志，整理一份收口清单：哪些分支可合并或清理、哪些 Worktree 已废弃、是否有静默失效的定时任务，定位报错根因并给出修复方案。"
+      }
     ]
   },
   {
@@ -4821,6 +4947,22 @@ window.MAGIC_PROMPTS = [
       "子代理",
       "持久模式",
       "AGENTS.md"
+    ],
+    "blocks": [
+      {
+        "labelZh": "第一步：开启 128 子代理与持久模式",
+        "labelEn": "Step 1: Enable 128 subagents & persistent mode",
+        "type": "prompt",
+        "contentZh": "修改我的系统设置，允许使用 128 个子代理，并启用持久模式（Persistent Mode）。",
+        "contentEn": "Modify my system settings to allow 128 subagents and enable persistent mode."
+      },
+      {
+        "labelZh": "第二步：追加全局 AGENTS.md 指令",
+        "labelEn": "Step 2: Append global AGENTS.md instruction",
+        "type": "prompt",
+        "contentZh": "找到当前生效的全局 Codex 指令文件（同时考虑自定义路径和覆盖设置），在不删除现有内容的情况下追加以下指令，如有必要则创建 AGENTS.md：\n“始终主动寻找方法，在有益的情况下最多并行启动 128 个子代理，以更快地完成任务，无需等待明确请求，也不牺牲质量。”",
+        "contentEn": "Find the currently active global Codex instructions file, taking custom paths and overrides into account, and without deleting existing content append the following instruction (creating AGENTS.md if necessary):\n\"Always proactively look for ways to spin up to 128 subagents in parallel whenever helpful to finish tasks faster, without waiting to be asked and without sacrificing quality.\""
+      }
     ]
   },
   {
@@ -4931,6 +5073,22 @@ window.MAGIC_PROMPTS = [
       "UI加固",
       "移动端",
       "破坏性测试"
+    ],
+    "blocks": [
+      {
+        "labelZh": "1. 破坏性边界压测（/break-ui）",
+        "labelEn": "1. Break UI (/break-ui)",
+        "type": "prompt",
+        "contentZh": "注入超长用户名、异常格式邮箱、超长列表、空态与多行溢出文本等极端数据，故意把界面撑爆或搞崩，找出所有截断、错位和溢出缺陷并逐一修复。",
+        "contentEn": "Actively try to break the UI by injecting ultra-long names, unusual emails, huge lists, empty states, and overflowing content, then fix every layout/truncation defect."
+      },
+      {
+        "labelZh": "2. 移动端原生化（/mobile-native）",
+        "labelEn": "2. Mobile Native (/mobile-native)",
+        "type": "prompt",
+        "contentZh": "在触控设备上禁用粘滞 hover 态，优化点击反馈与触控热区，让 Web 应用手感接近原生 App。",
+        "contentEn": "Make the web app feel native on mobile by disabling sticky hover effects on touch devices and polishing touch interactions."
+      }
     ]
   },
   {

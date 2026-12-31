@@ -79,6 +79,6 @@
     <rect x="276" y="204" width="96" height="34" rx="8" fill="#1A1F24" stroke="#2B323A" stroke-width="1"/>
     <text x="304" y="227" fill="#D2DAE2" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="18" font-weight="500">分享</text>
 
-    <text x="424" y="227" fill="#6F7A85" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">v1.3.1</text>
+    <text x="424" y="227" fill="#6F7A85" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">v1.3.2</text>
   </g>
 </svg>

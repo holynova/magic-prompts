@@ -36,8 +36,13 @@ export function buildLlmsTxt(data) {
 
     if (p.blocks?.length) {
       for (const b of p.blocks) {
-        lines.push("", `#### ${b.labelZh}${b.labelEn ? ` (${b.labelEn})` : ""}`, "```text", b.contentEn, "```");
-        if (b.contentZh) lines.push("", `> 中文对照：${b.contentZh}`);
+        const heading = b.labelZh && b.labelEn ? `${b.labelZh} (${b.labelEn})` : b.labelZh || b.labelEn;
+        if (b.contentEn) {
+          lines.push("", `#### ${heading}`, "```text", b.contentEn, "```");
+          if (b.contentZh) lines.push("", `> 中文对照：${b.contentZh}`);
+        } else if (b.contentZh) {
+          lines.push("", `#### ${heading}`, "```text", b.contentZh, "```");
+        }
       }
     } else {
       if (p.promptZh) lines.push("", "```text", p.promptZh, "```");

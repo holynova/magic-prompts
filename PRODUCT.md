@@ -25,5 +25,5 @@ A clean Apple Notes / Linear–style three-pane workbench: single-source truth (
 
 ## Capabilities and Constraints
 
-- 180 library entries across 26 bookmarks, 68 followed posts, 16 web finds, 26 standalone handbook notes and 44 Next Token prompts. The separate Best Practices section (`?section=practices`) contains 16 guides with examples, steps and acceptance criteria. Including the shared bookmark, the handbook contains 27 notes, 36 copyable blocks and 10 diagrams.
+- 180 library entries across 26 bookmarks, 68 followed posts, 16 web finds, 26 standalone handbook notes and 44 Next Token prompts. The separate Best Practices section (`?section=practices`) contains 16 guides with examples, steps and acceptance criteria. Including the shared bookmark, the handbook contains 27 notes, 38 copyable blocks and 10 diagrams.
 - Default Apple Notes warm-paper light theme (`#FAF9F6`) with instant dark toggle (`#0B0C0E`), minimal list rows (Title + Author + Date only), preserve `?id=<id>` and legacy `#item-<id>` deep links, swipeable mobile bottom sheet, image lightbox, Share Card PNG export, and Umami analytics.

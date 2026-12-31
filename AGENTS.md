@@ -12,7 +12,7 @@ On 2026-12-29 the update added 24 podcast prompts, 16 standalone practices, 1 ha
 - `prompts-data.js`: Single source of truth (`PROMPT_CATEGORIES`, `PROMPT_SOURCES`, `QUICK_SCENARIOS`, `MAGIC_PROMPTS`, `PRACTICE_CATEGORIES`, `BEST_PRACTICES`). Keep guides in `BEST_PRACTICES` with kind `practice`, a scenario, a source example, steps and a check. Do not supply a copyable prompt for guides.
 - `assets/images/`: 10 local diagrams referenced by `@poteto` entries.
 - `llms.txt`: Agent-readable Markdown index generated from `prompts-data.js` via `scripts/generate-llms.mjs`.
-- `scripts/check.mjs`: Verifies file presence, `prompts-data.js` integrity (196 entries, 27 `@poteto`, 36 blocks, 44 `next-token` prompts, 16 practices, local images), and `llms.txt` sync.
+- `scripts/check.mjs`: Verifies file presence, `prompts-data.js` integrity (196 entries, 27 `@poteto`, 38 blocks, 44 `next-token` prompts, 16 practices, local images), and `llms.txt` sync.
 
 ## Commands
 

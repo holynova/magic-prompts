@@ -951,6 +951,37 @@ mark.hl {
   color: var(--ink);
 }
 
+.wb-block.is-prompt {
+  background: var(--surface);
+}
+
+.wb-block.is-prompt.is-en {
+  background: var(--en-bg);
+  border-color: var(--border);
+}
+
+.wb-block.is-prompt .wb-block-head {
+  padding: 12px 16px 6px;
+}
+
+.wb-block.is-prompt .wb-block-pre {
+  padding: 4px 16px 16px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.wb-block.is-prompt.is-en .wb-block-pre {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.wb-blocks-why {
+  margin-top: 20px;
+}
+
 /* Original Diagrams & References */
 .wb-media-grid {
   margin-top: 20px;
